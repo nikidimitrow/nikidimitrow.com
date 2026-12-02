@@ -1,66 +1,19 @@
 ---
 title: Notes
-description: Technical notes organized into four series: Cheap Information, Build Log, Edge AI Field Notes, and Safety-Critical AI.
+description: Long-form technical notes in four series: Cheap Information, Build Log, Edge AI Field Notes and Safety-Critical AI.
 nav: notes
+feed: notes
+og: notes
 ---
     <section class="section">
-      <div class="container">
+      <div class="container prose-wide">
         <div class="section-header">
-          <div class="eyebrow">Engineering Notes · <a href="/feed.xml">Atom Feed</a></div>
-          <h1>Notes &amp; Series</h1>
+          <div class="eyebrow">Notes · <a href="/notes/feed.xml">Atom feed</a></div>
+          <h1>Notes</h1>
           <p class="lead">
-            Organized into four series: <strong>Cheap Information</strong> (theory: value of information, Bayesian optimization, Gaussian processes and kriging, multi-fidelity), <strong>Build Log</strong> (project diaries), <strong>Edge AI Field Notes</strong> (hardware, quantization, benchmarks), and <strong>Safety-Critical AI</strong> (from ISO 26262 to AI in the field).
+            One idea per note, in four series: <strong>Cheap Information</strong> (value of information, Bayesian optimization, Gaussian processes and kriging), <strong>Build Log</strong> (project diaries), <strong>Edge AI Field Notes</strong> (hardware, quantization, benchmarks) and <strong>Safety-Critical AI</strong> (from ISO 26262 to AI in the field).
           </p>
         </div>
-
-        <div class="hero-actions mb-3" role="group" aria-label="Filter notes by series">
-          <button class="btn btn-primary" data-series-filter="all" aria-pressed="true">All Series</button>
-          <button class="btn btn-secondary" data-series-filter="cheap-information" aria-pressed="false">Cheap Information</button>
-          <button class="btn btn-secondary" data-series-filter="build-log" aria-pressed="false">Build Log</button>
-          <button class="btn btn-secondary" data-series-filter="edge-ai-field-notes" aria-pressed="false">Edge AI Field Notes</button>
-          <button class="btn btn-secondary" data-series-filter="safety-critical-ai" aria-pressed="false">Safety-Critical AI</button>
-        </div>
-
-        <div class="draft-list">
-          <div class="draft-row" data-series="cheap-information">
-            <span class="draft-row-title">What should we measure next? A systems architect's road into Geo AI</span>
-            <div class="draft-row-meta">
-              <span class="tag tag-emerald">Cheap Information</span>
-              <span class="status-badge status-planned">draft</span>
-            </div>
-          </div>
-
-          <div class="draft-row" data-series="cheap-information">
-            <span class="draft-row-title">Kriging is a Gaussian process: the bridge between geostatistics and ML</span>
-            <div class="draft-row-meta">
-              <span class="tag tag-emerald">Cheap Information</span>
-              <span class="status-badge status-planned">draft</span>
-            </div>
-          </div>
-
-          <div class="draft-row" data-series="build-log">
-            <span class="draft-row-title">Mining a library: extracting Bulgarian mineral deposits with LLMs</span>
-            <div class="draft-row-meta">
-              <span class="tag tag-amber">Build Log</span>
-              <span class="status-badge status-planned">draft</span>
-            </div>
-          </div>
-
-          <div class="draft-row" data-series="edge-ai-field-notes">
-            <span class="draft-row-title">INT8 on Jetson Orin Nano: VisDrone latency vs. accuracy</span>
-            <div class="draft-row-meta">
-              <span class="tag tag-cyan">Edge AI Field Notes</span>
-              <span class="status-badge status-planned">draft</span>
-            </div>
-          </div>
-
-          <div class="draft-row" data-series="safety-critical-ai">
-            <span class="draft-row-title">From ISO 26262 to AI in the field: what safety engineers know that ML engineers don't</span>
-            <div class="draft-row-meta">
-              <span class="tag">Safety-Critical AI</span>
-              <span class="status-badge status-planned">draft</span>
-            </div>
-          </div>
-        </div>
+        {{notes:index}}
       </div>
     </section>

@@ -29,6 +29,11 @@ focus.html
 index.html
 lab.html
 notes.html
+notes/drafts/01-what-should-we-measure-next.html
+notes/drafts/02-kriging-is-a-gaussian-process.html
+notes/drafts/03-mining-a-library-llms.html
+notes/drafts/04-int8-jetson-orin-visdrone.html
+notes/drafts/05-from-iso26262-to-ai-in-the-field.html
 notes/feed.xml
 now.html
 projects.html

@@ -1734,3 +1734,20 @@ table caption { text-align: left; font-size: 0.85rem; color: var(--text-muted); 
 .log-section ul { padding-left: 1.25rem; }
 .log-section p + p, .log-section p + ul, .log-section ul + p { margin-top: 0.75rem; }
 .post figure img { border: 1px solid var(--border); border-radius: var(--radius-md); }
+
+/* Reading layout for notes: ~68ch measure, generous leading, footnotes, code */
+.post-body { font-size: 1.075rem; line-height: 1.75; max-width: 68ch; }
+.post-body > * + * { margin-top: 1.1em; }
+.post-body h2 { font-size: 1.4rem; margin-top: 2.2em; line-height: 1.3; }
+.post-body h3 { font-size: 1.15rem; margin-top: 1.8em; }
+.post-body ul, .post-body ol { padding-left: 1.4em; }
+.post-body li + li { margin-top: 0.35em; }
+.post-body blockquote { border-left: 3px solid var(--border-strong); padding-left: 1em; color: var(--text-secondary); }
+.post-body pre { font-size: 0.88rem; line-height: 1.55; overflow-x: auto; }
+.post-body :not(pre) > code { font-size: 0.9em; padding: 0.1em 0.3em; border-radius: var(--radius-sm); background: var(--code-bg); }
+.post-body img, .post-body figure { max-width: 100%; }
+.post-body figcaption { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.4em; }
+.post-body sup a { text-decoration: none; padding: 0 0.1em; }
+.footnotes { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-secondary); }
+.footnotes ol { padding-left: 1.4em; }
+.post-body a:not(.btn-link) { text-decoration: underline; text-underline-offset: 0.15em; }
