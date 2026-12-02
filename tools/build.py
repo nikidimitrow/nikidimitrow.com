@@ -748,7 +748,18 @@ def d_email(site: Site, page: Page, arg: str) -> str:
     return obf_email(site.cfg, arg or site.t(page.lang)["email_label"])
 
 
+def d_include(site: Site, page: Page, arg: str) -> str:
+    """{{include:now.html}} — the part of another same-language page between
+    <!-- include:start --> and <!-- include:end -->."""
+    other = site.by_key.get((page.lang, arg.strip()))
+    if not other:
+        raise KeyError(f"{page.src}: include target {arg} not found")
+    m = re.search(r"<!-- include:start -->(.*?)<!-- include:end -->", other.body, re.S)
+    return m.group(1).strip() if m else ""
+
+
 DIRECTIVES = {
+    "include": d_include,
     "work": d_work_list,
     "work-count": d_work_count,
     "log-latest": d_log_latest,

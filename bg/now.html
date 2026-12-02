@@ -46,11 +46,11 @@
       <div id="site-nav" class="nav-wrapper">
         <nav aria-label="Основна навигация">
           <ul class="nav-links">
-            <li><a href="/bg/projects.html">Проекти</a></li>
-            <li><a href="/bg/research.html">Изследвания</a></li>
+            <li><a href="/bg/work/">Проекти</a></li>
+            <li><a href="/bg/build-log/">Дневник</a></li>
             <li><a href="/bg/notes.html">Бележки</a></li>
+            <li><a href="/bg/lab.html">Лаборатория</a></li>
             <li><a href="/bg/about.html">За мен</a></li>
-            <li><a href="/bg/consulting.html">Консултации</a></li>
             <li><a href="/bg/contact.html" class="nav-cta">Контакт</a></li>
           </ul>
         </nav>
@@ -71,6 +71,7 @@
         <article class="post-article">
           <div class="eyebrow">Текущ фокус</div>
           <h1>Сега</h1>
+          <!-- include:start -->
           <p class="lead mt-1"><em>Обновено <time datetime="2026-11">Ноември 2026</time></em></p>
 
           <ul class="clean-list mt-2">
@@ -79,6 +80,8 @@
             <li>Бенчмаркинг на INT8 модели за детекция върху Jetson Orin Nano.</li>
             <li>Изграждане на студентски проектен екип в Минно-геоложкия университет.</li>
           </ul>
+          <!-- TODO(Niki): add the mine-cart stand (Build Log #0) to Now when you update it -->
+          <!-- include:end -->
         </article>
       </div>
     </section>
@@ -88,22 +91,24 @@
     <div class="container footer-grid">
       <div class="footer-col">
         <div class="footer-meta">
-          <strong>Николай Димитров</strong> · Safety-Critical Edge AI &amp; Field Sensing<br>
+          <strong>Николай Димитров</strong> · Edge AI, критичен за безопасността, за наземна автономност и Geo AI<br>
           <p class="footer-copyright">© 2026 Николай Димитров</p>
         </div>
       </div>
       <div class="footer-col">
         <h2 class="footer-heading">Сайт</h2>
         <ul class="footer-nav-list">
-          <li><a href="/bg/focus.html">Фокус</a></li>
-          <li><a href="/bg/lab.html">Лаборатория</a></li>
           <li><a href="/bg/now.html">Сега</a></li>
+          <li><a href="/bg/consulting.html">Консултации</a></li>
+          <li><a href="/bg/about.html#dual-use-policy">Политика за двойна употреба</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2 class="footer-heading">Абонамент</h2>
         <ul class="footer-nav-list">
-          <li><a href="/feed.xml">Всички обновления (Atom, EN)</a></li>
+          <li><a href="/feed.xml">Всичко (Atom, EN)</a></li>
+          <li><a href="/notes/feed.xml">Бележки (EN)</a></li>
+          <li><a href="/build-log/feed.xml">Дневник (EN)</a></li>
         </ul>
       </div>
       <div class="footer-col">
