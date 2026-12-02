@@ -132,6 +132,8 @@ def load_pages(include_drafts: bool) -> list[Page]:
         base = SRC / lang
         for path in sorted(base.rglob("*.html")):
             rel = path.relative_to(base).as_posix()
+            if path.name.startswith("_"):      # _template.html etc. are documentation, never built
+                continue
             page = parse_source(path, lang, rel)
             if page.draft and not include_drafts:
                 continue
