@@ -1751,3 +1751,11 @@ table caption { text-align: left; font-size: 0.85rem; color: var(--text-muted); 
 .footnotes { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-secondary); }
 .footnotes ol { padding-left: 1.4em; }
 .post-body a:not(.btn-link) { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Lab */
+.lab-list { list-style: none; border-top: 1px solid var(--border); }
+.lab-row { padding: 1.25rem 0; border-bottom: 1px solid var(--border); display: grid; gap: 0.4rem; }
+.lab-title { font-size: 1.05rem; margin: 0; }
+.lab-main p { color: var(--text-secondary); margin-top: 0.25rem; }
+.lab-stack { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); }
+.lab-links { font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
