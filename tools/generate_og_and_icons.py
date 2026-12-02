@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate optimized logo variants, favicons, and 1200x630 OG images from SVG."""
 
+import sys
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -36,67 +37,47 @@ def generate_icons() -> None:
     make_square(180, bg=(9, 13, 18, 255)).save(IMAGES_DIR / "apple-touch-icon.png", format="PNG", optimize=True)
 
 
-def build_og_svg(lang: str) -> str:
-    if lang == "bg":
-        eyebrow = "АРХИТЕКТ НА SAFETY-CRITICAL СИСТЕМИ · СОФИЯ"
-        h1_line1 = "Edge AI за полеви сензори —"
-        h1_line2 = "от недрата до въздуха."
-        sub = "Евтини измервания. Решения с доверие."
-        n1 = "Сензори (Магнитометрия · GPR)"
-        n2 = "Edge (Jetson Orin / MCU)"
-        n3 = "Мисия A: Полезни изкопаеми"
-        n4 = "Мисия B: Откриване на UXO"
-    else:
-        eyebrow = "SAFETY-CRITICAL SYSTEMS ARCHITECT · SOFIA"
-        h1_line1 = "Edge AI for field sensing —"
-        h1_line2 = "from subsurface to airspace."
-        sub = "Cheap measurements. Confident decisions."
-        n1 = "Sensors (Magnetometry · GPR)"
-        n2 = "Edge (Jetson Orin / MCU)"
-        n3 = "Mission A: Mineral exploration"
-        n4 = "Mission B: UXO &amp; hazard detection"
+OG_TEXT = {
+    # page type -> lang -> (eyebrow, line1, line2, sub). "home" is written to og-<lang>.png,
+    # the others to og-<type>-<lang>.png (picked up by tools/build.py via `og: <type>`).
+    "home": {
+        "en": ("SAFETY-CRITICAL SYSTEMS ARCHITECT · SOFIA", "Autonomous field systems that know",
+               "where they are — and when to stop.", "Safety-critical edge AI for mines and the ground beneath them."),
+        "bg": ("АРХИТЕКТ НА СИСТЕМИ, КРИТИЧНИ ЗА БЕЗОПАСНОСТТА", "Автономни полеви системи, които",
+               "знаят къде са — и кога да спрат.", "Edge AI, критичен за безопасността, за мини и земята под тях."),
+    },
+    "work": {
+        "en": ("WORK · CASE STUDIES", "Problem, constraints, approach,", "results — and the safety argument.",
+               "Ground autonomy, edge AI and Geo AI."),
+        "bg": ("ПРОЕКТИ · КАЗУСИ", "Проблем, ограничения, подход,", "резултати и аргумент за безопасност.",
+               "Наземна автономност, edge AI и Geo AI."),
+    },
+    "build-log": {
+        "en": ("BUILD LOG", "Building an autonomous dual-use", "mine cart, one entry a month.",
+               "Goal · what was done · what broke · numbers · next step"),
+        "bg": ("ДНЕВНИК", "Изграждане на автономна минна", "вагонетка, по един запис на месец.",
+               "Цел · свършено · счупено · числа · следваща стъпка"),
+    },
+    "notes": {
+        "en": ("NOTES", "Cheap information, edge AI", "and safety-critical AI.", "Long-form engineering notes, one idea each."),
+        "bg": ("БЕЛЕЖКИ", "Евтина информация, edge AI", "и AI, критичен за безопасността.", "Подробни инженерни бележки, по една идея."),
+    },
+}
 
+
+def build_og_svg(kind: str, lang: str) -> str:
+    eyebrow, l1, l2, sub = OG_TEXT[kind][lang]
+    sans = "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    mono = "ui-monospace, Menlo, Consolas, monospace"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#FAFAF7"/>
-  <g stroke="#E5E7EB" stroke-width="1" opacity="0.65">
-    <line x1="0" y1="120" x2="1200" y2="120"/>
-    <line x1="0" y1="240" x2="1200" y2="240"/>
-    <line x1="0" y1="360" x2="1200" y2="360"/>
-    <line x1="0" y1="480" x2="1200" y2="480"/>
-    <line x1="200" y1="0" x2="200" y2="630"/>
-    <line x1="400" y1="0" x2="400" y2="630"/>
-    <line x1="600" y1="0" x2="600" y2="630"/>
-    <line x1="800" y1="0" x2="800" y2="630"/>
-    <line x1="1000" y1="0" x2="1000" y2="630"/>
-  </g>
-  <rect x="64" y="56" width="1072" height="518" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
-
-  <text x="112" y="128" fill="#475569" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" letter-spacing="2">{eyebrow}</text>
-  <text x="112" y="210" fill="#0F172A" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="50" font-weight="700">{h1_line1}</text>
-  <text x="112" y="272" fill="#0F172A" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="50" font-weight="700">{h1_line2}</text>
-  <text x="112" y="330" fill="#0369A1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="600">{sub}</text>
-
-  <!-- Thin stack diagram -->
-  <g transform="translate(112, 392)" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">
-    <rect x="0" y="22" width="270" height="52" rx="8" fill="#FAFAF7" stroke="#64748B" stroke-width="1.5"/>
-    <text x="135" y="53" fill="#0F172A" text-anchor="middle">{n1}</text>
-
-    <line x1="270" y1="48" x2="320" y2="48" stroke="#0369A1" stroke-width="1.5"/>
-
-    <rect x="320" y="22" width="250" height="52" rx="8" fill="#FAFAF7" stroke="#64748B" stroke-width="1.5"/>
-    <text x="445" y="53" fill="#0F172A" text-anchor="middle">{n2}</text>
-
-    <path d="M 570 48 L 620 48 L 650 22 L 690 22" fill="none" stroke="#047857" stroke-width="1.5"/>
-    <path d="M 570 48 L 620 48 L 650 76 L 690 76" fill="none" stroke="#0369A1" stroke-width="1.5"/>
-
-    <rect x="690" y="-2" width="286" height="44" rx="8" fill="#FAFAF7" stroke="#047857" stroke-width="1.5"/>
-    <text x="833" y="25" fill="#047857" text-anchor="middle">{n3}</text>
-
-    <rect x="690" y="54" width="286" height="44" rx="8" fill="#FAFAF7" stroke="#0369A1" stroke-width="1.5"/>
-    <text x="833" y="81" fill="#0369A1" text-anchor="middle">{n4}</text>
-  </g>
-
-  <text x="112" y="540" fill="#475569" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18">nikidimitrow.com · Nikolay Dimitrow</text>
+  <rect x="96" y="112" width="6" height="296" fill="#0369A1"/>
+  <text x="136" y="140" fill="#475569" font-family="{mono}" font-size="20" letter-spacing="2">{eyebrow}</text>
+  <text x="136" y="240" fill="#0F172A" font-family="{sans}" font-size="52" font-weight="700">{l1}</text>
+  <text x="136" y="310" fill="#0F172A" font-family="{sans}" font-size="52" font-weight="700">{l2}</text>
+  <text x="136" y="390" fill="#334155" font-family="{sans}" font-size="28">{sub}</text>
+  <line x1="96" y1="498" x2="1104" y2="498" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="96" y="548" fill="#475569" font-family="{mono}" font-size="20">nikidimitrow.com · {"Николай Димитров" if lang == "bg" else "Nikolay Dimitrow"}</text>
 </svg>"""
 
 
@@ -104,17 +85,24 @@ def generate_og_images() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-        for lang in ("en", "bg"):
-            svg_code = build_og_svg(lang)
-            svg_path = IMAGES_DIR / f"og-{lang}.svg"
-            svg_path.write_text(svg_code, encoding="utf-8")
-            html = f"<!DOCTYPE html><html><body style='margin:0;padding:0;background:#FAFAF7;'>{svg_code}</body></html>"
-            page.set_content(html)
-            page.screenshot(path=str(IMAGES_DIR / f"og-{lang}.png"))
+        font = (ROOT / "assets/fonts/inter-400-latin.woff2").as_uri()
+        font_cy = (ROOT / "assets/fonts/inter-400-cyrillic.woff2").as_uri()
+        style = (f"<style>@font-face{{font-family:Inter;font-weight:400 700;src:url({font})}}"
+                 f"@font-face{{font-family:Inter;font-weight:400 700;src:url({font_cy});unicode-range:U+0400-045F}}</style>")
+        for kind in OG_TEXT:
+            for lang in ("en", "bg"):
+                name = f"og-{lang}" if kind == "home" else f"og-{kind}-{lang}"
+                svg_code = build_og_svg(kind, lang)
+                (IMAGES_DIR / f"{name}.svg").write_text(svg_code, encoding="utf-8")
+                page.set_content(f"<!DOCTYPE html><html><head>{style}</head>"
+                                 f"<body style='margin:0;background:#FAFAF7'>{svg_code}</body></html>")
+                page.wait_for_timeout(200)
+                page.screenshot(path=str(IMAGES_DIR / f"{name}.png"))
         browser.close()
 
 
 if __name__ == "__main__":
-    generate_icons()
+    if "--og-only" not in sys.argv:
+        generate_icons()
     generate_og_images()
     print("Generated icons and OG images successfully.")

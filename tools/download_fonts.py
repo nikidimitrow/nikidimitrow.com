@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download self-hosted woff2 subsets (Latin + Cyrillic) for Inter and JetBrains Mono."""
+"""Download self-hosted woff2 subsets (Latin + Cyrillic) for Inter (monospace uses the system stack)."""
 
 import re
 import urllib.request
@@ -19,7 +19,6 @@ HEADERS = {
 
 URLS = {
     "inter": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap",
-    "jetbrains-mono": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap",
 }
 
 
