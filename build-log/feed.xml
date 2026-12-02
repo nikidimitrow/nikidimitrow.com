@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Build Log — Nikolay Dimitrow</title>
+  <link href="https://nikidimitrow.com/build-log/feed.xml" rel="self"/>
+  <link href="https://nikidimitrow.com/build-log/"/>
+  <id>https://nikidimitrow.com/build-log/feed.xml</id>
+  <updated>2026-11-13T00:00:00+00:00</updated>
+  <author><name>Nikolay Dimitrow</name></author>
+</feed>

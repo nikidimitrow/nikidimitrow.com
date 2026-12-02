@@ -1,0 +1,260 @@
+---
+title: Проекти
+description: Инженерни казуси и пътна карта: VisDrone INT8 на Jetson Orin Nano, Национален геофонд, Bayesian optimization за сондажи и дрон магнитометрия.
+nav: projects
+---
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Казуси и пътна карта</div>
+          <h1>Проекти</h1>
+          <p class="lead">
+            Всеки проект е структуриран като инженерен казус: проблем → данни → метод → хардуер → резултати → публични ресурси.
+          </p>
+        </div>
+
+        <div class="hero-actions mb-3" role="group" aria-label="Филтрирай проектите по направление">
+          <button class="btn btn-primary" data-filter="all" aria-pressed="true">Всички проекти</button>
+          <button class="btn btn-secondary" data-filter="defense" aria-pressed="false">Dual-Use Edge AI</button>
+          <button class="btn btn-secondary" data-filter="geo" aria-pressed="false">Geo AI</button>
+        </div>
+
+        <!-- E1 -->
+        <article class="case-study" id="visdrone" data-domain="defense">
+          <div class="case-study-header">
+            <div>
+              <div class="tag-list mb-2">
+                <span class="tag tag-cyan">Dual-Use Edge AI</span>
+                <span class="tag">E1</span>
+                <span class="status-badge status-building">в разработка</span>
+              </div>
+              <div class="case-title-row">
+                <h2>VisDrone INT8 бенчмарк (Jetson Orin Nano)</h2>
+                <a href="#visdrone" class="anchor-link" aria-label="Копирай линк към VisDrone INT8 бенчмарк">#</a>
+              </div>
+            </div>
+            <div class="tag-list">
+              <span class="tag">TensorRT</span>
+              <span class="tag">Jetson Orin Nano</span>
+              <span class="tag">ONNX / INT8</span>
+            </div>
+          </div>
+
+          <div class="case-grid">
+            <div class="case-block">
+              <h4>Проблем</h4>
+              <p>Разпознаването на малки обекти от дрон изисква ниска латентност (&lt;30 ms) при строг бюджет за размер, тегло и енергия (SWaP), без облак.</p>
+            </div>
+            <div class="case-block">
+              <h4>Данни</h4>
+              <p>VisDrone2019-DET: въздушни изображения с малки, гъсто разположени и частично закрити обекти.</p>
+            </div>
+            <div class="case-block">
+              <h4>Метод</h4>
+              <p>INT8 калибрация и оптимизация с TensorRT, сравняваща FP32, FP16 и INT8 профили.</p>
+            </div>
+            <div class="case-block">
+              <h4>Хардуер</h4>
+              <p>NVIDIA Jetson Orin Nano (8GB, режими 7W и 15W) с измерване на температурата и реалната консумация.</p>
+            </div>
+          </div>
+
+          <div class="table-caption">
+            <span>План за измерване</span>
+            <span class="status-badge status-planned">планиран</span>
+          </div>
+          <!-- TODO(niki): замени плана за измерване с измерени резултати -->
+          <div class="table-wrap table-planned">
+            <table>
+              <thead>
+                <tr>
+                  <th>Точност</th>
+                  <th>Режим</th>
+                  <th>Целева латентност</th>
+                  <th>Целеви спад mAP</th>
+                  <th>Очаквана консумация</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>FP16 (Базова)</td>
+                  <td>15W</td>
+                  <td>Базова референция</td>
+                  <td>0% (референция)</td>
+                  <td>~12–15 W</td>
+                </tr>
+                <tr>
+                  <td>INT8 (Калибриран)</td>
+                  <td>15W</td>
+                  <td>&lt; 25 ms</td>
+                  <td>&lt; 1.5%</td>
+                  <td>~10–13 W</td>
+                </tr>
+                <tr>
+                  <td>INT8 (Икономичен)</td>
+                  <td>7W</td>
+                  <td>&lt; 45 ms</td>
+                  <td>&lt; 1.5%</td>
+                  <td>~6–7 W</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- TODO(niki): добави реални линкове към GitHub хранилището и бележките по бенчмарка -->
+        </article>
+
+        <!-- G1 -->
+        <article class="case-study" id="geofond" data-domain="geo">
+          <div class="case-study-header">
+            <div>
+              <div class="tag-list mb-2">
+                <span class="tag tag-amber">Основа от данни</span>
+                <span class="tag">G1</span>
+                <span class="status-badge status-building">в разработка</span>
+              </div>
+              <div class="case-title-row">
+                <h2>Набор от данни от Националния геофонд</h2>
+                <a href="#geofond" class="anchor-link" aria-label="Копирай линк към Националния геофонд">#</a>
+              </div>
+            </div>
+            <div class="tag-list">
+              <span class="tag">OCR / Структуриране</span>
+              <span class="tag">Parquet</span>
+              <span class="tag">Hugging Face Datasets</span>
+            </div>
+          </div>
+
+          <div class="case-grid">
+            <div class="case-block">
+              <h4>Проблем</h4>
+              <p>Десетилетия ценни български геоложки проучвания са заключени в сканирани PDF-и и таблици, неизползваеми за ML.</p>
+            </div>
+            <div class="case-block">
+              <h4>Данни</h4>
+              <p>Архивни сондажни дневници, литоложки описания, таблици с анализи и координатни метаданни от Националния геофонд.</p>
+            </div>
+            <div class="case-block">
+              <h4>Метод</h4>
+              <p>Разпознаване на документи, нормализация, валидация на координати и стандартизация в Parquet/JSONL формат.</p>
+            </div>
+            <div class="case-block">
+              <h4>Резултати</h4>
+              <p>Отворен базов набор от данни за възпроизводими Geo AI бенчмаркове и регионално моделиране.</p>
+            </div>
+          </div>
+
+          <!-- TODO(niki): добави линк към Hugging Face Dataset и GitHub кода за обработка -->
+        </article>
+
+        <!-- G5 -->
+        <article class="case-study" id="bo-drilling" data-domain="geo">
+          <div class="case-study-header">
+            <div>
+              <div class="tag-list mb-2">
+                <span class="tag tag-emerald">Geo AI</span>
+                <span class="tag">G5</span>
+                <span class="status-badge status-building">в разработка</span>
+              </div>
+              <div class="case-title-row">
+                <h2>Bayesian optimization за сондажи</h2>
+                <a href="#bo-drilling" class="anchor-link" aria-label="Копирай линк към Bayesian optimization за сондажи">#</a>
+              </div>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Gaussian Processes</span>
+              <span class="tag">BoTorch / GPyTorch</span>
+              <span class="tag">Hugging Face Space</span>
+            </div>
+          </div>
+
+          <div class="case-grid">
+            <div class="case-block">
+              <h4>Проблем</h4>
+              <p>Проучвателното сондиране е скъпо и необратимо. Статичните мрежи губят метри в нискоинформативни зони.</p>
+            </div>
+            <div class="case-block">
+              <h4>Данни</h4>
+              <p>Синтетични 2D/3D анизотропни рудни полета и исторически разпределения на сондажни проби, последвани от полеви данни.</p>
+            </div>
+            <div class="case-block">
+              <h4>Метод</h4>
+              <p>Gaussian Process модели с Matérn ядра и UCB / Expected Improvement стратегии за избор на следващ сондаж.</p>
+            </div>
+            <div class="case-block">
+              <h4>Хардуер / Среда</h4>
+              <p>Лек инференс, публикуван като интерактивна симулация в Hugging Face Space.</p>
+            </div>
+          </div>
+
+          <!-- TODO(niki): добави линк към Hugging Face Space и GitHub хранилището -->
+        </article>
+
+        <!-- G2, G3, G4 -->
+        <div class="grid-3 mb-2">
+          <article class="card" id="deposits-llm" data-domain="geo">
+            <div class="tag-list">
+              <span class="tag">G2</span>
+              <span class="status-badge status-planned">планиран</span>
+            </div>
+            <div class="case-title-row">
+              <h3>Български находища от научната литература</h3>
+              <a href="#deposits-llm" class="anchor-link" aria-label="Копирай линк към Български находища от научната литература">#</a>
+            </div>
+            <p>Извличане на структурирани данни за находища от десетилетия българска геоложка литература с LLM.</p>
+          </article>
+
+          <article class="card" id="pxrf-icp" data-domain="geo">
+            <div class="tag-list">
+              <span class="tag">G3</span>
+              <span class="status-badge status-planned">планиран</span>
+            </div>
+            <div class="case-title-row">
+              <h3>Евтино срещу точно: pXRF → ICP</h3>
+              <a href="#pxrf-icp" class="anchor-link" aria-label="Копирай линк към pXRF към ICP">#</a>
+            </div>
+            <p>Калибриране на ръчен XRF към акредитирани ICP-OES анализи с оценка на несигурността.</p>
+          </article>
+
+          <article class="card" id="automated-mineralogy" data-domain="geo">
+            <div class="tag-list">
+              <span class="tag">G4</span>
+              <span class="status-badge status-planned">планиран</span>
+            </div>
+            <div class="case-title-row">
+              <h3>Нискобюджетна автоматизирана минералогия</h3>
+              <a href="#automated-mineralogy" class="anchor-link" aria-label="Копирай линк към Автоматизирана минералогия">#</a>
+            </div>
+            <p>Сегментация на минерали от SEM-BSE/EDS изображения, валидирана с рентгенова дифракция.</p>
+          </article>
+        </div>
+
+        <!-- B1 -->
+        <article class="case-study" id="drone-mag" data-domain="bridge">
+          <div class="case-study-header">
+            <div>
+              <div class="tag-list mb-2">
+                <span class="tag tag-amber">Мост</span>
+                <span class="tag">B1</span>
+                <span class="status-badge status-planned">планиран</span>
+              </div>
+              <div class="case-title-row">
+                <h2>Edge-AI магнитометрия с дрон</h2>
+                <a href="#drone-mag" class="anchor-link" aria-label="Копирай линк към Edge-AI магнитометрия с дрон">#</a>
+              </div>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Магнитометрия</span>
+              <span class="tag">Отворен хардуер</span>
+              <span class="tag">Dual-Use</span>
+            </div>
+          </div>
+          <p>
+            Отворен хардуер за магнитометър с детекция на аномалии на борда — един стек, две мисии (проучване на полезни изкопаеми и откриване на UXO).
+          </p>
+          <div class="card-footer">
+            <a href="/bg/lab.html" class="btn-link">Хардуерна лаборатория →</a>
+          </div>
+        </article>
+      </div>
+    </section>
