@@ -1,0 +1,397 @@
+{
+  "base_url": "https://nikidimitrow.com",
+  "author": "Nikolay Dimitrow",
+  "github": "https://github.com/nikidimitrow",
+  "email_user": "nikidimitrow",
+  "email_domain": "gmail.com",
+  "newsletter_form_url": "",
+  "newsletter_email_field": "email",
+  "redirects": [
+    {
+      "from": "/projects.html",
+      "to": "/work/",
+      "hash_map": {
+        "visdrone": "/work/visdrone-int8.html",
+        "geofond": "/work/national-geofond-dataset.html",
+        "bo-drilling": "/work/drilling-bayesian-optimization.html",
+        "deposits-llm": "/work/mineral-deposits-from-literature.html",
+        "pxrf-icp": "/work/pxrf-to-icp.html",
+        "automated-mineralogy": "/work/low-cost-automated-mineralogy.html",
+        "drone-mag": "/work/drone-magnetometry.html"
+      }
+    },
+    {
+      "from": "/focus.html",
+      "to": "/about.html#focus"
+    },
+    {
+      "from": "/research.html",
+      "to": "/work/"
+    },
+    {
+      "from": "/notes/drafts/01-what-should-we-measure-next.html",
+      "to": "/notes.html",
+      "bg": false
+    },
+    {
+      "from": "/notes/drafts/02-kriging-is-a-gaussian-process.html",
+      "to": "/notes.html",
+      "bg": false
+    },
+    {
+      "from": "/notes/drafts/03-mining-a-library-llms.html",
+      "to": "/notes.html",
+      "bg": false
+    },
+    {
+      "from": "/notes/drafts/04-int8-jetson-orin-visdrone.html",
+      "to": "/notes.html",
+      "bg": false
+    },
+    {
+      "from": "/notes/drafts/05-from-iso26262-to-ai-in-the-field.html",
+      "to": "/notes.html",
+      "bg": false
+    }
+  ],
+  "i18n": {
+    "en": {
+      "site_name": "Nikolay Dimitrow",
+      "brand_first": "Nikolay",
+      "brand_last": "Dimitrow",
+      "logo_alt": "Nikolay Dimitrow logo",
+      "default_description": "Safety-critical systems architect building edge AI and Geo AI for field systems.",
+      "og_locale": "en_US",
+      "skip": "Skip to content",
+      "menu": "Menu",
+      "menu_label": "Toggle navigation",
+      "nav_label": "Primary",
+      "lang_label": "Language switcher",
+      "theme_auto_aria": "Theme: auto",
+      "theme_auto_short": "Auto",
+      "other_lang_name": "Български (BG)",
+      "email_label": "Email",
+      "nav": [
+        [
+          "work",
+          "/work/",
+          "Work"
+        ],
+        [
+          "build-log",
+          "/build-log/",
+          "Build Log"
+        ],
+        [
+          "notes",
+          "/notes.html",
+          "Notes"
+        ],
+        [
+          "lab",
+          "/lab.html",
+          "Lab"
+        ],
+        [
+          "about",
+          "/about.html",
+          "About"
+        ],
+        [
+          "contact",
+          "/contact.html",
+          "Contact"
+        ]
+      ],
+      "footer_tagline": "Safety-critical edge AI for ground autonomy & Geo AI",
+      "footer_site_heading": "Site",
+      "footer_site": [
+        [
+          "/now.html",
+          "Now"
+        ],
+        [
+          "/consulting.html",
+          "Consulting"
+        ],
+        [
+          "/about.html#dual-use-policy",
+          "Dual-use policy"
+        ]
+      ],
+      "footer_feeds_heading": "Follow",
+      "footer_feeds": [
+        [
+          "/feed.xml",
+          "Everything (Atom)"
+        ],
+        [
+          "/notes/feed.xml",
+          "Notes"
+        ],
+        [
+          "/build-log/feed.xml",
+          "Build Log"
+        ]
+      ],
+      "footer_profiles_heading": "Profiles",
+      "newsletter": "Newsletter",
+      "feed_all_title": "Nikolay Dimitrow — all updates",
+      "feed_notes_title": "Notes — Nikolay Dimitrow",
+      "feed_log_title": "Build Log — Nikolay Dimitrow",
+      "feed_all_short": "Everything (Atom)",
+      "feed_notes_short": "Notes only",
+      "feed_log_short": "Build Log only",
+      "moved_title": "Moved",
+      "moved_text": "This page has moved to",
+      "draft_banner": "DRAFT — not published, not listed, not in any feed.",
+      "draft": "draft",
+      "undated": "undated",
+      "months": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "todo_text": "In progress.",
+      "work_name": "Work",
+      "log_name": "Build Log",
+      "notes_name": "Notes",
+      "issue": "No.",
+      "in_english": "",
+      "in_english_short": "in English",
+      "latest_notes": "Latest notes",
+      "all": "All",
+      "filter_series": "Filter by series",
+      "all_notes": "All notes",
+      "log_empty": "The first entry, Build Log #0, is being written. Subscribe to the <a href=\"/build-log/feed.xml\">Build Log feed</a> to get it.",
+      "notes_empty": "No notes are published yet. The first ones are in draft; the <a href=\"/notes/feed.xml\">Notes feed</a> will pick them up.",
+      "subscribe_heading": "Follow the build",
+      "subscribe_text": "New Build Log entries and notes, via Atom/RSS. No tracking.",
+      "newsletter_label": "Or get them by email",
+      "newsletter_button": "Subscribe",
+      "status": {
+        "planned": "planned",
+        "in-progress": "in progress",
+        "done": "done"
+      },
+      "domains": {
+        "geo-ai": "Geo AI",
+        "edge-ai": "Edge AI",
+        "safety": "Safety"
+      },
+      "case_headings": {
+        "problem": "Problem",
+        "constraints": "Constraints",
+        "approach": "Approach",
+        "results": "Results",
+        "safety": "Safety & verification",
+        "artifacts": "Artifacts",
+        "related": "Related Build Log & Notes"
+      },
+      "log_headings": {
+        "goal": "Goal this month",
+        "done": "What was done",
+        "broke": "What broke",
+        "numbers": "Numbers & measurements",
+        "next": "Next step",
+        "media": "Photos, traces & plots"
+      },
+      "subsystems": {
+        "imx-ros2": "i.MX / ROS 2",
+        "zephyr-m7": "Zephyr / M7",
+        "esp32-monitor": "ESP32 monitor",
+        "fpga-monitor": "FPGA monitor",
+        "magnetometer": "Magnetometer",
+        "chassis": "Chassis",
+        "field-test": "Field test"
+      },
+      "phases": {
+        "phase-0": "Phase 0 · The stand & bring-up"
+      },
+      "series": {
+        "cheap-information": "Cheap Information",
+        "build-log": "Build Log",
+        "edge-ai-field-notes": "Edge AI Field Notes",
+        "safety-critical-ai": "Safety-Critical AI"
+      }
+    },
+    "bg": {
+      "site_name": "Николай Димитров",
+      "brand_first": "Николай",
+      "brand_last": "Димитров",
+      "logo_alt": "Николай Димитров лого",
+      "default_description": "Архитект на системи, критични за безопасността: edge AI и Geo AI за полеви системи.",
+      "og_locale": "bg_BG",
+      "skip": "Към съдържанието",
+      "menu": "Меню",
+      "menu_label": "Отвори менюто",
+      "nav_label": "Основна навигация",
+      "lang_label": "Избор на език",
+      "theme_auto_aria": "Тема: автоматична",
+      "theme_auto_short": "Авто",
+      "other_lang_name": "English (EN)",
+      "email_label": "Имейл",
+      "nav": [
+        [
+          "work",
+          "/work/",
+          "Проекти"
+        ],
+        [
+          "build-log",
+          "/build-log/",
+          "Дневник"
+        ],
+        [
+          "notes",
+          "/notes.html",
+          "Бележки"
+        ],
+        [
+          "lab",
+          "/lab.html",
+          "Лаборатория"
+        ],
+        [
+          "about",
+          "/about.html",
+          "За мен"
+        ],
+        [
+          "contact",
+          "/contact.html",
+          "Контакт"
+        ]
+      ],
+      "footer_tagline": "Edge AI, критичен за безопасността, за наземна автономност и Geo AI",
+      "footer_site_heading": "Сайт",
+      "footer_site": [
+        [
+          "/now.html",
+          "Сега"
+        ],
+        [
+          "/consulting.html",
+          "Консултации"
+        ],
+        [
+          "/about.html#dual-use-policy",
+          "Политика за двойна употреба"
+        ]
+      ],
+      "footer_feeds_heading": "Абонамент",
+      "footer_feeds": [
+        [
+          "/feed.xml",
+          "Всичко (Atom, EN)"
+        ],
+        [
+          "/notes/feed.xml",
+          "Бележки (EN)"
+        ],
+        [
+          "/build-log/feed.xml",
+          "Дневник (EN)"
+        ]
+      ],
+      "footer_profiles_heading": "Профили",
+      "newsletter": "Бюлетин",
+      "feed_all_title": "Николай Димитров — всички обновления",
+      "feed_notes_title": "Бележки — Николай Димитров",
+      "feed_log_title": "Дневник — Николай Димитров",
+      "feed_all_short": "Всичко (Atom)",
+      "feed_notes_short": "Само бележки",
+      "feed_log_short": "Само дневника",
+      "moved_title": "Преместено",
+      "moved_text": "Страницата е преместена на",
+      "draft_banner": "ЧЕРНОВА — не е публикувана, не присъства в списъци и абонаменти.",
+      "draft": "чернова",
+      "undated": "без дата",
+      "months": [
+        "януари",
+        "февруари",
+        "март",
+        "април",
+        "май",
+        "юни",
+        "юли",
+        "август",
+        "септември",
+        "октомври",
+        "ноември",
+        "декември"
+      ],
+      "todo_text": "В процес.",
+      "work_name": "Проекти",
+      "log_name": "Дневник",
+      "notes_name": "Бележки",
+      "issue": "Бр.",
+      "in_english": "Тази бележка е на английски.",
+      "in_english_short": "на английски",
+      "latest_notes": "Последни бележки",
+      "all": "Всички",
+      "filter_series": "Филтър по серия",
+      "all_notes": "Всички бележки",
+      "log_empty": "Първият запис, Дневник #0, се пише в момента. Абонирайте се за <a href=\"/build-log/feed.xml\">емисията на дневника</a>, за да го получите.",
+      "notes_empty": "Все още няма публикувани бележки. Първите са в чернова; <a href=\"/notes/feed.xml\">емисията с бележки</a> ще ги покаже.",
+      "subscribe_heading": "Следете изграждането",
+      "subscribe_text": "Нови записи в дневника и бележки чрез Atom/RSS. Без проследяване.",
+      "newsletter_label": "Или ги получавайте по имейл",
+      "newsletter_button": "Абонирай се",
+      "status": {
+        "planned": "планиран",
+        "in-progress": "в процес",
+        "done": "завършен"
+      },
+      "domains": {
+        "geo-ai": "Geo AI",
+        "edge-ai": "Edge AI",
+        "safety": "Безопасност"
+      },
+      "case_headings": {
+        "problem": "Проблем",
+        "constraints": "Ограничения",
+        "approach": "Подход",
+        "results": "Резултати",
+        "safety": "Безопасност и верификация",
+        "artifacts": "Артефакти",
+        "related": "Свързани записи и бележки"
+      },
+      "log_headings": {
+        "goal": "Цел за месеца",
+        "done": "Какво беше направено",
+        "broke": "Какво се счупи",
+        "numbers": "Числа и измервания",
+        "next": "Следваща стъпка",
+        "media": "Снимки, осцилограми и графики"
+      },
+      "subsystems": {
+        "imx-ros2": "i.MX / ROS 2",
+        "zephyr-m7": "Zephyr / M7",
+        "esp32-monitor": "ESP32 монитор",
+        "fpga-monitor": "FPGA монитор",
+        "magnetometer": "Магнитометър",
+        "chassis": "Шаси",
+        "field-test": "Полеви тест"
+      },
+      "phases": {
+        "phase-0": "Фаза 0 · Стендът и първоначалното пускане"
+      },
+      "series": {
+        "cheap-information": "Cheap Information",
+        "build-log": "Build Log",
+        "edge-ai-field-notes": "Edge AI Field Notes",
+        "safety-critical-ai": "Safety-Critical AI"
+      }
+    }
+  }
+}

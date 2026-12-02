@@ -3,333 +3,272 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Николай Димитров — Edge AI за полеви сензори</title>
-  <meta name="description" content="Архитект на системи, критични за безопасността. Евтини измервания, решения с доверие — от недрата до въздуха.">
+  <title>Николай Димитров — Автономни полеви системи, които знаят кога да спрат</title>
+  <meta name="description" content="Edge AI, критичен за безопасността, за мини и за земята под тях — от сензора до аргумента за безопасност, изграден и измерен публично.">
   <link rel="canonical" href="https://nikidimitrow.com/bg/">
   <link rel="alternate" hreflang="en" href="https://nikidimitrow.com/">
   <link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/">
   <link rel="alternate" hreflang="x-default" href="https://nikidimitrow.com/">
+  <link rel="alternate" type="application/atom+xml" title="Николай Димитров — всички обновления" href="/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="Бележки — Николай Димитров" href="/notes/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="Дневник — Николай Димитров" href="/build-log/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Николай Димитров — Edge AI за полеви сензори">
-  <meta property="og:description" content="Евтини измервания. Решения с доверие. AI, който работи в сензора, а не в облака.">
+  <meta property="og:locale" content="bg_BG">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Николай Димитров — Автономни полеви системи, които знаят кога да спрат">
+  <meta property="og:description" content="Edge AI, критичен за безопасността, за мини и за земята под тях — от сензора до аргумента за безопасност, изграден и измерен публично.">
   <meta property="og:url" content="https://nikidimitrow.com/bg/">
-  <meta property="og:image" content="https://nikidimitrow.com/assets/images/logo.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Николай Димитров — Edge AI за полеви сензори">
-  <meta name="twitter:description" content="Евтини измервания. Решения с доверие. AI в сензора, от недрата до въздуха.">
-  <link rel="alternate" type="application/atom+xml" title="Бележки — Николай Димитров" href="../feed.xml">
-  <link rel="icon" type="image/png" href="../assets/images/logo.png">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Nikolay Dimitrow",
-    "alternateName": "Николай Димитров",
-    "url": "https://nikidimitrow.com/bg/",
-    "jobTitle": "Principal софтуерен и системен архитект",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "София",
-      "addressCountry": "BG"
-    },
-    "sameAs": [
-      "https://github.com/nikidimitrow"
-    ]
-  }
-  </script>
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-bg.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Николай Димитров — Автономни полеви системи, които знаят кога да спрат">
+  <meta name="twitter:description" content="Edge AI, критичен за безопасността, за мини и за земята под тях — от сензора до аргумента за безопасност, изграден и измерен публично.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-bg.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Към съдържанието</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <img src="../assets/images/logo.png" alt="Николай Димитров лого" class="brand-logo">
-        <div class="brand-text">
-          <span class="brand-name">Николай Димитров</span>
-          <span class="brand-role">Edge AI · Safety-Critical</span>
-        </div>
+      <a href="/bg/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Николай Димитров лого" class="brand-logo">
+        </picture>
+        <span class="brand-name">Николай <span class="brand-last">Димитров</span></span>
       </a>
-
-      <button class="nav-toggle" aria-label="Отвори менюто" aria-expanded="false">МЕНЮ</button>
-
-      <div class="nav-wrapper">
-        <ul class="nav-links">
-          <li><a href="index.html" class="active">Начало</a></li>
-          <li><a href="focus.html">Фокус</a></li>
-          <li><a href="projects.html">Проекти</a></li>
-          <li><a href="research.html">Изследвания</a></li>
-          <li><a href="notes.html">Бележки</a></li>
-          <li><a href="lab.html">Лаборатория</a></li>
-          <li><a href="about.html">За мен</a></li>
-          <li><a href="consulting.html">Консултации</a></li>
-          <li><a href="now.html">Сега</a></li>
-          <li><a href="contact.html">Контакти</a></li>
-        </ul>
+      <button class="nav-toggle" aria-label="Отвори менюто" aria-controls="site-nav" aria-expanded="false">Меню</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Основна навигация">
+          <ul class="nav-links">
+            <li><a href="/bg/work/">Проекти</a></li>
+            <li><a href="/bg/build-log/">Дневник</a></li>
+            <li><a href="/bg/notes.html">Бележки</a></li>
+            <li><a href="/bg/lab.html">Лаборатория</a></li>
+            <li><a href="/bg/about.html">За мен</a></li>
+            <li><a href="/bg/contact.html" class="nav-cta">Контакт</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <button type="button" class="theme-toggle" aria-label="Тема: автоматична" title="Тема: автоматична" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Авто</span></button>
         <div class="lang-switch" aria-label="Избор на език">
-          <a href="../index.html">EN</a>
-          <a href="index.html" class="active">BG</a>
+          <a href="/" lang="en">EN</a>
+          <a href="/bg/" class="active" aria-current="true">BG</a>
+        </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">От недрата до въздушното пространство · Интелект в устройството</div>
-        <h1>Edge AI за полеви сензори — от недрата до въздуха.</h1>
-        <p class="hero-subheadline">Евтини измервания. Решения с доверие.</p>
+        <div class="eyebrow">Архитект на системи, критични за безопасността · София</div>
+        <h1>Автономни полеви системи, които знаят къде са — и кога да спрат.</h1>
         <p class="lead">
-          Архитект на системи, критични за безопасността. Създавам AI, който работи в сензора, а не в облака, и превръща евтините полеви данни в решения, на които може да се разчита при ограничения на енергия, закъснение и надеждност.
+          Edge AI, критичен за безопасността, за мини и за земята под тях: от сензора до аргумента за безопасност, изграден и измерен публично.
         </p>
-
+        <!-- TODO(Niki): check BG — hero headline and subline -->
         <div class="hero-actions">
-          <a href="projects.html" class="btn btn-primary">Проектите</a>
-          <a href="notes.html" class="btn btn-secondary">Бележки</a>
-          <a href="consulting.html" class="btn-link">Архитектура и консултации →</a>
+          <a href="#flagship" class="btn btn-primary">Към основния проект</a>
+          <a href="/bg/build-log/" class="btn-link">Към дневника →</a>
         </div>
-
-        <div class="trust-bar">
-          <div class="trust-item">
-            <span class="trust-label">15+ години Safety-Critical</span>
-            <span class="trust-value">Автомобилни системи в производство: ISO 26262, QNX, хипервизори</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-label">Верификация и строгост</span>
-            <span class="trust-value">Формална верификация, детерминирано изпълнение и изолация на откази</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-label">Собствен хардуер</span>
-            <span class="trust-value">Цялостни решения: сензорно събиране, edge изчисления и полеви логери</span>
-          </div>
+        <div class="proof-strip">
+          <div class="proof-item"><span class="proof-value">15+ г.</span><span class="proof-label">safety-critical автомобилни системи</span></div>
+          <div class="proof-item"><span class="proof-value">ISO 26262</span><span class="proof-label">серийни програми</span></div>
+          <div class="proof-item"><span class="proof-value">8</span><span class="proof-label">отворени казуса</span></div>
+          <div class="proof-item"><span class="proof-value">EN / BG</span><span class="proof-label">работни езици</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Основни направления</div>
-          <h2>Две направления, една инженерна нишка</h2>
-          <p class="lead">
-            Независимо дали става дума за геологопроучване или работа във въздушното пространство, полевите системи не могат да разчитат на връзка с облака.
-          </p>
-        </div>
-
-        <div class="grid-2">
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Geo AI</span>
-              <span class="tag">Подземно проучване</span>
-              <span class="tag">Последователни решения</span>
-            </div>
-            <h3>Geo AI и проучване на полезни изкопаеми</h3>
-            <p>
-              Последователно вземане на решения при геоложка несигурност. Bayesian optimization за планиране на сондажи, дигитализирани архивни данни и анализ на място за проучвателни екипи.
-            </p>
-            <div class="card-footer">
-              <a href="focus.html#geo-ai">Към Geo AI →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-cyan">Dual-Use Edge AI</span>
-              <span class="tag">Въздушно пространство</span>
-              <span class="tag">Устойчиви системи</span>
-            </div>
-            <h3>Dual-use и устойчив Edge AI</h3>
-            <p>
-              Въздушно разпознаване с ниска консумация (SWaP), INT8 квантуван инференс върху Jetson Orin, сливане на данни от сензори и отказоустойчиви вградени архитектури.
-            </p>
-            <div class="card-footer">
-              <a href="focus.html#dual-use">Към Dual-Use Edge →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="bridge-box">
-          <div>
-            <div class="eyebrow">Мостът между двете</div>
-            <h2>Геофизика с дронове: един стек, две мисии</h2>
-            <p>
-              Магнитометрията и георадарът (GPR) от дрон разчитат на една и съща сензорна физика, синхронизация, филтриране на шума и детекция на аномалии върху устройството — както при <strong>проучване на полезни изкопаеми</strong>, така и при <strong>откриване на неизбухнали боеприпаси (UXO)</strong>.
-            </p>
-            <p>
-              Сензорът, обработката и AI върху устройството са едни и същи — различна е само целта.
-            </p>
-          </div>
-          <div class="bridge-specs">
-            <div class="bridge-spec-row">
-              <span>Сензори</span>
-              <span>Магнитометрия / GPR</span>
-            </div>
-            <div class="bridge-spec-row">
-              <span>Изчисления</span>
-              <span>На борда (Jetson / MCU)</span>
-            </div>
-            <div class="bridge-spec-row">
-              <span>Мисия А</span>
-              <span>Полезни изкопаеми</span>
-            </div>
-            <div class="bridge-spec-row">
-              <span>Мисия Б</span>
-              <span>Откриване на UXO</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Пътна карта и активна работа</div>
-          <h2>Отворена разработка (Building in public)</h2>
-          <p class="lead">
-            Отворени набори от данни, възпроизводими бенчмаркове и хардуерни прототипи — проследявани открито от идея до публикация.
-          </p>
-        </div>
-
-        <div id="building-in-public-list" class="status-list" aria-live="polite">
-          <noscript>
-            <a href="projects.html" class="status-row">
-              <span class="status-id">ALL</span>
-              <span class="status-title">Виж всички 7 проекта (E1, G1–G5, B1)</span>
-              <span class="status-desc">VisDrone INT8, Геофонд, Литература с LLM, pXRF→ICP, Минералогия, Сондажи BO, Дрон магнитометрия.</span>
-              <span class="status-badge status-building">Проекти</span>
-            </a>
-          </noscript>
+    <section class="section" id="flagship" aria-labelledby="flagship-h">
+      <div class="container prose-wide">
+        <div class="eyebrow">Основен проект · в процес</div>
+        <h2 id="flagship-h">Автономна минна вагонетка с двойно предназначение</h2>
+        <p class="lead">
+          Малка автономна вагонетка за мини и други терени без връзка. Тя трябва да знае къде е без GNSS и без радиовръзка — и да спре безопасно, когато не знае. Носи магнитометър, който картира това, което е под нея.
+        </p>
+        <figure class="diagram">
+  <!-- TODO(Niki): confirm the block interfaces (bus/protocol per arrow) and what each monitor can command (e.g. stop) -->
+  <svg class="dg dg-wide" viewBox="0 0 800 330" role="img" aria-labelledby="mc-t-bg mc-d-bg">
+    <title id="mc-t-bg">Архитектура на минната вагонетка</title>
+    <desc id="mc-d-bg">Магнитометър RM3100 като полезен товар, с режими за руда и за UXO, подава данни към i.MX 8M Plus. Ядрата Cortex-A53 изпълняват Linux с ROS 2 Jazzy, а ядрото Cortex-M7 изпълнява Zephyr. Два независими монитора за безопасност надзирават изчислителния блок: ESP32-C3 и формално верифициран монитор на GateMate FPGA.</desc>
+    <text class="dg-group" x="20" y="108">Полезен товар</text>
+    <rect class="dg-box" x="20" y="120" width="180" height="100" rx="6"/>
+    <text class="dg-title" x="110" y="155" text-anchor="middle">RM3100</text>
+    <text class="dg-sub" x="110" y="177" text-anchor="middle">магнитометър</text>
+    <text class="dg-sub dg-accent" x="110" y="199" text-anchor="middle">режими: руда · UXO</text>
+    <line class="dg-line" x1="200" y1="170" x2="252" y2="170" marker-end="url(#mc-arrow-bg)"/>
+    <text class="dg-edge" x="226" y="160" text-anchor="middle">данни</text>
+    <rect class="dg-group-box" x="254" y="30" width="262" height="280" rx="8"/>
+    <text class="dg-group" x="268" y="56">i.MX 8M Plus (Olimex SOM)</text>
+    <rect class="dg-box" x="270" y="72" width="230" height="100" rx="6"/>
+    <text class="dg-title" x="385" y="112" text-anchor="middle">Cortex-A53</text>
+    <text class="dg-sub" x="385" y="136" text-anchor="middle">Linux · ROS 2 Jazzy</text>
+    <rect class="dg-box" x="270" y="190" width="230" height="100" rx="6"/>
+    <text class="dg-title" x="385" y="230" text-anchor="middle">Cortex-M7</text>
+    <text class="dg-sub" x="385" y="254" text-anchor="middle">Zephyr RTOS</text>
+    <text class="dg-group" x="590" y="56">Независими монитори за безопасност</text>
+    <rect class="dg-box dg-safety" x="590" y="72" width="190" height="100" rx="6"/>
+    <text class="dg-title" x="685" y="112" text-anchor="middle">ESP32-C3</text>
+    <text class="dg-sub" x="685" y="136" text-anchor="middle">независим монитор</text>
+    <rect class="dg-box dg-safety" x="590" y="190" width="190" height="100" rx="6"/>
+    <text class="dg-title" x="685" y="230" text-anchor="middle">GateMate FPGA</text>
+    <text class="dg-sub" x="685" y="254" text-anchor="middle">формално верифициран</text>
+    <line class="dg-line dg-dash" x1="590" y1="122" x2="518" y2="122" marker-end="url(#mc-arrow-bg)"/>
+    <line class="dg-line dg-dash" x1="590" y1="240" x2="518" y2="240" marker-end="url(#mc-arrow-bg)"/>
+    <text class="dg-edge" x="554" y="181" text-anchor="middle">надзор</text>
+    <defs><marker id="mc-arrow-bg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  </svg>
+  <svg class="dg dg-narrow" viewBox="0 0 340 600" role="img" aria-labelledby="mcn-t-bg mcn-d-bg">
+    <title id="mcn-t-bg">Архитектура на минната вагонетка</title>
+    <desc id="mcn-d-bg">Магнитометър RM3100 като полезен товар, с режими за руда и за UXO, подава данни към i.MX 8M Plus. Ядрата Cortex-A53 изпълняват Linux с ROS 2 Jazzy, а ядрото Cortex-M7 изпълнява Zephyr. Два независими монитора за безопасност надзирават изчислителния блок: ESP32-C3 и формално верифициран монитор на GateMate FPGA.</desc>
+    <text class="dg-group" x="20" y="22">Полезен товар</text>
+    <rect class="dg-box" x="20" y="32" width="300" height="80" rx="6"/>
+    <text class="dg-title" x="170" y="62" text-anchor="middle">RM3100 магнитометър</text>
+    <text class="dg-sub dg-accent" x="170" y="88" text-anchor="middle">режими: руда · UXO</text>
+    <line class="dg-line" x1="170" y1="112" x2="170" y2="146" marker-end="url(#mcn-arrow-bg)"/>
+    <text class="dg-edge" x="182" y="134">данни</text>
+    <rect class="dg-group-box" x="10" y="148" width="320" height="250" rx="8"/>
+    <text class="dg-group" x="24" y="172">i.MX 8M Plus (Olimex SOM)</text>
+    <rect class="dg-box" x="24" y="184" width="292" height="94" rx="6"/>
+    <text class="dg-title" x="170" y="220" text-anchor="middle">Cortex-A53</text>
+    <text class="dg-sub" x="170" y="244" text-anchor="middle">Linux · ROS 2 Jazzy</text>
+    <rect class="dg-box" x="24" y="292" width="292" height="94" rx="6"/>
+    <text class="dg-title" x="170" y="328" text-anchor="middle">Cortex-M7</text>
+    <text class="dg-sub" x="170" y="352" text-anchor="middle">Zephyr RTOS</text>
+    <line class="dg-line dg-dash" x1="90" y1="458" x2="90" y2="402" marker-end="url(#mcn-arrow-bg)"/>
+    <line class="dg-line dg-dash" x1="250" y1="458" x2="250" y2="402" marker-end="url(#mcn-arrow-bg)"/>
+    <text class="dg-edge" x="170" y="432" text-anchor="middle">надзор</text>
+    <text class="dg-group" x="20" y="452">Независими монитори за безопасност</text>
+    <rect class="dg-box dg-safety" x="10" y="460" width="155" height="100" rx="6"/>
+    <text class="dg-title" x="87" y="500" text-anchor="middle">ESP32-C3</text>
+    <text class="dg-sub" x="87" y="524" text-anchor="middle">независим монитор</text>
+    <rect class="dg-box dg-safety" x="175" y="460" width="155" height="100" rx="6"/>
+    <text class="dg-title" x="252" y="500" text-anchor="middle">GateMate FPGA</text>
+    <text class="dg-sub" x="252" y="524" text-anchor="middle">формално верифициран</text>
+    <defs><marker id="mcn-arrow-bg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  </svg>
+  <figcaption>Опростена архитектура на стенда. Връзките между блоковете се описват в дневника, докато се изграждат.</figcaption>
+</figure>
+        <dl class="modes">
+          <dt>Руда — Geo AI</dt><dd>Магнитно картиране в помощ на проучването на полезни изкопаеми.</dd>
+          <dt>UXO — хуманитарно разминиране</dt><dd>Магнитно картиране на аномалии в помощ на хуманитарното разминиране.</dd>
+        </dl>
+        <div class="hero-actions mt-2">
+          <a href="/bg/work/mine-cart.html" class="btn btn-secondary">Казусът</a>
+          <a href="/bg/build-log/" class="btn-link">Следете го в дневника →</a>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Избрана работа</div>
-          <h2>Първите три проекта</h2>
-          <p class="lead">
-            Фокусирани и възпроизводими проекти: бенчмарк за edge зрение, симулация за последователно сондиране и отворен геоложки набор от данни.
-          </p>
+    <section class="section" aria-labelledby="log-h">
+      <div class="container prose-wide">
+        <div class="section-header row-header">
+          <h2 id="log-h">Последно от дневника</h2>
+          <a href="/bg/build-log/" class="btn-link">Всички записи →</a>
         </div>
+        <p class="empty-note">Първият запис, Дневник #0, се пише в момента. Абонирайте се за <a href="/build-log/feed.xml">емисията на дневника</a>, за да го получите.</p>
+      </div>
+    </section>
 
+    <section class="section" aria-labelledby="work-h">
+      <div class="container">
+        <div class="section-header row-header">
+          <h2 id="work-h">Избрани проекти</h2>
+          <a href="/bg/work/" class="btn-link">Всички казуси →</a>
+        </div>
         <div class="grid-3">
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-cyan">Dual-Use Edge</span>
-              <span class="tag">Jetson Orin Nano</span>
-              <span class="tag">INT8</span>
-            </div>
-            <h3>VisDrone INT8 бенчмарк</h3>
-            <p>
-              Въздушна детекция на обекти, квантувана до INT8 с TensorRT на Jetson Orin Nano. Пълно профилиране на латентността, точността (mAP) и консумацията на енергия.
-            </p>
-            <div class="card-footer">
-              <a href="projects.html#visdrone">Виж казуса →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Geo AI</span>
-              <span class="tag">Bayesian Opt</span>
-              <span class="tag">HF Space</span>
-            </div>
-            <h3>Bayesian optimization за сондажи</h3>
-            <p>
-              Интерактивна симулация за последователно позициониране на сондажи чрез Gaussian Processes, максимизираща информацията за рудното тяло на пробит метър.
-            </p>
-            <div class="card-footer">
-              <a href="projects.html#bo-drilling">Виж казуса →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-amber">Основа от данни</span>
-              <span class="tag">Геофонд</span>
-              <span class="tag">Hugging Face</span>
-            </div>
-            <h3>Набор от данни от Националния геофонд</h3>
-            <p>
-              Дигитализиране, структуриране и публикуване на архивни геоложки записи в машинночетим формат за решаване на недостига на данни в Geo AI.
-            </p>
-            <div class="card-footer">
-              <a href="projects.html#geofond">Виж казуса →</a>
-            </div>
-          </article>
-        </div>
+<article class="card">
+  <div class="tag-list"><span class="status-badge status-in-progress">в процес</span><span class="tag">Edge AI</span></div>
+  <h3><a href="/bg/work/visdrone-int8.html" class="stretched-link">VisDrone INT8 бенчмарк (Jetson Orin Nano)</a></h3>
+  <p>Разпознаване на обекти от въздуха, квантувано до INT8 с TensorRT върху Jetson Orin Nano, при ограничения за температура и SWaP.</p>
+</article>
+<article class="card">
+  <div class="tag-list"><span class="status-badge status-in-progress">в процес</span><span class="tag">Geo AI</span></div>
+  <h3><a href="/bg/work/drilling-bayesian-optimization.html" class="stretched-link">Bayesian optimization за сондажи</a></h3>
+  <p>Интерактивна симулация на последователно разполагане на сондажи с Gaussian processes — повече информация на пробит метър.</p>
+</article>
+<article class="card">
+  <div class="tag-list"><span class="status-badge status-in-progress">в процес</span><span class="tag">Geo AI</span></div>
+  <h3><a href="/bg/work/national-geofond-dataset.html" class="stretched-link">Набор от данни от Националния геофонд</a></h3>
+  <p>Дигитализиране, структуриране и публикуване на архивни геоложки данни от България в машинно четими формати за регионален Geo AI.</p>
+</article>
+</div>
+        <p class="muted mt-2">Още: един стек, две мисии — <a href="/bg/work/drone-magnetometry.html">edge-AI магнитометрия с дрон</a> за руда и UXO.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Статии</div>
-          <h2>Последни бележки</h2>
-          <p class="lead">
-            Чернови в процес на подготовка в сериите Евтина информация, Дневник, Edge AI и Системи, критични за безопасността.
+    
+
+    <section class="section-tight" aria-labelledby="about-h">
+      <div class="container prose-wide">
+        <div class="about-strip">
+          <h2 id="about-h">За мен</h2>
+          <p>
+            Над 15 години създавах вградени системи, критични за безопасността, за автомобилната индустрия по ISO 26262 — хипервайзори, QNX, интеграция на много доставчици, формална верификация. Сега прилагам същата дисциплина в edge AI и Geo AI за полеви системи, които работят там, където няма мрежа и няма втори шанс.
           </p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Cheap Information</span>
-              <span class="tag">Очаквайте скоро</span>
-            </div>
-            <h3>What should we measure next? A systems architect's road into Geo AI</h3>
-            <div class="card-footer">
-              <a href="notes.html">Към бележките →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Cheap Information</span>
-              <span class="tag">Очаквайте скоро</span>
-            </div>
-            <h3>Kriging is a Gaussian process: the bridge between geostatistics and ML</h3>
-            <div class="card-footer">
-              <a href="notes.html">Към бележките →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-amber">Build Log</span>
-              <span class="tag">Очаквайте скоро</span>
-            </div>
-            <h3>Mining a library: extracting Bulgarian mineral deposits with LLMs</h3>
-            <div class="card-footer">
-              <a href="notes.html">Към бележките →</a>
-            </div>
-          </article>
+          <p><a href="/bg/about.html" class="btn-link">Повече за мен →</a></p>
         </div>
       </div>
     </section>
+
+    <section class="section" id="subscribe" aria-labelledby="subscribe-h">
+  <div class="container">
+    <div class="subscribe-band">
+      <h2 id="subscribe-h">Следете изграждането</h2>
+      <p>Нови записи в дневника и бележки чрез Atom/RSS. Без проследяване.</p>
+      <ul class="feed-links" role="list"><li><a href="/feed.xml">Всичко (Atom)</a></li><li><a href="/notes/feed.xml">Само бележки</a></li><li><a href="/build-log/feed.xml">Само дневника</a></li></ul>
+      <!-- Newsletter slot: set newsletter_form_url in src/site.json to render a plain POST form here. TODO(Niki): choose a provider (see REDESIGN_PLAN.md §6). -->
+    </div>
+  </div>
+</section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-meta">
-        <strong>Николай Димитров</strong> · Safety-Critical Edge AI &amp; Field Sensing<br>
-        <span>Отворен за проверени партньорства в отбраната и технологиите с двойна употреба.</span>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Николай Димитров</strong> · Edge AI, критичен за безопасността, за наземна автономност и Geo AI<br>
+          <p class="footer-copyright">© 2026 Николай Димитров</p>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/nikidimitrow" target="_blank" rel="noopener">GitHub</a>
-        <a href="../feed.xml">RSS</a>
-        <span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span>
+      <div class="footer-col">
+        <h2 class="footer-heading">Сайт</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/bg/now.html">Сега</a></li>
+          <li><a href="/bg/consulting.html">Консултации</a></li>
+          <li><a href="/bg/about.html#dual-use-policy">Политика за двойна употреба</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Абонамент</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/feed.xml">Всичко (Atom, EN)</a></li>
+          <li><a href="/notes/feed.xml">Бележки (EN)</a></li>
+          <li><a href="/build-log/feed.xml">Дневник (EN)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Профили</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" rel="noopener">GitHub</a></li>
+          <!-- TODO(Niki): add LinkedIn, Hugging Face, ORCID links when available -->
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Имейл"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/" lang="en">English (EN)</a></li>
+        </ul>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/js/projects-data.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>

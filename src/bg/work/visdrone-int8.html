@@ -1,0 +1,55 @@
+---
+title: VisDrone INT8 бенчмарк (Jetson Orin Nano)
+code: E1
+status: in-progress
+domains: edge-ai
+order: 2
+featured: true
+summary: Разпознаване на обекти от въздуха, квантувано до INT8 с TensorRT върху Jetson Orin Nano, при ограничения за температура и SWaP.
+og: work
+nav: work
+---
+## problem
+<p>Разпознаването на малки обекти от дрон изисква ниска латентност (&lt;30 ms) при строг бюджет за размер, тегло и енергия (SWaP), без облак.</p>
+
+## constraints
+<dl class="constraints">
+  <dt>Енергия</dt><dd>Строг SWaP бюджет; измерва се в режими 7 W и 15 W.</dd>
+  <dt>Свързаност</dt><dd>Без облак: инференсът е на устройството.</dd>
+  <dt>Безопасност</dt><dd><span class="todo-inline">предстои да се определи</span><!-- TODO(Niki): safety constraint for visdrone-int8 --></dd>
+  <dt>Цена</dt><dd>Една развойна платка Jetson Orin Nano (8 GB).</dd>
+</dl>
+
+## approach
+<p><strong>Данни.</strong> VisDrone2019-DET: въздушни изображения с малки, гъсто разположени и частично закрити обекти.</p>
+<p><strong>Метод.</strong> INT8 калибрация след обучение (entropy и minmax) и оптимизация с TensorRT, сравняваща FP32, FP16 и INT8.</p>
+<p><strong>Хардуер.</strong> NVIDIA Jetson Orin Nano (8 GB, режими 7 W и 15 W) с наблюдение на температурата и измерване на консумацията по захранващите шини (INA3221).</p>
+
+## results
+<p class="todo">В процес — все още няма измерени резултати.</p>
+<div class="table-wrap table-planned">
+<table>
+  <caption>План за измерване — цели, не резултати</caption>
+  <thead><tr><th scope="col">Точност</th><th scope="col">Режим</th><th scope="col">Целева латентност</th><th scope="col">Целеви спад mAP</th><th scope="col">Очаквана консумация</th></tr></thead>
+  <tbody>
+    <tr><td>FP16 (базова)</td><td>15W</td><td>Базова референция</td><td>0% (референция)</td><td>~12–15 W</td></tr>
+    <tr><td>INT8 (калибриран)</td><td>15W</td><td>&lt; 25 ms</td><td>&lt; 1.5%</td><td>~10–13 W</td></tr>
+    <tr><td>INT8 (икономичен)</td><td>7W</td><td>&lt; 45 ms</td><td>&lt; 1.5%</td><td>~6–7 W</td></tr>
+  </tbody>
+</table>
+</div>
+<!-- TODO(Niki): replace targets with measured results -->
+
+## safety
+<p class="todo">В процес.</p>
+<!-- TODO(Niki): какво означава INT8 квантуването за доказателствата за безопасност (спад на точността по класове, най-лоша латентност при термично ограничаване) -->
+
+## artifacts
+<ul class="artifact-list">
+  <li>Код: <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): GitHub repo URL for visdrone-int8 --></li>
+  <li>Бележки от бенчмарка: <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): note URL for visdrone-int8 --></li>
+</ul>
+
+## related
+<p class="todo">Бележката „INT8 on Jetson Orin Nano“ е в чернова.</p>
+<!-- TODO(Niki): свържи бележката за INT8, когато бъде публикувана -->

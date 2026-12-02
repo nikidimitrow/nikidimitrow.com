@@ -1,0 +1,55 @@
+---
+title: VisDrone INT8 Benchmark (Jetson Orin Nano)
+code: E1
+status: in-progress
+domains: edge-ai
+order: 2
+featured: true
+summary: Aerial object detection quantized to INT8 via TensorRT on Jetson Orin Nano under thermal and SWaP budgets.
+og: work
+nav: work
+---
+## problem
+<p>Small-object aerial detection from UAVs requires low latency (&lt;30 ms) under strict SWaP (size, weight and power) limits without cloud offloading.</p>
+
+## constraints
+<dl class="constraints">
+  <dt>Power</dt><dd>Strict SWaP budget; measured in the 7 W and 15 W power modes.</dd>
+  <dt>Connectivity</dt><dd>No cloud offloading: inference on the device.</dd>
+  <dt>Safety</dt><dd><span class="todo-inline">to be defined</span><!-- TODO(Niki): safety constraint for visdrone-int8 --></dd>
+  <dt>Cost</dt><dd>One Jetson Orin Nano developer board (8 GB).</dd>
+</dl>
+
+## approach
+<p><strong>Data.</strong> VisDrone2019-DET benchmark: high-altitude, oblique-angle drone imagery with dense, small and partially occluded targets.</p>
+<p><strong>Method.</strong> Post-training INT8 calibration (entropy &amp; minmax) and TensorRT engine optimization, comparing FP32, FP16 and INT8 trade-offs.</p>
+<p><strong>Hardware.</strong> NVIDIA Jetson Orin Nano (8 GB, 7 W &amp; 15 W power modes) with active thermal monitoring and INA3221 power-rail telemetry.</p>
+
+## results
+<p class="todo">In progress — no measured results yet.</p>
+<div class="table-wrap table-planned">
+<table>
+  <caption>Measurement plan — targets, not results</caption>
+  <thead><tr><th scope="col">Precision</th><th scope="col">Power mode</th><th scope="col">Target latency</th><th scope="col">Target mAP drop</th><th scope="col">Expected power</th></tr></thead>
+  <tbody>
+    <tr><td>FP16 (baseline)</td><td>15W</td><td>Baseline reference</td><td>0% (reference)</td><td>~12–15 W</td></tr>
+    <tr><td>INT8 (calibrated)</td><td>15W</td><td>&lt; 25 ms</td><td>&lt; 1.5%</td><td>~10–13 W</td></tr>
+    <tr><td>INT8 (low-power)</td><td>7W</td><td>&lt; 45 ms</td><td>&lt; 1.5%</td><td>~6–7 W</td></tr>
+  </tbody>
+</table>
+</div>
+<!-- TODO(Niki): replace targets with measured results -->
+
+## safety
+<p class="todo">In progress.</p>
+<!-- TODO(Niki): what INT8 quantization means for safety evidence (accuracy drop per class, worst-case latency under thermal throttling) -->
+
+## artifacts
+<ul class="artifact-list">
+  <li>Code: <span class="todo-inline">not published yet</span><!-- TODO(Niki): GitHub repo URL for visdrone-int8 --></li>
+  <li>Benchmark notes: <span class="todo-inline">not published yet</span><!-- TODO(Niki): note URL for visdrone-int8 --></li>
+</ul>
+
+## related
+<p class="todo">The field note “INT8 on Jetson Orin Nano” is in draft.</p>
+<!-- TODO(Niki): link the INT8 note once published -->

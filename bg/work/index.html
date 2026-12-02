@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проекти — Николай Димитров</title>
+  <meta name="description" content="Инженерни казуси в edge AI, критичен за безопасността, наземна автономност и Geo AI — проблем, ограничения, подход, резултати, безопасност и артефакти.">
+  <link rel="canonical" href="https://nikidimitrow.com/bg/work/">
+  <link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/">
+  <link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/">
+  <link rel="alternate" hreflang="x-default" href="https://nikidimitrow.com/work/">
+  <link rel="alternate" type="application/atom+xml" title="Николай Димитров — всички обновления" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="bg_BG">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Проекти">
+  <meta property="og:description" content="Инженерни казуси в edge AI, критичен за безопасността, наземна автономност и Geo AI — проблем, ограничения, подход, резултати, безопасност и артефакти.">
+  <meta property="og:url" content="https://nikidimitrow.com/bg/work/">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-work-bg.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Проекти">
+  <meta name="twitter:description" content="Инженерни казуси в edge AI, критичен за безопасността, наземна автономност и Geo AI — проблем, ограничения, подход, резултати, безопасност и артефакти.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-work-bg.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Към съдържанието</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/bg/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Николай Димитров лого" class="brand-logo">
+        </picture>
+        <span class="brand-name">Николай <span class="brand-last">Димитров</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Отвори менюто" aria-controls="site-nav" aria-expanded="false">Меню</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Основна навигация">
+          <ul class="nav-links">
+            <li><a href="/bg/work/" aria-current="page">Проекти</a></li>
+            <li><a href="/bg/build-log/">Дневник</a></li>
+            <li><a href="/bg/notes.html">Бележки</a></li>
+            <li><a href="/bg/lab.html">Лаборатория</a></li>
+            <li><a href="/bg/about.html">За мен</a></li>
+            <li><a href="/bg/contact.html" class="nav-cta">Контакт</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <button type="button" class="theme-toggle" aria-label="Тема: автоматична" title="Тема: автоматична" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Авто</span></button>
+        <div class="lang-switch" aria-label="Избор на език">
+          <a href="/work/" lang="en">EN</a>
+          <a href="/bg/work/" class="active" aria-current="true">BG</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container prose-wide">
+        <div class="section-header">
+          <div class="eyebrow">Казуси</div>
+          <h1>Проекти</h1>
+          <p class="lead">
+            Всеки проект е описан по един и същи начин: проблем, ограничения, подход, резултати, бележки за безопасност и верификация, и артефактите зад него. Резултатите са реални измервания или са отбелязани като „в процес“.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Филтър по направление">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">Всички</button>
+          <button type="button" class="chip" data-filter="geo-ai" aria-pressed="false">Geo AI</button>
+          <button type="button" class="chip" data-filter="edge-ai" aria-pressed="false">Edge AI</button>
+          <button type="button" class="chip" data-filter="safety" aria-pressed="false">Безопасност</button>
+        </div>
+
+        <ul class="work-list" role="list">
+<li class="work-row" data-tags="safety edge-ai geo-ai">
+  <span class="work-code">M1</span>
+  <span class="work-main"><a href="/bg/work/mine-cart.html">Автономна минна вагонетка с двойно предназначение</a>
+    <span class="work-summary">Малка автономна вагонетка за мини и терени без връзка: ROS 2 и Zephyr върху i.MX 8M Plus, два независими монитора за безопасност и магнитометър, който картира руда или UXO.</span></span>
+  <span class="work-meta"><span class="tag">Безопасност</span><span class="tag">Edge AI</span><span class="tag">Geo AI</span><span class="status-badge status-in-progress">в процес</span></span>
+</li>
+<li class="work-row" data-tags="edge-ai">
+  <span class="work-code">E1</span>
+  <span class="work-main"><a href="/bg/work/visdrone-int8.html">VisDrone INT8 бенчмарк (Jetson Orin Nano)</a>
+    <span class="work-summary">Разпознаване на обекти от въздуха, квантувано до INT8 с TensorRT върху Jetson Orin Nano, при ограничения за температура и SWaP.</span></span>
+  <span class="work-meta"><span class="tag">Edge AI</span><span class="status-badge status-in-progress">в процес</span></span>
+</li>
+<li class="work-row" data-tags="geo-ai">
+  <span class="work-code">G5</span>
+  <span class="work-main"><a href="/bg/work/drilling-bayesian-optimization.html">Bayesian optimization за сондажи</a>
+    <span class="work-summary">Интерактивна симулация на последователно разполагане на сондажи с Gaussian processes — повече информация на пробит метър.</span></span>
+  <span class="work-meta"><span class="tag">Geo AI</span><span class="status-badge status-in-progress">в процес</span></span>
+</li>
+<li class="work-row" data-tags="geo-ai">
+  <span class="work-code">G1</span>
+  <span class="work-main"><a href="/bg/work/national-geofond-dataset.html">Набор от данни от Националния геофонд</a>
+    <span class="work-summary">Дигитализиране, структуриране и публикуване на архивни геоложки данни от България в машинно четими формати за регионален Geo AI.</span></span>
+  <span class="work-meta"><span class="tag">Geo AI</span><span class="status-badge status-in-progress">в процес</span></span>
+</li>
+<li class="work-row" data-tags="geo-ai">
+  <span class="work-code">G2</span>
+  <span class="work-main"><a href="/bg/work/mineral-deposits-from-literature.html">Български находища от научната литература</a>
+    <span class="work-summary">Извличане на структурирани данни за находища от десетилетия българска геоложка литература с LLM.</span></span>
+  <span class="work-meta"><span class="tag">Geo AI</span><span class="status-badge status-planned">планиран</span></span>
+</li>
+<li class="work-row" data-tags="geo-ai">
+  <span class="work-code">G3</span>
+  <span class="work-main"><a href="/bg/work/pxrf-to-icp.html">Евтино срещу точно: pXRF → ICP</a>
+    <span class="work-summary">Калибриране на ръчен XRF към акредитирани ICP-OES анализи с оценка на несигурността.</span></span>
+  <span class="work-meta"><span class="tag">Geo AI</span><span class="status-badge status-planned">планиран</span></span>
+</li>
+<li class="work-row" data-tags="geo-ai">
+  <span class="work-code">G4</span>
+  <span class="work-main"><a href="/bg/work/low-cost-automated-mineralogy.html">Нискобюджетна автоматизирана минералогия</a>
+    <span class="work-summary">Сегментация на минерали от SEM-BSE/EDS изображения, валидирана с рентгенова дифракция.</span></span>
+  <span class="work-meta"><span class="tag">Geo AI</span><span class="status-badge status-planned">планиран</span></span>
+</li>
+<li class="work-row" data-tags="geo-ai edge-ai">
+  <span class="work-code">B1</span>
+  <span class="work-main"><a href="/bg/work/drone-magnetometry.html">Edge-AI магнитометрия с дрон</a>
+    <span class="work-summary">Отворен хардуер за магнитометър с детекция на аномалии на борда — един стек, две мисии: проучване на полезни изкопаеми и откриване на UXO.</span></span>
+  <span class="work-meta"><span class="tag">Geo AI</span><span class="tag">Edge AI</span><span class="status-badge status-planned">планиран</span></span>
+</li>
+</ul>
+
+        <p class="muted mt-2">Наборите от данни, бенчмарковете и препринтите са изброени в раздел <em>Артефакти</em> на всеки казус.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Николай Димитров</strong> · Edge AI, критичен за безопасността, за наземна автономност и Geo AI<br>
+          <p class="footer-copyright">© 2026 Николай Димитров</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Сайт</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/bg/now.html">Сега</a></li>
+          <li><a href="/bg/consulting.html">Консултации</a></li>
+          <li><a href="/bg/about.html#dual-use-policy">Политика за двойна употреба</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Абонамент</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/feed.xml">Всичко (Atom, EN)</a></li>
+          <li><a href="/notes/feed.xml">Бележки (EN)</a></li>
+          <li><a href="/build-log/feed.xml">Дневник (EN)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Профили</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" rel="noopener">GitHub</a></li>
+          <!-- TODO(Niki): add LinkedIn, Hugging Face, ORCID links when available -->
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Имейл"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/work/" lang="en">English (EN)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

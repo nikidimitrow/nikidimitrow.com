@@ -4,115 +4,156 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lab — Nikolay Dimitrow</title>
-  <meta name="description" content="Hardware bench: Jetson Orin Nano, field sensors, synchronized data loggers, and UAV payload prototypes.">
+  <meta name="description" content="Reproducible experiments: what each one tests, the hardware and software it runs on, its status and where the code lives.">
   <link rel="canonical" href="https://nikidimitrow.com/lab.html">
   <link rel="alternate" hreflang="en" href="https://nikidimitrow.com/lab.html">
   <link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/lab.html">
   <link rel="alternate" hreflang="x-default" href="https://nikidimitrow.com/lab.html">
+  <link rel="alternate" type="application/atom+xml" title="Nikolay Dimitrow — all updates" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lab — Nikolay Dimitrow">
-  <meta property="og:description" content="Hardware bench: Jetson Orin Nano, field sensors, synchronized data loggers, and UAV payload prototypes.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bg_BG">
+  <meta property="og:title" content="Lab">
+  <meta property="og:description" content="Reproducible experiments: what each one tests, the hardware and software it runs on, its status and where the code lives.">
   <meta property="og:url" content="https://nikidimitrow.com/lab.html">
-  <meta property="og:image" content="https://nikidimitrow.com/assets/images/logo.png">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/png" href="assets/images/logo.png">
-  <link rel="stylesheet" href="assets/css/main.css">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab">
+  <meta name="twitter:description" content="Reproducible experiments: what each one tests, the hardware and software it runs on, its status and where the code lives.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/images/logo.png" alt="Nikolay Dimitrow logo" class="brand-logo">
-        <div class="brand-text">
-          <span class="brand-name">Nikolay Dimitrow</span>
-          <span class="brand-role">Edge AI · Safety-Critical</span>
-        </div>
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Nikolay Dimitrow logo" class="brand-logo">
+        </picture>
+        <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
       </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
-      <div class="nav-wrapper">
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="focus.html">Focus</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="research.html">Research</a></li>
-          <li><a href="notes.html">Notes</a></li>
-          <li><a href="lab.html" class="active">Lab</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="consulting.html">Consulting</a></li>
-          <li><a href="now.html">Now</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="lang-switch">
-          <a href="lab.html" class="active">EN</a>
-          <a href="bg/lab.html">BG</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/build-log/">Build Log</a></li>
+            <li><a href="/notes.html">Notes</a></li>
+            <li><a href="/lab.html" aria-current="page">Lab</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html" class="nav-cta">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <button type="button" class="theme-toggle" aria-label="Theme: auto" title="Theme: auto" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Auto</span></button>
+        <div class="lang-switch" aria-label="Language switcher">
+          <a href="/lab.html" class="active" aria-current="true">EN</a>
+          <a href="/bg/lab.html" lang="bg">BG</a>
+        </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="section">
-      <div class="container">
+      <div class="container prose-wide">
         <div class="section-header">
-          <div class="eyebrow">Hardware Bench</div>
-          <h1>Field &amp; Edge Lab</h1>
-          <p class="lead">
-            AI that runs on the sensor has to be tested on real silicon, under real thermal and power constraints.
-          </p>
+          <div class="eyebrow">Reproducible experiments</div>
+          <h1>Lab</h1>
+          <p class="lead">Small, reproducible experiments behind the case studies. Each lists the hardware and software it runs on and links to its code or notebook once published.</p>
         </div>
+        <ul class="lab-list" role="list">
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">INT8 aerial detection on Jetson Orin Nano</h2><p>Latency, accuracy and power of VisDrone detection after TensorRT INT8 calibration, at 7 W and 15 W.</p></div>
+    <p class="lab-stack">Jetson Orin Nano 8 GB, INA3221 · TensorRT, ONNX</p>
+    <p class="lab-links"><span class="status-badge status-in-progress">in progress</span> <span class="todo-inline">repo not published yet</span> · <a href="/work/visdrone-int8.html">Case study</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for int8-visdrone -->
+  </li>
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">Sequential drill-hole placement with Gaussian processes</h2><p>Bayesian optimization over synthetic anisotropic ore-grade fields; interactive simulation.</p></div>
+    <p class="lab-stack">CPU · BoTorch / GPyTorch, Hugging Face Spaces</p>
+    <p class="lab-links"><span class="status-badge status-in-progress">in progress</span> <span class="todo-inline">repo not published yet</span> · <a href="/work/drilling-bayesian-optimization.html">Case study</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for bo-drilling -->
+  </li>
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">National Geofond processing pipeline</h2><p>From scanned archive reports to validated Parquet/JSONL: layout parsing, normalization, coordinate checks.</p></div>
+    <p class="lab-stack">CPU · OCR / layout parsing, Parquet, Hugging Face Datasets</p>
+    <p class="lab-links"><span class="status-badge status-in-progress">in progress</span> <span class="todo-inline">repo not published yet</span> · <a href="/work/national-geofond-dataset.html">Case study</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for geofond-pipeline -->
+  </li>
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">Mine-cart stand bring-up</h2><p>Bringing up the stand: ROS 2 on the A53 cores, Zephyr on the M7, the RM3100 payload, and the two monitors.</p></div>
+    <p class="lab-stack">i.MX 8M Plus (Olimex SOM), ESP32-C3, GateMate FPGA, RM3100 · ROS 2 Jazzy, Zephyr</p>
+    <p class="lab-links"><span class="status-badge status-in-progress">in progress</span> <span class="todo-inline">repo not published yet</span> · <a href="/work/mine-cart.html">Case study</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for mine-cart-stand -->
+  </li>
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">Formally verified safety monitor on GateMate FPGA</h2><p>The FPGA monitor's RTL together with its formal proofs.</p></div>
+    <p class="lab-stack">GateMate FPGA · <span class="todo-inline">toolchain to be listed</span></p>
+    <p class="lab-links"><span class="status-badge status-planned">planned</span> <span class="todo-inline">repo not published yet</span> · <a href="/work/mine-cart.html">Case study</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for fpga-monitor -->
+    <!-- TODO(Niki): confirm status and formal toolchain for the FPGA monitor -->
+  </li>
+        </ul>
 
-        <div class="grid-3">
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-cyan">Edge Compute</span>
-              <span class="tag">40 TOPS INT8</span>
-            </div>
-            <h3>NVIDIA Jetson Orin Nano</h3>
-            <p>
-              Primary target for quantized vision and multi-sensor fusion. Profiled across 7W and 15W power envelopes using TensorRT and hardware telemetry.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Sensing</span>
-              <span class="tag">Geophysics / UAV</span>
-            </div>
-            <h3>Magnetometry &amp; Field Sensors</h3>
-            <p>
-              Fluxgate / total-field magnetic sensing, IMU orientation tracking, and time-synchronized acquisition pipelines for drone-mounted surveys.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-amber">Acquisition</span>
-              <span class="tag">Custom Hardware</span>
-            </div>
-            <h3>Custom Data Loggers</h3>
-            <p>
-              Deterministic microcontroller-based loggers with PPS/GNSS timestamping, galvanic isolation, and ruggedized field storage.
-            </p>
-          </article>
-        </div>
+        <h2 class="mt-3">Bench</h2>
+        <p class="muted">Hardware on the bench, as listed before the redesign.</p>
+        <ul class="clean-list mt-1">
+          <li><strong>NVIDIA Jetson Orin Nano</strong> — primary target for quantized vision; profiled at 7 W and 15 W with TensorRT and power-rail telemetry. <span class="status-badge status-in-progress">in progress</span></li>
+          <li><strong>Magnetometry &amp; field sensors</strong> — magnetic sensing, IMU orientation and time-synchronized acquisition. <span class="status-badge status-planned">planned</span></li>
+          <li><strong>Custom data loggers</strong> — microcontroller loggers with PPS/GNSS timestamping and ruggedized storage. <span class="status-badge status-planned">planned</span></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-meta">
-        <strong>Nikolay Dimitrow</strong> · Safety-Critical Edge AI &amp; Field Sensing<br>
-        <span>Open to vetted defense &amp; dual-use collaborations.</span>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Nikolay Dimitrow</strong> · Safety-critical edge AI for ground autonomy &amp; Geo AI<br>
+          <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/nikidimitrow" target="_blank" rel="noopener">GitHub</a>
-        <a href="feed.xml">RSS</a>
-        <span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span>
+      <div class="footer-col">
+        <h2 class="footer-heading">Site</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/now.html">Now</a></li>
+          <li><a href="/consulting.html">Consulting</a></li>
+          <li><a href="/about.html#dual-use-policy">Dual-use policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Follow</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/feed.xml">Everything (Atom)</a></li>
+          <li><a href="/notes/feed.xml">Notes</a></li>
+          <li><a href="/build-log/feed.xml">Build Log</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Profiles</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" rel="noopener">GitHub</a></li>
+          <!-- TODO(Niki): add LinkedIn, Hugging Face, ORCID links when available -->
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/bg/lab.html" lang="bg">Български (BG)</a></li>
+        </ul>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>

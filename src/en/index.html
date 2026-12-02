@@ -1,0 +1,81 @@
+---
+title: Nikolay Dimitrow — Autonomous field systems that know when to stop
+title_full: true
+feed: all
+description: Safety-critical edge AI for mines and the ground beneath them — from sensor to safety argument, built and measured in the open.
+---
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Safety-critical systems architect · Sofia</div>
+        <h1>Autonomous field systems that know where they are — and when to stop.</h1>
+        <p class="lead">
+          Safety-critical edge AI for mines and the ground beneath them: from sensor to safety argument, built and measured in the open.
+        </p>
+        <div class="hero-actions">
+          <a href="#flagship" class="btn btn-primary">See the flagship</a>
+          <a href="/build-log/" class="btn-link">Read the Build Log →</a>
+        </div>
+        <div class="proof-strip">
+          <div class="proof-item"><span class="proof-value">15+ yrs</span><span class="proof-label">safety-critical automotive</span></div>
+          <div class="proof-item"><span class="proof-value">ISO 26262</span><span class="proof-label">production programs</span></div>
+          <div class="proof-item"><span class="proof-value">{{work-count}}</span><span class="proof-label">open case studies</span></div>
+          <div class="proof-item"><span class="proof-value">EN / BG</span><span class="proof-label">working languages</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flagship" aria-labelledby="flagship-h">
+      <div class="container prose-wide">
+        <div class="eyebrow">Flagship · in progress</div>
+        <h2 id="flagship-h">An autonomous dual-use mine cart</h2>
+        <p class="lead">
+          A small autonomous cart for mines and other disconnected ground. It has to know where it is without GNSS or a radio link, and stop safely when it doesn't. It carries a magnetometer that maps what lies beneath it.
+        </p>
+        {{partial:mine-cart-diagram}}
+        <dl class="modes">
+          <dt>Ore — Geo AI</dt><dd>Magnetic mapping in support of mineral exploration.</dd>
+          <dt>UXO — humanitarian demining</dt><dd>Magnetic mapping of anomalies in support of humanitarian demining.</dd>
+        </dl>
+        <div class="hero-actions mt-2">
+          <a href="/work/mine-cart.html" class="btn btn-secondary">Case study</a>
+          <a href="/build-log/" class="btn-link">Follow it in the Build Log →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="log-h">
+      <div class="container prose-wide">
+        <div class="section-header row-header">
+          <h2 id="log-h">Latest from the Build Log</h2>
+          <a href="/build-log/" class="btn-link">All entries →</a>
+        </div>
+        {{log-latest:3}}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="work-h">
+      <div class="container">
+        <div class="section-header row-header">
+          <h2 id="work-h">Selected work</h2>
+          <a href="/work/" class="btn-link">All case studies →</a>
+        </div>
+        {{work:featured}}
+        <p class="muted mt-2">Also: one stack, two missions — <a href="/work/drone-magnetometry.html">edge-AI drone magnetometry</a> for ore and UXO surveys.</p>
+      </div>
+    </section>
+
+    {{notes-section:3}}
+
+    <section class="section-tight" aria-labelledby="about-h">
+      <div class="container prose-wide">
+        <div class="about-strip">
+          <h2 id="about-h">About</h2>
+          <p>
+            I spent 15+ years building safety-critical embedded systems for the automotive industry under ISO 26262 — hypervisors, QNX, multi-supplier integration, formal verification. Now I'm applying that discipline to edge AI and Geo AI for field systems that work where there is no network and no second chance.
+          </p>
+          <p><a href="/about.html" class="btn-link">More about me →</a></p>
+        </div>
+      </div>
+    </section>
+
+    {{subscribe}}

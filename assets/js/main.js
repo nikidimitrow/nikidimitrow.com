@@ -1,19 +1,44 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Mobile navigation toggle
+  const isBg = document.documentElement.lang === "bg";
+
+  // Mobile navigation toggle (with aria-controls, Esc, and outside-click close)
   const toggleBtn = document.querySelector(".nav-toggle");
   const navWrapper = document.querySelector(".nav-wrapper");
 
   if (toggleBtn && navWrapper) {
-    toggleBtn.addEventListener("click", () => {
-      const isOpen = navWrapper.classList.toggle("open");
-      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    const labelOpen = isBg ? "Затвори" : "Close";
+    const labelClosed = isBg ? "Меню" : "Menu";
+
+    const setMenuOpen = (open) => {
+      navWrapper.classList.toggle("open", open);
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      toggleBtn.textContent = open ? labelOpen : labelClosed;
+    };
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMenuOpen(!navWrapper.classList.contains("open"));
     });
 
     navWrapper.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navWrapper.classList.remove("open");
-        toggleBtn.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navWrapper.classList.contains("open")) {
+        setMenuOpen(false);
+        toggleBtn.focus();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        navWrapper.classList.contains("open") &&
+        !navWrapper.contains(e.target) &&
+        !toggleBtn.contains(e.target)
+      ) {
+        setMenuOpen(false);
+      }
     });
   }
 
@@ -29,79 +54,103 @@ document.addEventListener("DOMContentLoaded", () => {
     el.replaceWith(link);
   });
 
-  // Render "Building in public" list from shared PROJECTS_DATA
-  const bipContainer = document.getElementById("building-in-public-list");
-  if (bipContainer && Array.isArray(window.PROJECTS_DATA)) {
-    const lang = document.documentElement.lang === "bg" ? "bg" : "en";
-    const statusLabels = {
-      en: { building: "building", planned: "planned", published: "published" },
-      bg: { building: "в разработка", planned: "планиран", published: "публикуван" }
-    };
-
-    bipContainer.innerHTML = window.PROJECTS_DATA.map((item) => {
-      const copy = item[lang] || item.en;
-      const href = lang === "bg" ? item.bgAnchor : item.anchor;
-      const badgeLabel = (statusLabels[lang] && statusLabels[lang][item.status]) || item.status;
-      return `
-        <a href="${href}" class="status-row">
-          <span class="status-id">${item.id}</span>
-          <span class="status-title">${copy.title}</span>
-          <span class="status-desc">${copy.oneliner}</span>
-          <span class="status-badge status-${item.status}">${badgeLabel}</span>
-        </a>
-      `;
-    }).join("");
-  }
-
-  // Project domain filter (if present on projects page)
+  // Filter chips: [data-filter] buttons show/hide items whose data-tags contain the value
   const filterBtns = document.querySelectorAll("[data-filter]");
-  const projectCards = document.querySelectorAll("[data-domain]");
-
-  if (filterBtns.length && projectCards.length) {
+  const filterItems = document.querySelectorAll("[data-tags]");
+  if (filterBtns.length && filterItems.length) {
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-filter");
-
-        filterBtns.forEach((b) => {
-          b.classList.remove("btn-primary");
-          b.classList.add("btn-secondary");
-        });
-        btn.classList.remove("btn-secondary");
-        btn.classList.add("btn-primary");
-
-        projectCards.forEach((card) => {
-          const domain = card.getAttribute("data-domain");
-          if (filter === "all" || domain === filter || domain === "bridge") {
-            card.style.display = "";
-          } else {
-            card.style.display = "none";
-          }
+        const value = btn.getAttribute("data-filter");
+        filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        filterItems.forEach((item) => {
+          const tags = (item.getAttribute("data-tags") || "").split(/\s+/);
+          item.hidden = !(value === "all" || tags.includes(value));
         });
       });
     });
   }
 
-  // Notes series filter (if present on notes page)
-  const seriesBtns = document.querySelectorAll("[data-series-filter]");
-  const noteCards = document.querySelectorAll("[data-series]");
-
-  if (seriesBtns.length && noteCards.length) {
-    seriesBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const series = btn.getAttribute("data-series-filter");
-
-        seriesBtns.forEach((b) => {
-          b.classList.remove("btn-primary");
-          b.classList.add("btn-secondary");
-        });
-        btn.classList.remove("btn-secondary");
-        btn.classList.add("btn-primary");
-
-        noteCards.forEach((card) => {
-          const cardSeries = card.getAttribute("data-series");
-          card.style.display = (series === "all" || cardSeries === series) ? "" : "none";
-        });
-      });
+  // Copy-link affordance on case study anchor links
+  document.querySelectorAll(".anchor-link").forEach((anchor) => {
+    anchor.addEventListener("click", () => {
+      if (navigator.clipboard && anchor.href) {
+        navigator.clipboard.writeText(anchor.href).catch(() => {});
+      }
     });
-  }
+  });
 });
+
+/* === Theme Toggle (Auto -> Light -> Dark) === */
+(function () {
+  var STORAGE_KEY = "theme";
+  var ORDER = ["auto", "light", "dark"];
+  var ICONS = {
+    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
+
+  function isBg() {
+    return (document.documentElement.lang || "").toLowerCase().indexOf("bg") === 0;
+  }
+
+  function getLabels() {
+    if (isBg()) {
+      return {
+        auto: { aria: "Тема: автоматична", short: "Авто" },
+        light: { aria: "Тема: светла", short: "Светла" },
+        dark: { aria: "Тема: тъмна", short: "Тъмна" }
+      };
+    }
+    return {
+      auto: { aria: "Theme: auto", short: "Auto" },
+      light: { aria: "Theme: light", short: "Light" },
+      dark: { aria: "Theme: dark", short: "Dark" }
+    };
+  }
+
+  function currentMode() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (e) {}
+    return "auto";
+  }
+
+  function applyMode(mode) {
+    var root = document.documentElement;
+    if (mode === "light" || mode === "dark") {
+      root.setAttribute("data-theme", mode);
+      try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+    } else {
+      root.removeAttribute("data-theme");
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+    updateButtons(mode);
+  }
+
+  function updateButtons(mode) {
+    var labels = getLabels()[mode];
+    var buttons = document.querySelectorAll(".theme-toggle");
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      btn.setAttribute("aria-label", labels.aria);
+      btn.setAttribute("title", labels.aria);
+      btn.setAttribute("data-mode", mode);
+      btn.innerHTML = ICONS[mode] + '<span class="theme-toggle-label">' + labels.short + "</span>";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var buttons = document.querySelectorAll(".theme-toggle");
+    if (!buttons.length) return;
+    updateButtons(currentMode());
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        var idx = ORDER.indexOf(currentMode());
+        var next = ORDER[(idx + 1) % ORDER.length];
+        applyMode(next);
+      });
+    }
+  });
+})();
