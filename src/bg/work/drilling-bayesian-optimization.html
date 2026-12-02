@@ -1,0 +1,42 @@
+---
+title: Bayesian optimization за сондажи
+code: G5
+status: in-progress
+domains: geo-ai
+order: 3
+featured: true
+safety: none
+summary: Интерактивна симулация на последователно разполагане на сондажи с Gaussian processes — повече информация на пробит метър.
+og: work
+nav: work
+---
+## problem
+<p>Проучвателното сондиране е скъпо и необратимо. Статичните мрежи губят метри в нискоинформативни зони.</p>
+
+## constraints
+<dl class="constraints">
+  <dt>Енергия</dt><dd>Лек инференс на CPU, подходящ и за edge устройства.</dd>
+  <dt>Свързаност</dt><dd>Работи като самостоятелна симулация.</dd>
+  <dt>Безопасност</dt><dd>Не е функция за безопасност.</dd>
+  <dt>Цена</dt><dd>Всеки пробит метър струва пари; методът цели да се пробият по-малко.</dd>
+</dl>
+
+## approach
+<p><strong>Данни.</strong> Синтетични 2D/3D анизотропни рудни полета и исторически разпределения на сондажни проби с реалистична пространствена корелация, последвани от полеви данни.</p>
+<p><strong>Метод.</strong> Gaussian process модели с Matérn ядра и стратегии UCB / Expected Improvement за избор на следващ сондаж.</p>
+<p><strong>Среда.</strong> Публикувана като интерактивна симулация в Hugging Face Spaces.</p>
+
+## results
+<p class="todo">В процес — все още няма измерени резултати.</p>
+<!-- TODO(Niki): напр. пробити метри до целева несигурност спрямо мрежа, когато бъде измерено -->
+
+## artifacts
+<ul class="artifact-list">
+  <li>Интерактивна демонстрация (Hugging Face Space): <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): HF Space URL for drilling-bayesian-optimization --></li>
+  <li>Код: <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): GitHub repo URL for drilling-bayesian-optimization --></li>
+  <li>Notebook: <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): notebook URL for drilling-bayesian-optimization --></li>
+</ul>
+
+## related
+<p class="todo">Бележките „Kriging is a Gaussian process“ и „What should we measure next?“ са в чернова.</p>
+<!-- TODO(Niki): свържи бележките, когато бъдат публикувани -->

@@ -54,57 +54,17 @@ document.addEventListener("DOMContentLoaded", () => {
     el.replaceWith(link);
   });
 
-  // Project domain filter (with aria-pressed)
+  // Filter chips: [data-filter] buttons show/hide items whose data-tags contain the value
   const filterBtns = document.querySelectorAll("[data-filter]");
-  const projectCards = document.querySelectorAll("[data-domain]");
-
-  if (filterBtns.length && projectCards.length) {
+  const filterItems = document.querySelectorAll("[data-tags]");
+  if (filterBtns.length && filterItems.length) {
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-filter");
-
-        filterBtns.forEach((b) => {
-          b.classList.remove("btn-primary");
-          b.classList.add("btn-secondary");
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.classList.remove("btn-secondary");
-        btn.classList.add("btn-primary");
-        btn.setAttribute("aria-pressed", "true");
-
-        projectCards.forEach((card) => {
-          const domain = card.getAttribute("data-domain");
-          if (filter === "all" || domain === filter || domain === "bridge") {
-            card.style.display = "";
-          } else {
-            card.style.display = "none";
-          }
-        });
-      });
-    });
-  }
-
-  // Notes series filter (with aria-pressed)
-  const seriesBtns = document.querySelectorAll("[data-series-filter]");
-  const noteCards = document.querySelectorAll("[data-series]");
-
-  if (seriesBtns.length && noteCards.length) {
-    seriesBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const series = btn.getAttribute("data-series-filter");
-
-        seriesBtns.forEach((b) => {
-          b.classList.remove("btn-primary");
-          b.classList.add("btn-secondary");
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.classList.remove("btn-secondary");
-        btn.classList.add("btn-primary");
-        btn.setAttribute("aria-pressed", "true");
-
-        noteCards.forEach((card) => {
-          const cardSeries = card.getAttribute("data-series");
-          card.style.display = (series === "all" || cardSeries === series) ? "" : "none";
+        const value = btn.getAttribute("data-filter");
+        filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        filterItems.forEach((item) => {
+          const tags = (item.getAttribute("data-tags") || "").split(/\s+/);
+          item.hidden = !(value === "all" || tags.includes(value));
         });
       });
     });

@@ -283,7 +283,7 @@ class Site:
         full_title = title if page.meta.get("title_full") else f"{title} — {t['site_name']}"
         if page.draft:
             full_title = "DRAFT: " + full_title
-        desc = page.meta.get("description", t["default_description"])
+        desc = page.meta.get("description") or page.meta.get("summary") or t["default_description"]
         canonical = base + page.url
         cp = self.counterpart(page)
         alt_lines = []
@@ -528,6 +528,8 @@ def render_case(site: Site, page: Page) -> str:
     m, s = page.meta, page.sections
     blocks = []
     for key in ("problem", "constraints", "approach", "results", "safety", "artifacts", "related"):
+        if key == "safety" and m.get("safety") == "none":
+            continue
         content = s.get(key) or todo_block(t, f"{key} for {m.get('title')}")
         cls = "case-section case-safety" if key == "safety" else "case-section"
         blocks.append(f'<section class="{cls}" aria-labelledby="h-{key}">\n'
@@ -758,8 +760,15 @@ def d_include(site: Site, page: Page, arg: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+def d_partial(site: Site, page: Page, arg: str) -> str:
+    """{{partial:mine-cart-diagram}} — src/_partials/<name>.<lang>.html"""
+    path = SRC / "_partials" / f"{arg.strip()}.{page.lang}.html"
+    return site.directives(page, path.read_text(encoding="utf-8").strip())
+
+
 DIRECTIVES = {
     "include": d_include,
+    "partial": d_partial,
     "work": d_work_list,
     "work-count": d_work_count,
     "log-latest": d_log_latest,

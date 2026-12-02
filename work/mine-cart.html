@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous dual-use mine cart — Nikolay Dimitrow</title>
+  <meta name="description" content="A small autonomous cart for mines and disconnected ground: ROS 2 and Zephyr on an i.MX 8M Plus, two independent safety monitors, and a magnetometer payload that maps ore or UXO.">
+  <link rel="canonical" href="https://nikidimitrow.com/work/mine-cart.html">
+  <link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/mine-cart.html">
+  <link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/mine-cart.html">
+  <link rel="alternate" hreflang="x-default" href="https://nikidimitrow.com/work/mine-cart.html">
+  <link rel="alternate" type="application/atom+xml" title="Nikolay Dimitrow — all updates" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bg_BG">
+  <meta property="og:title" content="Autonomous dual-use mine cart">
+  <meta property="og:description" content="A small autonomous cart for mines and disconnected ground: ROS 2 and Zephyr on an i.MX 8M Plus, two independent safety monitors, and a magnetometer payload that maps ore or UXO.">
+  <meta property="og:url" content="https://nikidimitrow.com/work/mine-cart.html">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Autonomous dual-use mine cart">
+  <meta name="twitter:description" content="A small autonomous cart for mines and disconnected ground: ROS 2 and Zephyr on an i.MX 8M Plus, two independent safety monitors, and a magnetometer payload that maps ore or UXO.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Nikolay Dimitrow logo" class="brand-logo">
+        </picture>
+        <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/work/" aria-current="page">Work</a></li>
+            <li><a href="/build-log/">Build Log</a></li>
+            <li><a href="/notes.html">Notes</a></li>
+            <li><a href="/lab.html">Lab</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html" class="nav-cta">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <button type="button" class="theme-toggle" aria-label="Theme: auto" title="Theme: auto" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Auto</span></button>
+        <div class="lang-switch" aria-label="Language switcher">
+          <a href="/work/mine-cart.html" class="active" aria-current="true">EN</a>
+          <a href="/bg/work/mine-cart.html" lang="bg">BG</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+<article class="section case-page">
+  <div class="container prose-wide">
+    <p class="breadcrumb"><a href="/work/">Work</a> /</p>
+    <header class="case-header">
+      <div class="tag-list"><span class="case-code">M1</span><span class="status-badge status-in-progress">in progress</span><span class="tag">Safety</span><span class="tag">Edge AI</span><span class="tag">Geo AI</span></div>
+      <h1>Autonomous dual-use mine cart</h1>
+      <p class="lead">A small autonomous cart for mines and disconnected ground: ROS 2 and Zephyr on an i.MX 8M Plus, two independent safety monitors, and a magnetometer payload that maps ore or UXO.</p>
+    </header>
+    
+    <section class="case-section" aria-labelledby="h-problem">
+  <h2 id="h-problem">Problem</h2>
+<p>Mines and other harsh, disconnected places are where autonomy is most useful and hardest to trust. Underground there is no GNSS and no reliable link to a remote operator, so a vehicle has to know where it is on its own — and has to stop safely when it no longer does. If it can do that, the same platform can carry a sensor that maps the ground beneath it.</p>
+</section>
+<section class="case-section" aria-labelledby="h-constraints">
+  <h2 id="h-constraints">Constraints</h2>
+<dl class="constraints">
+  <dt>Power</dt><dd><span class="todo-inline">to be defined</span><!-- TODO(Niki): power constraint for mine-cart --></dd>
+  <dt>Connectivity</dt><dd>Designed to work without a link: anything safety-relevant is decided on board.</dd>
+  <dt>Safety</dt><dd>Stopping must not depend on the Linux / ROS 2 stack alone — hence two independent monitors.</dd>
+  <dt>Cost</dt><dd><span class="todo-inline">to be defined</span><!-- TODO(Niki): cost constraint for mine-cart --></dd>
+</dl>
+</section>
+<section class="case-section" aria-labelledby="h-approach">
+  <h2 id="h-approach">Approach</h2>
+<p>The stand is built from parts that can be bought, understood and verified by one person:</p>
+<ul>
+  <li><strong>i.MX 8M Plus</strong> (Olimex SOM): Linux and ROS 2 Jazzy on the Cortex-A53 cores, Zephyr on the Cortex-M7 core.</li>
+  <li><strong>ESP32-C3</strong> as an independent safety monitor.</li>
+  <li><strong>GateMate FPGA</strong> running a formally verified safety monitor.</li>
+  <li><strong>RM3100 magnetometer</strong> payload for magnetic mapping.</li>
+</ul>
+<figure class="diagram">
+  <!-- TODO(Niki): confirm the block interfaces (bus/protocol per arrow) and what each monitor can command (e.g. stop) -->
+  <svg class="dg dg-wide" viewBox="0 0 800 330" role="img" aria-labelledby="mc-t-en mc-d-en">
+    <title id="mc-t-en">Mine cart architecture</title>
+    <desc id="mc-d-en">An RM3100 magnetometer payload, switchable between ore and UXO modes, feeds an i.MX 8M Plus. On the i.MX, the Cortex-A53 cores run Linux with ROS 2 Jazzy and the Cortex-M7 core runs Zephyr. Two independent safety monitors supervise the compute: an ESP32-C3 and a formally verified monitor on a GateMate FPGA.</desc>
+    <text class="dg-group" x="20" y="108">Payload</text>
+    <rect class="dg-box" x="20" y="120" width="180" height="100" rx="6"/>
+    <text class="dg-title" x="110" y="155" text-anchor="middle">RM3100</text>
+    <text class="dg-sub" x="110" y="177" text-anchor="middle">magnetometer</text>
+    <text class="dg-sub dg-accent" x="110" y="199" text-anchor="middle">ore · UXO modes</text>
+    <line class="dg-line" x1="200" y1="170" x2="252" y2="170" marker-end="url(#mc-arrow-en)"/>
+    <text class="dg-edge" x="226" y="160" text-anchor="middle">data</text>
+    <rect class="dg-group-box" x="254" y="30" width="262" height="280" rx="8"/>
+    <text class="dg-group" x="268" y="56">i.MX 8M Plus (Olimex SOM)</text>
+    <rect class="dg-box" x="270" y="72" width="230" height="100" rx="6"/>
+    <text class="dg-title" x="385" y="112" text-anchor="middle">Cortex-A53</text>
+    <text class="dg-sub" x="385" y="136" text-anchor="middle">Linux · ROS 2 Jazzy</text>
+    <rect class="dg-box" x="270" y="190" width="230" height="100" rx="6"/>
+    <text class="dg-title" x="385" y="230" text-anchor="middle">Cortex-M7</text>
+    <text class="dg-sub" x="385" y="254" text-anchor="middle">Zephyr RTOS</text>
+    <text class="dg-group" x="590" y="56">Independent safety monitors</text>
+    <rect class="dg-box dg-safety" x="590" y="72" width="190" height="100" rx="6"/>
+    <text class="dg-title" x="685" y="112" text-anchor="middle">ESP32-C3</text>
+    <text class="dg-sub" x="685" y="136" text-anchor="middle">independent monitor</text>
+    <rect class="dg-box dg-safety" x="590" y="190" width="190" height="100" rx="6"/>
+    <text class="dg-title" x="685" y="230" text-anchor="middle">GateMate FPGA</text>
+    <text class="dg-sub" x="685" y="254" text-anchor="middle">formally verified</text>
+    <line class="dg-line dg-dash" x1="590" y1="122" x2="518" y2="122" marker-end="url(#mc-arrow-en)"/>
+    <line class="dg-line dg-dash" x1="590" y1="240" x2="518" y2="240" marker-end="url(#mc-arrow-en)"/>
+    <text class="dg-edge" x="554" y="181" text-anchor="middle">supervise</text>
+    <defs><marker id="mc-arrow-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  </svg>
+  <svg class="dg dg-narrow" viewBox="0 0 340 600" role="img" aria-labelledby="mcn-t-en mcn-d-en">
+    <title id="mcn-t-en">Mine cart architecture</title>
+    <desc id="mcn-d-en">An RM3100 magnetometer payload, switchable between ore and UXO modes, feeds an i.MX 8M Plus. On the i.MX, the Cortex-A53 cores run Linux with ROS 2 Jazzy and the Cortex-M7 core runs Zephyr. Two independent safety monitors supervise the compute: an ESP32-C3 and a formally verified monitor on a GateMate FPGA.</desc>
+    <text class="dg-group" x="20" y="22">Payload</text>
+    <rect class="dg-box" x="20" y="32" width="300" height="80" rx="6"/>
+    <text class="dg-title" x="170" y="62" text-anchor="middle">RM3100 magnetometer</text>
+    <text class="dg-sub dg-accent" x="170" y="88" text-anchor="middle">ore · UXO modes</text>
+    <line class="dg-line" x1="170" y1="112" x2="170" y2="146" marker-end="url(#mcn-arrow-en)"/>
+    <text class="dg-edge" x="182" y="134">data</text>
+    <rect class="dg-group-box" x="10" y="148" width="320" height="250" rx="8"/>
+    <text class="dg-group" x="24" y="172">i.MX 8M Plus (Olimex SOM)</text>
+    <rect class="dg-box" x="24" y="184" width="292" height="94" rx="6"/>
+    <text class="dg-title" x="170" y="220" text-anchor="middle">Cortex-A53</text>
+    <text class="dg-sub" x="170" y="244" text-anchor="middle">Linux · ROS 2 Jazzy</text>
+    <rect class="dg-box" x="24" y="292" width="292" height="94" rx="6"/>
+    <text class="dg-title" x="170" y="328" text-anchor="middle">Cortex-M7</text>
+    <text class="dg-sub" x="170" y="352" text-anchor="middle">Zephyr RTOS</text>
+    <line class="dg-line dg-dash" x1="90" y1="458" x2="90" y2="402" marker-end="url(#mcn-arrow-en)"/>
+    <line class="dg-line dg-dash" x1="250" y1="458" x2="250" y2="402" marker-end="url(#mcn-arrow-en)"/>
+    <text class="dg-edge" x="170" y="432" text-anchor="middle">supervise</text>
+    <text class="dg-group" x="20" y="452">Independent safety monitors</text>
+    <rect class="dg-box dg-safety" x="10" y="460" width="155" height="100" rx="6"/>
+    <text class="dg-title" x="87" y="500" text-anchor="middle">ESP32-C3</text>
+    <text class="dg-sub" x="87" y="524" text-anchor="middle">independent monitor</text>
+    <rect class="dg-box dg-safety" x="175" y="460" width="155" height="100" rx="6"/>
+    <text class="dg-title" x="252" y="500" text-anchor="middle">GateMate FPGA</text>
+    <text class="dg-sub" x="252" y="524" text-anchor="middle">formally verified</text>
+    <defs><marker id="mcn-arrow-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  </svg>
+  <figcaption>Simplified architecture of the stand. Interfaces between the blocks are described in the Build Log as they are built.</figcaption>
+</figure>
+<h3>Two payload modes</h3>
+<dl class="modes">
+  <dt>Ore — Geo AI</dt><dd>Magnetic mapping in support of mineral exploration.</dd>
+  <dt>UXO — humanitarian demining</dt><dd>Magnetic mapping of anomalies in support of humanitarian demining.</dd>
+</dl>
+<p>The sensor and the processing chain stay the same in both modes; what changes is the target signature and the decision it feeds.</p>
+<!-- TODO(Niki): localisation approach, drive/chassis, how mode switching works -->
+</section>
+<section class="case-section" aria-labelledby="h-results">
+  <h2 id="h-results">Results</h2>
+<p class="todo">In progress — no measured results yet.</p>
+<!-- TODO(Niki): first measured results from the stand (only real numbers) -->
+</section>
+<section class="case-section case-safety" aria-labelledby="h-safety">
+  <h2 id="h-safety">Safety &amp; verification</h2>
+<p>The architecture separates the parts that do the work from the parts that decide whether it is safe to continue:</p>
+<ul>
+  <li>Linux and ROS 2 Jazzy on the Cortex-A53 cores; Zephyr on the Cortex-M7 core of the same SoC.</li>
+  <li>An ESP32-C3 outside the i.MX, as an independent safety monitor.</li>
+  <li>A safety monitor on a GateMate FPGA whose logic is formally verified.</li>
+</ul>
+<p class="todo">Safety goals, hazard analysis and verification evidence: in progress.</p>
+<!-- TODO(Niki): safety goals; hazard analysis; what each monitor observes; the safe state and how it is reached; which properties are formally proven on the FPGA monitor and with which tools; how this relates to ISO 26262 concepts -->
+</section>
+<section class="case-section" aria-labelledby="h-artifacts">
+  <h2 id="h-artifacts">Artifacts</h2>
+<ul class="artifact-list">
+  <li>Code (ROS 2 packages, Zephyr firmware): <span class="todo-inline">not published yet</span><!-- TODO(Niki): GitHub repo URL for mine-cart --></li>
+  <li>FPGA monitor RTL and proofs: <span class="todo-inline">not published yet</span><!-- TODO(Niki): GitHub repo URL for mine-cart --></li>
+  <li>Hardware (schematics, BOM): <span class="todo-inline">not published yet</span><!-- TODO(Niki): hardware repo URL for mine-cart --></li>
+  <li>Magnetometer data: <span class="todo-inline">not published yet</span><!-- TODO(Niki): dataset URL for mine-cart --></li>
+</ul>
+</section>
+<section class="case-section" aria-labelledby="h-related">
+  <h2 id="h-related">Related Build Log &amp; Notes</h2>
+<ul>
+  <li><a href="/build-log/">Build Log</a> — monthly entries from the stand.</li>
+  <li><a href="/work/drone-magnetometry.html">Edge-AI drone magnetometry (B1)</a> — the airborne version of the same sensing idea.</li>
+</ul>
+</section>
+  </div>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Nikolay Dimitrow</strong> · Safety-critical edge AI for ground autonomy &amp; Geo AI<br>
+          <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Site</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/now.html">Now</a></li>
+          <li><a href="/consulting.html">Consulting</a></li>
+          <li><a href="/about.html#dual-use-policy">Dual-use policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Follow</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/feed.xml">Everything (Atom)</a></li>
+          <li><a href="/notes/feed.xml">Notes</a></li>
+          <li><a href="/build-log/feed.xml">Build Log</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Profiles</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" rel="noopener">GitHub</a></li>
+          <!-- TODO(Niki): add LinkedIn, Hugging Face, ORCID links when available -->
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/bg/work/mine-cart.html" lang="bg">Български (BG)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

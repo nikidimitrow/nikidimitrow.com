@@ -41,9 +41,49 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/now.html"/>
   </url>
   <url>
+    <loc>https://nikidimitrow.com/work/drilling-bayesian-optimization.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/drilling-bayesian-optimization.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/drilling-bayesian-optimization.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/work/drone-magnetometry.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/drone-magnetometry.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/drone-magnetometry.html"/>
+  </url>
+  <url>
     <loc>https://nikidimitrow.com/work/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/"/>
     <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/work/low-cost-automated-mineralogy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/low-cost-automated-mineralogy.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/low-cost-automated-mineralogy.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/work/mine-cart.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/mine-cart.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/mine-cart.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/work/mineral-deposits-from-literature.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/mineral-deposits-from-literature.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/mineral-deposits-from-literature.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/work/national-geofond-dataset.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/national-geofond-dataset.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/national-geofond-dataset.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/work/pxrf-to-icp.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/pxrf-to-icp.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/pxrf-to-icp.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/work/visdrone-int8.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/visdrone-int8.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/visdrone-int8.html"/>
   </url>
   <url>
     <loc>https://nikidimitrow.com/bg/about.html</loc>
@@ -86,8 +126,48 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/now.html"/>
   </url>
   <url>
+    <loc>https://nikidimitrow.com/bg/work/drilling-bayesian-optimization.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/drilling-bayesian-optimization.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/drilling-bayesian-optimization.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/bg/work/drone-magnetometry.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/drone-magnetometry.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/drone-magnetometry.html"/>
+  </url>
+  <url>
     <loc>https://nikidimitrow.com/bg/work/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/"/>
     <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/bg/work/low-cost-automated-mineralogy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/low-cost-automated-mineralogy.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/low-cost-automated-mineralogy.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/bg/work/mine-cart.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/mine-cart.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/mine-cart.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/bg/work/mineral-deposits-from-literature.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/mineral-deposits-from-literature.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/mineral-deposits-from-literature.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/bg/work/national-geofond-dataset.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/national-geofond-dataset.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/national-geofond-dataset.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/bg/work/pxrf-to-icp.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/pxrf-to-icp.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/pxrf-to-icp.html"/>
+  </url>
+  <url>
+    <loc>https://nikidimitrow.com/bg/work/visdrone-int8.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/visdrone-int8.html"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/visdrone-int8.html"/>
   </url>
 </urlset>
