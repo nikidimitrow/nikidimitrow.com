@@ -303,9 +303,9 @@ class Site:
             ]
         feeds = [(t["feed_all_title"], "/feed.xml")]
         section_feed = page.meta.get("feed")
-        if section_feed == "notes":
+        if section_feed in ("notes", "all"):
             feeds.append((t["feed_notes_title"], "/notes/feed.xml"))
-        elif section_feed == "build-log":
+        if section_feed in ("build-log", "all"):
             feeds.append((t["feed_log_title"], "/build-log/feed.xml"))
         for title_f, href in feeds:
             alt_lines.append(f'<link rel="alternate" type="application/atom+xml" title="{esc(title_f)}" href="{href}">')
@@ -743,7 +743,7 @@ def d_subscribe(site: Site, page: Page, arg: str) -> str:
         form = f"""<form class="subscribe-form" action="{esc(url)}" method="post">
   <label for="sub-email">{esc(t['newsletter_label'])}</label>
   <div class="subscribe-row">
-    <input id="sub-email" type="email" name="email" autocomplete="email" required>
+    <input id="sub-email" type="email" name="{esc(site.cfg.get('newsletter_email_field', 'email'))}" autocomplete="email" required>
     <button type="submit" class="btn btn-primary">{esc(t['newsletter_button'])}</button>
   </div>
 </form>"""

@@ -5,6 +5,7 @@
   "email_user": "nikidimitrow",
   "email_domain": "gmail.com",
   "newsletter_form_url": "",
+  "newsletter_email_field": "email",
   "redirects": [
     {
       "from": "/projects.html",
