@@ -309,7 +309,7 @@ class Site:
             feeds.append((t["feed_log_title"], "/build-log/feed.xml"))
         for title_f, href in feeds:
             alt_lines.append(f'<link rel="alternate" type="application/atom+xml" title="{esc(title_f)}" href="{href}">')
-        og_type = page.meta.get("og", "")
+        og_type = page.meta.get("og", "") or (page.collection or "")
         og_img = f"og-{og_type}-{page.lang}.png" if og_type else f"og-{page.lang}.png"
         if not (ROOT / "assets/images" / og_img).exists():
             og_img = f"og-{page.lang}.png"
