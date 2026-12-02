@@ -1,6 +1,6 @@
 # Redesign plan — nikidimitrow.com
 
-Status: **awaiting approval**. Nothing outside this file has been changed yet.
+Status: **approved 2026-12-02 (all decisions as proposed) and implemented** — see README.md for how to publish.
 Branch: `redesign/ui-pass` (base `develop`).
 
 ---
