@@ -190,6 +190,10 @@ class Site:
     # ---- collections
     def collection(self, name: str, lang: str) -> list[Page]:
         items = [p for p in self.pages if p.collection == name and p.lang == lang]
+        if name == "notes" and lang != "en":
+            # D5: notes without a translation are listed in EN, marked "(in English)"
+            have = {p.rel for p in items}
+            items += [p for p in self.pages if p.collection == "notes" and p.lang == "en" and p.rel not in have]
         if name == "work":
             return sorted(items, key=lambda p: int(p.meta.get("order", 99)))
         if name == "build-log":
@@ -311,6 +315,8 @@ class Site:
             og_img = f"og-{page.lang}.png"
         robots = '  <meta name="robots" content="noindex">\n' if (page.meta.get("noindex") or page.draft) else ""
         head_extra = ""
+        if page.meta.get("math") and not (ROOT / "assets/vendor/katex").exists():
+            print(f"WARNING: {page.src} sets math: true but assets/vendor/katex/ is missing (see notes/_template.html)")
         if page.meta.get("math"):
             head_extra = '  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">\n' \
                          '  <script defer src="/assets/vendor/katex/katex.min.js"></script>\n' \
@@ -679,24 +685,32 @@ def note_row(site: Site, page: Page, p: Page) -> str:
     issue = f" · {t['issue']} {esc(p.meta['issue'])}" if p.meta.get("issue") else ""
     draft = f' <span class="status-badge status-planned">{esc(t["draft"])}</span>' if p.draft else ""
     lang_marker = ""
-    if p.meta.get("content_lang") and p.meta["content_lang"] != page.lang:
+    if p.lang != page.lang:
         lang_marker = f' <span class="lang-marker">({esc(t["in_english_short"])})</span>'
     when = fmt_date(p.date, page.lang, t) or t["undated"]
-    return f"""<li class="entry-row" data-series="{esc(p.meta.get('series', ''))}">
-  <span class="entry-main"><a href="{p.url}">{esc(p.meta.get('title', ''))}</a>{lang_marker}{draft}
+    return f"""<li class="entry-row" data-tags="{esc(p.meta.get('series', ''))}">
+  <span class="entry-main"><a href="{p.url}"{f' lang="{p.lang}"' if p.lang != page.lang else ''}>{esc(p.meta.get('title', ''))}</a>{lang_marker}{draft}
     <span class="entry-meta"><time{f' datetime="{p.date}"' if p.date else ''}>{esc(when)}</time></span></span>
   <span class="entry-tags"><span class="tag">{esc(series)}{issue}</span></span>
 </li>"""
 
 
 def d_notes_list(site: Site, page: Page, arg: str) -> str:
+    """{{notes}} all notes, {{notes:3}} latest three, {{notes:index}} all + series filter chips."""
     t = site.t(page.lang)
     items = site.collection("notes", page.lang)
-    if arg:
+    chips = ""
+    if arg == "index":
+        present = [s for s in t["series"] if any(p.meta.get("series") == s for p in items)]
+        if len(present) > 1:
+            btns = [f'<button type="button" class="chip" data-filter="all" aria-pressed="true">{esc(t["all"])}</button>']
+            btns += [f'<button type="button" class="chip" data-filter="{s}" aria-pressed="false">{esc(t["series"][s])}</button>' for s in present]
+            chips = f'<div class="filter-bar" role="group" aria-label="{esc(t["filter_series"])}">' + "".join(btns) + "</div>\n"
+    elif arg:
         items = items[: int(arg)]
     if not items:
         return f'<p class="empty-note">{t["notes_empty"]}</p>'
-    return '<ul class="entry-list" role="list">\n' + "\n".join(note_row(site, page, p) for p in items) + "\n</ul>"
+    return chips + '<ul class="entry-list" role="list">\n' + "\n".join(note_row(site, page, p) for p in items) + "\n</ul>"
 
 
 def d_notes_section(site: Site, page: Page, arg: str) -> str:

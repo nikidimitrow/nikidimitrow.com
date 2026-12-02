@@ -26,6 +26,31 @@
     {
       "from": "/research.html",
       "to": "/work/"
+    },
+    {
+      "from": "/notes/drafts/01-what-should-we-measure-next.html",
+      "to": "/notes.html",
+      "bg": false
+    },
+    {
+      "from": "/notes/drafts/02-kriging-is-a-gaussian-process.html",
+      "to": "/notes.html",
+      "bg": false
+    },
+    {
+      "from": "/notes/drafts/03-mining-a-library-llms.html",
+      "to": "/notes.html",
+      "bg": false
+    },
+    {
+      "from": "/notes/drafts/04-int8-jetson-orin-visdrone.html",
+      "to": "/notes.html",
+      "bg": false
+    },
+    {
+      "from": "/notes/drafts/05-from-iso26262-to-ai-in-the-field.html",
+      "to": "/notes.html",
+      "bg": false
     }
   ],
   "i18n": {
@@ -143,6 +168,8 @@
       "in_english": "",
       "in_english_short": "in English",
       "latest_notes": "Latest notes",
+      "all": "All",
+      "filter_series": "Filter by series",
       "all_notes": "All notes",
       "log_empty": "The first entry, Build Log #0, is being written. Subscribe to the <a href=\"/build-log/feed.xml\">Build Log feed</a> to get it.",
       "notes_empty": "No notes are published yet. The first ones are in draft; the <a href=\"/notes/feed.xml\">Notes feed</a> will pick them up.",
@@ -310,6 +337,8 @@
       "in_english": "Тази бележка е на английски.",
       "in_english_short": "на английски",
       "latest_notes": "Последни бележки",
+      "all": "Всички",
+      "filter_series": "Филтър по серия",
       "all_notes": "Всички бележки",
       "log_empty": "Първият запис, Дневник #0, се пише в момента. Абонирайте се за <a href=\"/build-log/feed.xml\">емисията на дневника</a>, за да го получите.",
       "notes_empty": "Все още няма публикувани бележки. Първите са в чернова; <a href=\"/notes/feed.xml\">емисията с бележки</a> ще ги покаже.",

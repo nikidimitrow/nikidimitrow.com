@@ -1,0 +1,27 @@
+---
+# Copy to src/en/notes/<short-slug>.html. Published URL: /notes/<short-slug>.html
+# A BG translation goes to src/bg/notes/<same-slug>.html; without one, the BG Notes page
+# lists the EN note marked "(на английски)".
+title: Note title
+series: cheap-information        # cheap-information | build-log | edge-ai-field-notes | safety-critical-ai
+issue: 1                         # optional issue number within the series
+date: 2027-01-15                 # required to publish; notes are sorted by date
+description: One sentence for listings, feeds and link previews.
+draft: true                      # set to false to publish (listings, feeds, sitemap)
+# math: true                     # loads KaTeX on this page only. Needs assets/vendor/katex/
+#                                # (katex.min.css, katex.min.js, auto-render.min.js, fonts/) — not vendored yet.
+---
+<p class="lead">Opening paragraph.</p>
+
+<h2>A section</h2>
+<p>Body text. A claim with a source.<sup id="fnref1"><a href="#fn1">1</a></sup> Inline math (with math: true): \( \mu(x) = k(x, X) K^{-1} y \).</p>
+
+<pre><code class="language-python">def acquisition_ucb(mean, std, kappa=2.0):
+    return mean + kappa * std
+</code></pre>
+
+<section class="footnotes" aria-label="Footnotes">
+  <ol>
+    <li id="fn1">The source. <a href="#fnref1" aria-label="Back to text">↩</a></li>
+  </ol>
+</section>
