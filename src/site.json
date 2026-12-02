@@ -8,7 +8,16 @@
   "redirects": [
     {
       "from": "/projects.html",
-      "to": "/work/"
+      "to": "/work/",
+      "hash_map": {
+        "visdrone": "/work/visdrone-int8.html",
+        "geofond": "/work/national-geofond-dataset.html",
+        "bo-drilling": "/work/drilling-bayesian-optimization.html",
+        "deposits-llm": "/work/mineral-deposits-from-literature.html",
+        "pxrf-icp": "/work/pxrf-to-icp.html",
+        "automated-mineralogy": "/work/low-cost-automated-mineralogy.html",
+        "drone-mag": "/work/drone-magnetometry.html"
+      }
     },
     {
       "from": "/focus.html",

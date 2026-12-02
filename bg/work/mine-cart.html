@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автономна минна вагонетка с двойно предназначение — Николай Димитров</title>
+  <meta name="description" content="Малка автономна вагонетка за мини и терени без връзка: ROS 2 и Zephyr върху i.MX 8M Plus, два независими монитора за безопасност и магнитометър, който картира руда или UXO.">
+  <link rel="canonical" href="https://nikidimitrow.com/bg/work/mine-cart.html">
+  <link rel="alternate" hreflang="en" href="https://nikidimitrow.com/work/mine-cart.html">
+  <link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/work/mine-cart.html">
+  <link rel="alternate" hreflang="x-default" href="https://nikidimitrow.com/work/mine-cart.html">
+  <link rel="alternate" type="application/atom+xml" title="Николай Димитров — всички обновления" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="bg_BG">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Автономна минна вагонетка с двойно предназначение">
+  <meta property="og:description" content="Малка автономна вагонетка за мини и терени без връзка: ROS 2 и Zephyr върху i.MX 8M Plus, два независими монитора за безопасност и магнитометър, който картира руда или UXO.">
+  <meta property="og:url" content="https://nikidimitrow.com/bg/work/mine-cart.html">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-bg.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Автономна минна вагонетка с двойно предназначение">
+  <meta name="twitter:description" content="Малка автономна вагонетка за мини и терени без връзка: ROS 2 и Zephyr върху i.MX 8M Plus, два независими монитора за безопасност и магнитометър, който картира руда или UXO.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-bg.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Към съдържанието</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/bg/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Николай Димитров лого" class="brand-logo">
+        </picture>
+        <span class="brand-name">Николай <span class="brand-last">Димитров</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Отвори менюто" aria-controls="site-nav" aria-expanded="false">Меню</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Основна навигация">
+          <ul class="nav-links">
+            <li><a href="/bg/work/" aria-current="page">Проекти</a></li>
+            <li><a href="/bg/build-log/">Дневник</a></li>
+            <li><a href="/bg/notes.html">Бележки</a></li>
+            <li><a href="/bg/lab.html">Лаборатория</a></li>
+            <li><a href="/bg/about.html">За мен</a></li>
+            <li><a href="/bg/contact.html" class="nav-cta">Контакт</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <button type="button" class="theme-toggle" aria-label="Тема: автоматична" title="Тема: автоматична" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Авто</span></button>
+        <div class="lang-switch" aria-label="Избор на език">
+          <a href="/work/mine-cart.html" lang="en">EN</a>
+          <a href="/bg/work/mine-cart.html" class="active" aria-current="true">BG</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+<article class="section case-page">
+  <div class="container prose-wide">
+    <p class="breadcrumb"><a href="/bg/work/">Проекти</a> /</p>
+    <header class="case-header">
+      <div class="tag-list"><span class="case-code">M1</span><span class="status-badge status-in-progress">в процес</span><span class="tag">Безопасност</span><span class="tag">Edge AI</span><span class="tag">Geo AI</span></div>
+      <h1>Автономна минна вагонетка с двойно предназначение</h1>
+      <p class="lead">Малка автономна вагонетка за мини и терени без връзка: ROS 2 и Zephyr върху i.MX 8M Plus, два независими монитора за безопасност и магнитометър, който картира руда или UXO.</p>
+    </header>
+    
+    <section class="case-section" aria-labelledby="h-problem">
+  <h2 id="h-problem">Проблем</h2>
+<p>Мините и други сурови места без връзка са там, където автономността е най-полезна и най-трудно може да ѝ се вярва. Под земята няма GNSS и няма надеждна връзка с оператор, затова машината трябва сама да знае къде се намира — и да спре безопасно, когато вече не знае. Ако може това, същата платформа може да носи сензор, който картира земята под нея.</p>
+</section>
+<section class="case-section" aria-labelledby="h-constraints">
+  <h2 id="h-constraints">Ограничения</h2>
+<dl class="constraints">
+  <dt>Енергия</dt><dd><span class="todo-inline">предстои да се определи</span><!-- TODO(Niki): power constraint for mine-cart --></dd>
+  <dt>Свързаност</dt><dd>Проектирана да работи без връзка: всичко, свързано с безопасността, се решава на борда.</dd>
+  <dt>Безопасност</dt><dd>Спирането не бива да зависи само от Linux / ROS 2 — затова има два независими монитора.</dd>
+  <dt>Цена</dt><dd><span class="todo-inline">предстои да се определи</span><!-- TODO(Niki): cost constraint for mine-cart --></dd>
+</dl>
+</section>
+<section class="case-section" aria-labelledby="h-approach">
+  <h2 id="h-approach">Подход</h2>
+<p>Стендът е изграден от части, които един човек може да купи, разбере и верифицира:</p>
+<ul>
+  <li><strong>i.MX 8M Plus</strong> (Olimex SOM): Linux и ROS 2 Jazzy на ядрата Cortex-A53, Zephyr на ядрото Cortex-M7.</li>
+  <li><strong>ESP32-C3</strong> като независим монитор за безопасност.</li>
+  <li><strong>GateMate FPGA</strong> с формално верифициран монитор за безопасност.</li>
+  <li><strong>Магнитометър RM3100</strong> като полезен товар за магнитно картиране.</li>
+</ul>
+<figure class="diagram">
+  <!-- TODO(Niki): confirm the block interfaces (bus/protocol per arrow) and what each monitor can command (e.g. stop) -->
+  <svg class="dg dg-wide" viewBox="0 0 800 330" role="img" aria-labelledby="mc-t-bg mc-d-bg">
+    <title id="mc-t-bg">Архитектура на минната вагонетка</title>
+    <desc id="mc-d-bg">Магнитометър RM3100 като полезен товар, с режими за руда и за UXO, подава данни към i.MX 8M Plus. Ядрата Cortex-A53 изпълняват Linux с ROS 2 Jazzy, а ядрото Cortex-M7 изпълнява Zephyr. Два независими монитора за безопасност надзирават изчислителния блок: ESP32-C3 и формално верифициран монитор на GateMate FPGA.</desc>
+    <text class="dg-group" x="20" y="108">Полезен товар</text>
+    <rect class="dg-box" x="20" y="120" width="180" height="100" rx="6"/>
+    <text class="dg-title" x="110" y="155" text-anchor="middle">RM3100</text>
+    <text class="dg-sub" x="110" y="177" text-anchor="middle">магнитометър</text>
+    <text class="dg-sub dg-accent" x="110" y="199" text-anchor="middle">режими: руда · UXO</text>
+    <line class="dg-line" x1="200" y1="170" x2="252" y2="170" marker-end="url(#mc-arrow-bg)"/>
+    <text class="dg-edge" x="226" y="160" text-anchor="middle">данни</text>
+    <rect class="dg-group-box" x="254" y="30" width="262" height="280" rx="8"/>
+    <text class="dg-group" x="268" y="56">i.MX 8M Plus (Olimex SOM)</text>
+    <rect class="dg-box" x="270" y="72" width="230" height="100" rx="6"/>
+    <text class="dg-title" x="385" y="112" text-anchor="middle">Cortex-A53</text>
+    <text class="dg-sub" x="385" y="136" text-anchor="middle">Linux · ROS 2 Jazzy</text>
+    <rect class="dg-box" x="270" y="190" width="230" height="100" rx="6"/>
+    <text class="dg-title" x="385" y="230" text-anchor="middle">Cortex-M7</text>
+    <text class="dg-sub" x="385" y="254" text-anchor="middle">Zephyr RTOS</text>
+    <text class="dg-group" x="590" y="56">Независими монитори за безопасност</text>
+    <rect class="dg-box dg-safety" x="590" y="72" width="190" height="100" rx="6"/>
+    <text class="dg-title" x="685" y="112" text-anchor="middle">ESP32-C3</text>
+    <text class="dg-sub" x="685" y="136" text-anchor="middle">независим монитор</text>
+    <rect class="dg-box dg-safety" x="590" y="190" width="190" height="100" rx="6"/>
+    <text class="dg-title" x="685" y="230" text-anchor="middle">GateMate FPGA</text>
+    <text class="dg-sub" x="685" y="254" text-anchor="middle">формално верифициран</text>
+    <line class="dg-line dg-dash" x1="590" y1="122" x2="518" y2="122" marker-end="url(#mc-arrow-bg)"/>
+    <line class="dg-line dg-dash" x1="590" y1="240" x2="518" y2="240" marker-end="url(#mc-arrow-bg)"/>
+    <text class="dg-edge" x="554" y="181" text-anchor="middle">надзор</text>
+    <defs><marker id="mc-arrow-bg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  </svg>
+  <svg class="dg dg-narrow" viewBox="0 0 340 600" role="img" aria-labelledby="mcn-t-bg mcn-d-bg">
+    <title id="mcn-t-bg">Архитектура на минната вагонетка</title>
+    <desc id="mcn-d-bg">Магнитометър RM3100 като полезен товар, с режими за руда и за UXO, подава данни към i.MX 8M Plus. Ядрата Cortex-A53 изпълняват Linux с ROS 2 Jazzy, а ядрото Cortex-M7 изпълнява Zephyr. Два независими монитора за безопасност надзирават изчислителния блок: ESP32-C3 и формално верифициран монитор на GateMate FPGA.</desc>
+    <text class="dg-group" x="20" y="22">Полезен товар</text>
+    <rect class="dg-box" x="20" y="32" width="300" height="80" rx="6"/>
+    <text class="dg-title" x="170" y="62" text-anchor="middle">RM3100 магнитометър</text>
+    <text class="dg-sub dg-accent" x="170" y="88" text-anchor="middle">режими: руда · UXO</text>
+    <line class="dg-line" x1="170" y1="112" x2="170" y2="146" marker-end="url(#mcn-arrow-bg)"/>
+    <text class="dg-edge" x="182" y="134">данни</text>
+    <rect class="dg-group-box" x="10" y="148" width="320" height="250" rx="8"/>
+    <text class="dg-group" x="24" y="172">i.MX 8M Plus (Olimex SOM)</text>
+    <rect class="dg-box" x="24" y="184" width="292" height="94" rx="6"/>
+    <text class="dg-title" x="170" y="220" text-anchor="middle">Cortex-A53</text>
+    <text class="dg-sub" x="170" y="244" text-anchor="middle">Linux · ROS 2 Jazzy</text>
+    <rect class="dg-box" x="24" y="292" width="292" height="94" rx="6"/>
+    <text class="dg-title" x="170" y="328" text-anchor="middle">Cortex-M7</text>
+    <text class="dg-sub" x="170" y="352" text-anchor="middle">Zephyr RTOS</text>
+    <line class="dg-line dg-dash" x1="90" y1="458" x2="90" y2="402" marker-end="url(#mcn-arrow-bg)"/>
+    <line class="dg-line dg-dash" x1="250" y1="458" x2="250" y2="402" marker-end="url(#mcn-arrow-bg)"/>
+    <text class="dg-edge" x="170" y="432" text-anchor="middle">надзор</text>
+    <text class="dg-group" x="20" y="452">Независими монитори за безопасност</text>
+    <rect class="dg-box dg-safety" x="10" y="460" width="155" height="100" rx="6"/>
+    <text class="dg-title" x="87" y="500" text-anchor="middle">ESP32-C3</text>
+    <text class="dg-sub" x="87" y="524" text-anchor="middle">независим монитор</text>
+    <rect class="dg-box dg-safety" x="175" y="460" width="155" height="100" rx="6"/>
+    <text class="dg-title" x="252" y="500" text-anchor="middle">GateMate FPGA</text>
+    <text class="dg-sub" x="252" y="524" text-anchor="middle">формално верифициран</text>
+    <defs><marker id="mcn-arrow-bg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  </svg>
+  <figcaption>Опростена архитектура на стенда. Връзките между блоковете се описват в дневника, докато се изграждат.</figcaption>
+</figure>
+<h3>Два режима на полезния товар</h3>
+<dl class="modes">
+  <dt>Руда — Geo AI</dt><dd>Магнитно картиране в помощ на проучването на полезни изкопаеми.</dd>
+  <dt>UXO — хуманитарно разминиране</dt><dd>Магнитно картиране на аномалии в помощ на хуманитарното разминиране.</dd>
+</dl>
+<p>Сензорът и веригата за обработка са еднакви и в двата режима; променя се само търсената сигнатура и решението, което тя захранва.</p>
+<!-- TODO(Niki): локализация, задвижване/шаси, как се превключва режимът -->
+</section>
+<section class="case-section" aria-labelledby="h-results">
+  <h2 id="h-results">Резултати</h2>
+<p class="todo">В процес — все още няма измерени резултати.</p>
+<!-- TODO(Niki): първи измерени резултати от стенда (само реални числа) -->
+</section>
+<section class="case-section case-safety" aria-labelledby="h-safety">
+  <h2 id="h-safety">Безопасност и верификация</h2>
+<p>Архитектурата разделя частите, които вършат работата, от частите, които решават дали е безопасно да се продължи:</p>
+<ul>
+  <li>Linux и ROS 2 Jazzy на ядрата Cortex-A53; Zephyr на ядрото Cortex-M7 в същия SoC.</li>
+  <li>ESP32-C3 извън i.MX като независим монитор за безопасност.</li>
+  <li>Монитор за безопасност на GateMate FPGA с формално верифицирана логика.</li>
+</ul>
+<p class="todo">Цели за безопасност, анализ на опасностите и доказателства от верификацията: в процес.</p>
+<!-- TODO(Niki): цели за безопасност; анализ на опасностите; какво наблюдава всеки монитор; безопасното състояние и как се достига; кои свойства са доказани формално и с какви инструменти; връзка с понятията от ISO 26262 -->
+</section>
+<section class="case-section" aria-labelledby="h-artifacts">
+  <h2 id="h-artifacts">Артефакти</h2>
+<ul class="artifact-list">
+  <li>Код (ROS 2 пакети, Zephyr фърмуер): <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): GitHub repo URL for mine-cart --></li>
+  <li>RTL и доказателства за FPGA монитора: <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): GitHub repo URL for mine-cart --></li>
+  <li>Хардуер (схеми, BOM): <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): hardware repo URL for mine-cart --></li>
+  <li>Данни от магнитометъра: <span class="todo-inline">още не е публикувано</span><!-- TODO(Niki): dataset URL for mine-cart --></li>
+</ul>
+</section>
+<section class="case-section" aria-labelledby="h-related">
+  <h2 id="h-related">Свързани записи и бележки</h2>
+<ul>
+  <li><a href="/bg/build-log/">Дневник</a> — месечни записи от стенда.</li>
+  <li><a href="/bg/work/drone-magnetometry.html">Edge-AI магнитометрия с дрон (B1)</a> — въздушният вариант на същата сензорна идея.</li>
+</ul>
+</section>
+  </div>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Николай Димитров</strong> · Edge AI, критичен за безопасността, за наземна автономност и Geo AI<br>
+          <p class="footer-copyright">© 2026 Николай Димитров</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Сайт</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/bg/now.html">Сега</a></li>
+          <li><a href="/bg/consulting.html">Консултации</a></li>
+          <li><a href="/bg/about.html#dual-use-policy">Политика за двойна употреба</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Абонамент</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/feed.xml">Всичко (Atom, EN)</a></li>
+          <li><a href="/notes/feed.xml">Бележки (EN)</a></li>
+          <li><a href="/build-log/feed.xml">Дневник (EN)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Профили</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" rel="noopener">GitHub</a></li>
+          <!-- TODO(Niki): add LinkedIn, Hugging Face, ORCID links when available -->
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Имейл"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/work/mine-cart.html" lang="en">English (EN)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

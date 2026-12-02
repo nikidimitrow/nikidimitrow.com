@@ -1593,3 +1593,117 @@ pre code {
     word-break: break-all;
   }
 }
+
+/* ==========================================================================
+   Redesign components (2026-12): case studies, lists, reading layout, diagrams
+   Spacing scale: 0.25 / 0.5 / 0.75 / 1 / 1.5 / 2 / 3 / 4 rem
+   ========================================================================== */
+
+.prose { max-width: 72ch; }
+.prose-wide { max-width: 920px; }
+.muted { color: var(--text-muted); font-size: 0.92rem; }
+.breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+.row-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* Status: text + shape, never colour alone */
+.status-badge::before { margin-right: 0.35em; }
+.status-planned::before { content: "○"; }
+.status-in-progress { background: var(--accent-tint); color: var(--accent); border-color: var(--accent-border); }
+.status-in-progress::before { content: "◐"; }
+.status-done { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.status-done::before { content: "●"; }
+
+.todo { color: var(--text-muted); font-style: italic; }
+.todo-inline { color: var(--text-muted); font-style: italic; }
+.empty-note { color: var(--text-muted); border-left: 2px solid var(--border); padding: 0.25rem 0 0.25rem 1rem; }
+
+/* Filter chips */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+.chip {
+  font: inherit; font-size: 0.88rem; cursor: pointer;
+  padding: 0.35rem 0.85rem; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary);
+}
+.chip:hover { color: var(--text); background: var(--nav-hover-bg); }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* Work index list */
+.work-list, .entry-list, .artifact-list, .feed-links { list-style: none; }
+.work-list { border-top: 1px solid var(--border); }
+.work-row {
+  display: grid; grid-template-columns: 3rem 1fr auto; gap: 0.5rem 1rem; align-items: baseline;
+  padding: 1rem 0; border-bottom: 1px solid var(--border);
+}
+.work-row[hidden] { display: none; }
+.work-code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+.work-main a { font-weight: 600; font-size: 1.05rem; color: var(--text); }
+.work-main a:hover { color: var(--accent); }
+.work-summary { display: block; color: var(--text-secondary); font-size: 0.93rem; margin-top: 0.25rem; max-width: 62ch; }
+.work-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: flex-end; }
+
+/* Case study page */
+.case-header { margin-bottom: 2rem; }
+.case-header h1 { margin: 0.75rem 0; }
+.case-code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); align-self: center; }
+.case-section { padding: 1.5rem 0; border-top: 1px solid var(--border); }
+.case-section h2, .log-section h2 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+.case-section p + p, .case-section ul + p, .case-section p + ul, .case-section dl + p, .case-section p + dl { margin-top: 0.75rem; }
+.case-section ul:not([class]) { padding-left: 1.25rem; }
+.case-section h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+.case-safety {
+  border: 1px solid var(--accent-border); border-left: 4px solid var(--accent);
+  background: var(--accent-tint); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin: 1rem 0;
+}
+.constraints, .modes { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; }
+.constraints dt, .modes dt { font-weight: 600; color: var(--text); }
+.constraints dd, .modes dd { color: var(--text-secondary); margin: 0; }
+.artifact-list li { padding: 0.25rem 0; }
+table caption { text-align: left; font-size: 0.85rem; color: var(--text-muted); padding: 0.5rem 0; caption-side: top; }
+
+/* Diagrams: inline SVG coloured via CSS variables so they follow the theme */
+.diagram { margin: 1.5rem 0; }
+.diagram figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; }
+.dg { width: 100%; height: auto; display: block; }
+.dg-narrow { display: none; max-width: 420px; }
+@media (max-width: 640px) { .dg-wide { display: none; } .dg-narrow { display: block; } }
+.dg-box { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.5; }
+.dg-safety { stroke: var(--accent); stroke-width: 2; }
+.dg-group-box { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.dg-title { fill: var(--text); font-family: var(--font-sans); font-size: 15px; font-weight: 600; }
+.dg-sub { fill: var(--text-secondary); font-family: var(--font-mono); font-size: 12px; }
+.dg-accent { fill: var(--accent); }
+.dg-group { fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.dg-edge { fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
+.dg-line { stroke: var(--text-secondary); stroke-width: 1.5; fill: none; }
+.dg-dash { stroke: var(--accent); stroke-dasharray: 5 4; }
+.dg-arrowhead { fill: var(--text-secondary); }
+
+/* Dated entry lists (Build Log, Notes) */
+.entry-list { border-top: 1px solid var(--border); }
+.entry-row {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 0.25rem 1rem; align-items: baseline;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+}
+.entry-row[hidden] { display: none; }
+.entry-num { font-family: var(--font-mono); color: var(--text-muted); font-size: 0.9rem; min-width: 2.5rem; }
+.entry-main a { font-weight: 600; color: var(--text); }
+.entry-main a:hover { color: var(--accent); }
+.entry-meta { display: block; font-size: 0.85rem; color: var(--text-muted); }
+.entry-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: flex-end; }
+.lang-marker { font-size: 0.85rem; color: var(--text-muted); }
+.tag-sub { background: transparent; }
+.phase-group + .phase-group { margin-top: 2.5rem; }
+.phase-group h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+
+@media (max-width: 640px) {
+  .work-row, .entry-row { grid-template-columns: 1fr; }
+  .work-meta, .entry-tags { justify-content: flex-start; }
+  .constraints, .modes { grid-template-columns: 1fr; }
+  .constraints dd, .modes dd { margin-bottom: 0.5rem; }
+}
+
+/* Draft banner (preview builds only) */
+.draft-banner {
+  background: var(--text); color: var(--bg); text-align: center;
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; padding: 0.5rem 1rem;
+}
