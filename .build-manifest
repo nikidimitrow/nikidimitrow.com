@@ -11,6 +11,7 @@ bg/notes.html
 bg/now.html
 bg/projects.html
 bg/research.html
+bg/work-with-me.html
 bg/work/drilling-bayesian-optimization.html
 bg/work/drone-magnetometry.html
 bg/work/index.html
@@ -39,6 +40,7 @@ now.html
 projects.html
 research.html
 sitemap.xml
+work-with-me.html
 work/drilling-bayesian-optimization.html
 work/drone-magnetometry.html
 work/index.html
