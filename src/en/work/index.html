@@ -1,0 +1,28 @@
+---
+title: Work
+description: Case studies in safety-critical edge AI, ground autonomy and Geo AI — each with problem, constraints, approach, results, safety notes and artifacts.
+nav: work
+og: work
+---
+    <section class="section">
+      <div class="container prose-wide">
+        <div class="section-header">
+          <div class="eyebrow">Case studies</div>
+          <h1>Work</h1>
+          <p class="lead">
+            Each project is written up the same way: problem, constraints, approach, results, safety &amp; verification notes, and the artifacts behind it. Results are real measurements or marked as in progress.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter by domain">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="geo-ai" aria-pressed="false">Geo AI</button>
+          <button type="button" class="chip" data-filter="edge-ai" aria-pressed="false">Edge AI</button>
+          <button type="button" class="chip" data-filter="safety" aria-pressed="false">Safety</button>
+        </div>
+
+        {{work}}
+
+        <p class="muted mt-2">Datasets, benchmarks and preprints are listed under each case study's <em>Artifacts</em>.</p>
+      </div>
+    </section>

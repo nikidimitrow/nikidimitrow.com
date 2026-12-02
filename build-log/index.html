@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Log — Nikolay Dimitrow</title>
+  <meta name="description" content="Numbered, dated monthly entries from building an autonomous dual-use mine cart: goal, what was done, what broke, measurements, next step.">
+  <link rel="canonical" href="https://nikidimitrow.com/build-log/">
+  <link rel="alternate" hreflang="en" href="https://nikidimitrow.com/build-log/">
+  <link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/build-log/">
+  <link rel="alternate" hreflang="x-default" href="https://nikidimitrow.com/build-log/">
+  <link rel="alternate" type="application/atom+xml" title="Nikolay Dimitrow — all updates" href="/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="Build Log — Nikolay Dimitrow" href="/build-log/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bg_BG">
+  <meta property="og:title" content="Build Log">
+  <meta property="og:description" content="Numbered, dated monthly entries from building an autonomous dual-use mine cart: goal, what was done, what broke, measurements, next step.">
+  <meta property="og:url" content="https://nikidimitrow.com/build-log/">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-build-log-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Build Log">
+  <meta name="twitter:description" content="Numbered, dated monthly entries from building an autonomous dual-use mine cart: goal, what was done, what broke, measurements, next step.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-build-log-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Nikolay Dimitrow logo" class="brand-logo">
+        </picture>
+        <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/build-log/" aria-current="page">Build Log</a></li>
+            <li><a href="/notes.html">Notes</a></li>
+            <li><a href="/lab.html">Lab</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html" class="nav-cta">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <button type="button" class="theme-toggle" aria-label="Theme: auto" title="Theme: auto" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Auto</span></button>
+        <div class="lang-switch" aria-label="Language switcher">
+          <a href="/build-log/" class="active" aria-current="true">EN</a>
+          <a href="/bg/build-log/" lang="bg">BG</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container prose-wide">
+        <div class="section-header">
+          <div class="eyebrow">Build Log · <a href="/build-log/feed.xml">Atom feed</a></div>
+          <h1>Build Log</h1>
+          <p class="lead">
+            A monthly, numbered record of building an autonomous dual-use mine cart: an i.MX 8M Plus running ROS 2 and Zephyr, two independent safety monitors (ESP32-C3 and a formally verified FPGA monitor), and an RM3100 magnetometer payload. Each entry states the month's goal, what was done, what broke, the numbers, and the next step.
+          </p>
+          <p><a href="/work/mine-cart.html" class="btn-link">The flagship case study →</a></p>
+        </div>
+        <p class="empty-note">The first entry, Build Log #0, is being written. Subscribe to the <a href="/build-log/feed.xml">Build Log feed</a> to get it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Nikolay Dimitrow</strong> · Safety-critical edge AI for ground autonomy &amp; Geo AI<br>
+          <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Site</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/now.html">Now</a></li>
+          <li><a href="/consulting.html">Consulting</a></li>
+          <li><a href="/about.html#dual-use-policy">Dual-use policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Follow</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/feed.xml">Everything (Atom)</a></li>
+          <li><a href="/notes/feed.xml">Notes</a></li>
+          <li><a href="/build-log/feed.xml">Build Log</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Profiles</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" rel="noopener">GitHub</a></li>
+          <!-- TODO(Niki): add LinkedIn, Hugging Face, ORCID links when available -->
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/bg/build-log/" lang="bg">Български (BG)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

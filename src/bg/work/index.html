@@ -1,0 +1,28 @@
+---
+title: Проекти
+description: Инженерни казуси в edge AI, критичен за безопасността, наземна автономност и Geo AI — проблем, ограничения, подход, резултати, безопасност и артефакти.
+nav: work
+og: work
+---
+    <section class="section">
+      <div class="container prose-wide">
+        <div class="section-header">
+          <div class="eyebrow">Казуси</div>
+          <h1>Проекти</h1>
+          <p class="lead">
+            Всеки проект е описан по един и същи начин: проблем, ограничения, подход, резултати, бележки за безопасност и верификация, и артефактите зад него. Резултатите са реални измервания или са отбелязани като „в процес“.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Филтър по направление">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">Всички</button>
+          <button type="button" class="chip" data-filter="geo-ai" aria-pressed="false">Geo AI</button>
+          <button type="button" class="chip" data-filter="edge-ai" aria-pressed="false">Edge AI</button>
+          <button type="button" class="chip" data-filter="safety" aria-pressed="false">Безопасност</button>
+        </div>
+
+        {{work}}
+
+        <p class="muted mt-2">Наборите от данни, бенчмарковете и препринтите са изброени в раздел <em>Артефакти</em> на всеки казус.</p>
+      </div>
+    </section>

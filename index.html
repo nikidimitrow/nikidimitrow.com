@@ -3,333 +3,271 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nikolay Dimitrow — Edge AI for Field Sensing</title>
-  <meta name="description" content="Safety-critical systems architect building AI that runs on the sensor, not in the cloud — turning cheap field data into confident decisions.">
+  <title>Nikolay Dimitrow — Autonomous field systems that know when to stop</title>
+  <meta name="description" content="Safety-critical edge AI for mines and the ground beneath them — from sensor to safety argument, built and measured in the open.">
   <link rel="canonical" href="https://nikidimitrow.com/">
   <link rel="alternate" hreflang="en" href="https://nikidimitrow.com/">
   <link rel="alternate" hreflang="bg" href="https://nikidimitrow.com/bg/">
   <link rel="alternate" hreflang="x-default" href="https://nikidimitrow.com/">
+  <link rel="alternate" type="application/atom+xml" title="Nikolay Dimitrow — all updates" href="/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="Notes — Nikolay Dimitrow" href="/notes/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="Build Log — Nikolay Dimitrow" href="/build-log/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nikolay Dimitrow — Edge AI for Field Sensing">
-  <meta property="og:description" content="Cheap measurements. Confident decisions. Safety-critical systems architect building AI that runs on the sensor, not in the cloud.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bg_BG">
+  <meta property="og:title" content="Nikolay Dimitrow — Autonomous field systems that know when to stop">
+  <meta property="og:description" content="Safety-critical edge AI for mines and the ground beneath them — from sensor to safety argument, built and measured in the open.">
   <meta property="og:url" content="https://nikidimitrow.com/">
-  <meta property="og:image" content="https://nikidimitrow.com/assets/images/logo.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Nikolay Dimitrow — Edge AI for Field Sensing">
-  <meta name="twitter:description" content="Cheap measurements. Confident decisions. Safety-critical systems architect building AI that runs on the sensor.">
-  <link rel="alternate" type="application/atom+xml" title="Notes — Nikolay Dimitrow" href="feed.xml">
-  <link rel="icon" type="image/png" href="assets/images/logo.png">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Nikolay Dimitrow",
-    "alternateName": "Niki Dimitrow",
-    "url": "https://nikidimitrow.com/",
-    "jobTitle": "Principal Software and Systems Architect",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Sofia",
-      "addressCountry": "BG"
-    },
-    "sameAs": [
-      "https://github.com/nikidimitrow"
-    ]
-  }
-  </script>
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nikolay Dimitrow — Autonomous field systems that know when to stop">
+  <meta name="twitter:description" content="Safety-critical edge AI for mines and the ground beneath them — from sensor to safety argument, built and measured in the open.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/images/logo.png" alt="Nikolay Dimitrow logo" class="brand-logo">
-        <div class="brand-text">
-          <span class="brand-name">Nikolay Dimitrow</span>
-          <span class="brand-role">Edge AI · Safety-Critical</span>
-        </div>
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Nikolay Dimitrow logo" class="brand-logo">
+        </picture>
+        <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
       </a>
-
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
-
-      <div class="nav-wrapper">
-        <ul class="nav-links">
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="focus.html">Focus</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="research.html">Research</a></li>
-          <li><a href="notes.html">Notes</a></li>
-          <li><a href="lab.html">Lab</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="consulting.html">Consulting</a></li>
-          <li><a href="now.html">Now</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/build-log/">Build Log</a></li>
+            <li><a href="/notes.html">Notes</a></li>
+            <li><a href="/lab.html">Lab</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html" class="nav-cta">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <button type="button" class="theme-toggle" aria-label="Theme: auto" title="Theme: auto" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Auto</span></button>
         <div class="lang-switch" aria-label="Language switcher">
-          <a href="index.html" class="active">EN</a>
-          <a href="bg/index.html">BG</a>
+          <a href="/" class="active" aria-current="true">EN</a>
+          <a href="/bg/" lang="bg">BG</a>
+        </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">Subsurface to Airspace · On-Device Intelligence</div>
-        <h1>Edge AI for field sensing — from subsurface to airspace.</h1>
-        <p class="hero-subheadline">Cheap measurements. Confident decisions.</p>
+        <div class="eyebrow">Safety-critical systems architect · Sofia</div>
+        <h1>Autonomous field systems that know where they are — and when to stop.</h1>
         <p class="lead">
-          I'm a safety-critical systems architect building AI that runs on the sensor, not in the cloud — turning cheap field data into decisions you can trust under power, latency and reliability constraints.
+          Safety-critical edge AI for mines and the ground beneath them: from sensor to safety argument, built and measured in the open.
         </p>
-
         <div class="hero-actions">
-          <a href="projects.html" class="btn btn-primary">Explore Projects</a>
-          <a href="notes.html" class="btn btn-secondary">Read the Notes</a>
-          <a href="consulting.html" class="btn-link">Architecture &amp; Consulting →</a>
+          <a href="#flagship" class="btn btn-primary">See the flagship</a>
+          <a href="/build-log/" class="btn-link">Read the Build Log →</a>
         </div>
-
-        <div class="trust-bar">
-          <div class="trust-item">
-            <span class="trust-label">15+ Years Safety-Critical</span>
-            <span class="trust-value">Automotive production systems: ISO 26262, QNX, hypervisors</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-label">Verification &amp; Rigor</span>
-            <span class="trust-value">Formal verification, deterministic execution &amp; fault isolation</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-label">Custom Hardware</span>
-            <span class="trust-value">End-to-end sensor acquisition, edge compute &amp; field loggers</span>
-          </div>
+        <div class="proof-strip">
+          <div class="proof-item"><span class="proof-value">15+ yrs</span><span class="proof-label">safety-critical automotive</span></div>
+          <div class="proof-item"><span class="proof-value">ISO 26262</span><span class="proof-label">production programs</span></div>
+          <div class="proof-item"><span class="proof-value">8</span><span class="proof-label">open case studies</span></div>
+          <div class="proof-item"><span class="proof-value">EN / BG</span><span class="proof-label">working languages</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Core Domains</div>
-          <h2>Two domains, one engineering thread</h2>
-          <p class="lead">
-            Whether exploring subsurface geology or operating in contested airspace, field systems cannot rely on cloud round-trips.
-          </p>
-        </div>
-
-        <div class="grid-2">
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Geo AI</span>
-              <span class="tag">Subsurface</span>
-              <span class="tag">Sequential Decisions</span>
-            </div>
-            <h3>Geo AI &amp; Mineral Exploration</h3>
-            <p>
-              Sequential decision-making under geological uncertainty. Bayesian optimization for drill-hole targeting, digitized archival geophysics, and field-ready inference for exploration teams.
-            </p>
-            <div class="card-footer">
-              <a href="focus.html#geo-ai">Explore Geo AI →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-cyan">Dual-Use Edge AI</span>
-              <span class="tag">Airspace</span>
-              <span class="tag">Resilient Edge</span>
-            </div>
-            <h3>Dual-Use &amp; Resilient Edge AI</h3>
-            <p>
-              Low-SWaP aerial perception, INT8 quantized inference on Jetson Orin, multi-sensor fusion, and fault-tolerant embedded architectures designed for safety-critical environments.
-            </p>
-            <div class="card-footer">
-              <a href="focus.html#dual-use">Explore Dual-Use Edge →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="bridge-box">
-          <div>
-            <div class="eyebrow">The Convergence Bridge</div>
-            <h2>Drone Geophysics: One Stack, Two Missions</h2>
-            <p>
-              UAV-mounted magnetometry and ground-penetrating radar (GPR) rely on the exact same sensor physics, synchronization, noise rejection, and on-device anomaly detection whether surveying for <strong>mineral deposits</strong> or detecting <strong>unexploded ordnance (UXO)</strong>.
-            </p>
-            <p>
-              The sensor, signal processing, and edge AI remain identical—only the target signature changes.
-            </p>
-          </div>
-          <div class="bridge-specs">
-            <div class="bridge-spec-row">
-              <span>Modalities</span>
-              <span>Magnetometry / GPR</span>
-            </div>
-            <div class="bridge-spec-row">
-              <span>Compute</span>
-              <span>On-Device (Jetson / MCU)</span>
-            </div>
-            <div class="bridge-spec-row">
-              <span>Mission A</span>
-              <span>Mineral Exploration</span>
-            </div>
-            <div class="bridge-spec-row">
-              <span>Mission B</span>
-              <span>UXO &amp; Hazard Detection</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Roadmap &amp; Active Work</div>
-          <h2>Building in public</h2>
-          <p class="lead">
-            Open datasets, reproducible benchmarks, and hardware prototypes — tracked openly from planned to published.
-          </p>
-        </div>
-
-        <div id="building-in-public-list" class="status-list" aria-live="polite">
-          <noscript>
-            <a href="projects.html" class="status-row">
-              <span class="status-id">ALL</span>
-              <span class="status-title">View all 7 projects (E1, G1–G5, B1)</span>
-              <span class="status-desc">VisDrone INT8, Geofond, Literature LLM, pXRF→ICP, Mineralogy, Drilling BO, Drone Magnetometry.</span>
-              <span class="status-badge status-building">Projects</span>
-            </a>
-          </noscript>
+    <section class="section" id="flagship" aria-labelledby="flagship-h">
+      <div class="container prose-wide">
+        <div class="eyebrow">Flagship · in progress</div>
+        <h2 id="flagship-h">An autonomous dual-use mine cart</h2>
+        <p class="lead">
+          A small autonomous cart for mines and other disconnected ground. It has to know where it is without GNSS or a radio link, and stop safely when it doesn't. It carries a magnetometer that maps what lies beneath it.
+        </p>
+        <figure class="diagram">
+  <!-- TODO(Niki): confirm the block interfaces (bus/protocol per arrow) and what each monitor can command (e.g. stop) -->
+  <svg class="dg dg-wide" viewBox="0 0 800 330" role="img" aria-labelledby="mc-t-en mc-d-en">
+    <title id="mc-t-en">Mine cart architecture</title>
+    <desc id="mc-d-en">An RM3100 magnetometer payload, switchable between ore and UXO modes, feeds an i.MX 8M Plus. On the i.MX, the Cortex-A53 cores run Linux with ROS 2 Jazzy and the Cortex-M7 core runs Zephyr. Two independent safety monitors supervise the compute: an ESP32-C3 and a formally verified monitor on a GateMate FPGA.</desc>
+    <text class="dg-group" x="20" y="108">Payload</text>
+    <rect class="dg-box" x="20" y="120" width="180" height="100" rx="6"/>
+    <text class="dg-title" x="110" y="155" text-anchor="middle">RM3100</text>
+    <text class="dg-sub" x="110" y="177" text-anchor="middle">magnetometer</text>
+    <text class="dg-sub dg-accent" x="110" y="199" text-anchor="middle">ore · UXO modes</text>
+    <line class="dg-line" x1="200" y1="170" x2="252" y2="170" marker-end="url(#mc-arrow-en)"/>
+    <text class="dg-edge" x="226" y="160" text-anchor="middle">data</text>
+    <rect class="dg-group-box" x="254" y="30" width="262" height="280" rx="8"/>
+    <text class="dg-group" x="268" y="56">i.MX 8M Plus (Olimex SOM)</text>
+    <rect class="dg-box" x="270" y="72" width="230" height="100" rx="6"/>
+    <text class="dg-title" x="385" y="112" text-anchor="middle">Cortex-A53</text>
+    <text class="dg-sub" x="385" y="136" text-anchor="middle">Linux · ROS 2 Jazzy</text>
+    <rect class="dg-box" x="270" y="190" width="230" height="100" rx="6"/>
+    <text class="dg-title" x="385" y="230" text-anchor="middle">Cortex-M7</text>
+    <text class="dg-sub" x="385" y="254" text-anchor="middle">Zephyr RTOS</text>
+    <text class="dg-group" x="590" y="56">Independent safety monitors</text>
+    <rect class="dg-box dg-safety" x="590" y="72" width="190" height="100" rx="6"/>
+    <text class="dg-title" x="685" y="112" text-anchor="middle">ESP32-C3</text>
+    <text class="dg-sub" x="685" y="136" text-anchor="middle">independent monitor</text>
+    <rect class="dg-box dg-safety" x="590" y="190" width="190" height="100" rx="6"/>
+    <text class="dg-title" x="685" y="230" text-anchor="middle">GateMate FPGA</text>
+    <text class="dg-sub" x="685" y="254" text-anchor="middle">formally verified</text>
+    <line class="dg-line dg-dash" x1="590" y1="122" x2="518" y2="122" marker-end="url(#mc-arrow-en)"/>
+    <line class="dg-line dg-dash" x1="590" y1="240" x2="518" y2="240" marker-end="url(#mc-arrow-en)"/>
+    <text class="dg-edge" x="554" y="181" text-anchor="middle">supervise</text>
+    <defs><marker id="mc-arrow-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  </svg>
+  <svg class="dg dg-narrow" viewBox="0 0 340 600" role="img" aria-labelledby="mcn-t-en mcn-d-en">
+    <title id="mcn-t-en">Mine cart architecture</title>
+    <desc id="mcn-d-en">An RM3100 magnetometer payload, switchable between ore and UXO modes, feeds an i.MX 8M Plus. On the i.MX, the Cortex-A53 cores run Linux with ROS 2 Jazzy and the Cortex-M7 core runs Zephyr. Two independent safety monitors supervise the compute: an ESP32-C3 and a formally verified monitor on a GateMate FPGA.</desc>
+    <text class="dg-group" x="20" y="22">Payload</text>
+    <rect class="dg-box" x="20" y="32" width="300" height="80" rx="6"/>
+    <text class="dg-title" x="170" y="62" text-anchor="middle">RM3100 magnetometer</text>
+    <text class="dg-sub dg-accent" x="170" y="88" text-anchor="middle">ore · UXO modes</text>
+    <line class="dg-line" x1="170" y1="112" x2="170" y2="146" marker-end="url(#mcn-arrow-en)"/>
+    <text class="dg-edge" x="182" y="134">data</text>
+    <rect class="dg-group-box" x="10" y="148" width="320" height="250" rx="8"/>
+    <text class="dg-group" x="24" y="172">i.MX 8M Plus (Olimex SOM)</text>
+    <rect class="dg-box" x="24" y="184" width="292" height="94" rx="6"/>
+    <text class="dg-title" x="170" y="220" text-anchor="middle">Cortex-A53</text>
+    <text class="dg-sub" x="170" y="244" text-anchor="middle">Linux · ROS 2 Jazzy</text>
+    <rect class="dg-box" x="24" y="292" width="292" height="94" rx="6"/>
+    <text class="dg-title" x="170" y="328" text-anchor="middle">Cortex-M7</text>
+    <text class="dg-sub" x="170" y="352" text-anchor="middle">Zephyr RTOS</text>
+    <line class="dg-line dg-dash" x1="90" y1="458" x2="90" y2="402" marker-end="url(#mcn-arrow-en)"/>
+    <line class="dg-line dg-dash" x1="250" y1="458" x2="250" y2="402" marker-end="url(#mcn-arrow-en)"/>
+    <text class="dg-edge" x="170" y="432" text-anchor="middle">supervise</text>
+    <text class="dg-group" x="20" y="452">Independent safety monitors</text>
+    <rect class="dg-box dg-safety" x="10" y="460" width="155" height="100" rx="6"/>
+    <text class="dg-title" x="87" y="500" text-anchor="middle">ESP32-C3</text>
+    <text class="dg-sub" x="87" y="524" text-anchor="middle">independent monitor</text>
+    <rect class="dg-box dg-safety" x="175" y="460" width="155" height="100" rx="6"/>
+    <text class="dg-title" x="252" y="500" text-anchor="middle">GateMate FPGA</text>
+    <text class="dg-sub" x="252" y="524" text-anchor="middle">formally verified</text>
+    <defs><marker id="mcn-arrow-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  </svg>
+  <figcaption>Simplified architecture of the stand. Interfaces between the blocks are described in the Build Log as they are built.</figcaption>
+</figure>
+        <dl class="modes">
+          <dt>Ore — Geo AI</dt><dd>Magnetic mapping in support of mineral exploration.</dd>
+          <dt>UXO — humanitarian demining</dt><dd>Magnetic mapping of anomalies in support of humanitarian demining.</dd>
+        </dl>
+        <div class="hero-actions mt-2">
+          <a href="/work/mine-cart.html" class="btn btn-secondary">Case study</a>
+          <a href="/build-log/" class="btn-link">Follow it in the Build Log →</a>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Selected Work</div>
-          <h2>First Three Projects</h2>
-          <p class="lead">
-            Focused, reproducible work spanning edge vision benchmarks, sequential exploration optimization, and foundational geoscience datasets.
-          </p>
+    <section class="section" aria-labelledby="log-h">
+      <div class="container prose-wide">
+        <div class="section-header row-header">
+          <h2 id="log-h">Latest from the Build Log</h2>
+          <a href="/build-log/" class="btn-link">All entries →</a>
         </div>
+        <p class="empty-note">The first entry, Build Log #0, is being written. Subscribe to the <a href="/build-log/feed.xml">Build Log feed</a> to get it.</p>
+      </div>
+    </section>
 
+    <section class="section" aria-labelledby="work-h">
+      <div class="container">
+        <div class="section-header row-header">
+          <h2 id="work-h">Selected work</h2>
+          <a href="/work/" class="btn-link">All case studies →</a>
+        </div>
         <div class="grid-3">
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-cyan">Dual-Use Edge</span>
-              <span class="tag">Jetson Orin Nano</span>
-              <span class="tag">INT8</span>
-            </div>
-            <h3>VisDrone INT8 Benchmark</h3>
-            <p>
-              Aerial object detection quantized to INT8 via TensorRT on Jetson Orin Nano. Full latency, mAP accuracy, and power-draw profiling under thermal and SWaP budgets.
-            </p>
-            <div class="card-footer">
-              <a href="projects.html#visdrone">View Case Study →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Geo AI</span>
-              <span class="tag">Bayesian Opt</span>
-              <span class="tag">HF Space</span>
-            </div>
-            <h3>Drilling Bayesian Optimization</h3>
-            <p>
-              Interactive simulation demonstrating sequential drill-hole placement using Gaussian Processes and acquisition functions to maximize ore-body information per meter drilled.
-            </p>
-            <div class="card-footer">
-              <a href="projects.html#bo-drilling">View Case Study →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-amber">Data Foundation</span>
-              <span class="tag">Geofond</span>
-              <span class="tag">Hugging Face</span>
-            </div>
-            <h3>National Geofond Dataset</h3>
-            <p>
-              Digitizing, structuring, and publishing legacy geological archive records into machine-readable formats to solve the data-scarcity bottleneck in regional Geo AI.
-            </p>
-            <div class="card-footer">
-              <a href="projects.html#geofond">View Case Study →</a>
-            </div>
-          </article>
-        </div>
+<article class="card">
+  <div class="tag-list"><span class="status-badge status-in-progress">in progress</span><span class="tag">Edge AI</span></div>
+  <h3><a href="/work/visdrone-int8.html" class="stretched-link">VisDrone INT8 Benchmark (Jetson Orin Nano)</a></h3>
+  <p>Aerial object detection quantized to INT8 via TensorRT on Jetson Orin Nano under thermal and SWaP budgets.</p>
+</article>
+<article class="card">
+  <div class="tag-list"><span class="status-badge status-in-progress">in progress</span><span class="tag">Geo AI</span></div>
+  <h3><a href="/work/drilling-bayesian-optimization.html" class="stretched-link">Drilling Bayesian Optimization</a></h3>
+  <p>Interactive simulation of sequential drill-hole placement with Gaussian processes, to get more information per metre drilled.</p>
+</article>
+<article class="card">
+  <div class="tag-list"><span class="status-badge status-in-progress">in progress</span><span class="tag">Geo AI</span></div>
+  <h3><a href="/work/national-geofond-dataset.html" class="stretched-link">National Geofond Dataset</a></h3>
+  <p>Digitizing, structuring and publishing legacy Bulgarian geological archive records in machine-readable formats for regional Geo AI.</p>
+</article>
+</div>
+        <p class="muted mt-2">Also: one stack, two missions — <a href="/work/drone-magnetometry.html">edge-AI drone magnetometry</a> for ore and UXO surveys.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Writing</div>
-          <h2>Latest notes</h2>
-          <p class="lead">
-            Drafts in progress across Cheap Information, Build Log, Edge AI Field Notes, and Safety-Critical AI.
+    
+
+    <section class="section-tight" aria-labelledby="about-h">
+      <div class="container prose-wide">
+        <div class="about-strip">
+          <h2 id="about-h">About</h2>
+          <p>
+            I spent 15+ years building safety-critical embedded systems for the automotive industry under ISO 26262 — hypervisors, QNX, multi-supplier integration, formal verification. Now I'm applying that discipline to edge AI and Geo AI for field systems that work where there is no network and no second chance.
           </p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Cheap Information</span>
-              <span class="tag">Coming soon</span>
-            </div>
-            <h3>What should we measure next? A systems architect's road into Geo AI</h3>
-            <div class="card-footer">
-              <a href="notes.html">View Notes →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Cheap Information</span>
-              <span class="tag">Coming soon</span>
-            </div>
-            <h3>Kriging is a Gaussian process: the bridge between geostatistics and ML</h3>
-            <div class="card-footer">
-              <a href="notes.html">View Notes →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-amber">Build Log</span>
-              <span class="tag">Coming soon</span>
-            </div>
-            <h3>Mining a library: extracting Bulgarian mineral deposits with LLMs</h3>
-            <div class="card-footer">
-              <a href="notes.html">View Notes →</a>
-            </div>
-          </article>
+          <p><a href="/about.html" class="btn-link">More about me →</a></p>
         </div>
       </div>
     </section>
+
+    <section class="section" id="subscribe" aria-labelledby="subscribe-h">
+  <div class="container">
+    <div class="subscribe-band">
+      <h2 id="subscribe-h">Follow the build</h2>
+      <p>New Build Log entries and notes, via Atom/RSS. No tracking.</p>
+      <ul class="feed-links" role="list"><li><a href="/feed.xml">Everything (Atom)</a></li><li><a href="/notes/feed.xml">Notes only</a></li><li><a href="/build-log/feed.xml">Build Log only</a></li></ul>
+      <!-- Newsletter slot: set newsletter_form_url in src/site.json to render a plain POST form here. TODO(Niki): choose a provider (see REDESIGN_PLAN.md §6). -->
+    </div>
+  </div>
+</section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-meta">
-        <strong>Nikolay Dimitrow</strong> · Safety-Critical Edge AI &amp; Field Sensing<br>
-        <span>Open to vetted defense &amp; dual-use collaborations.</span>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Nikolay Dimitrow</strong> · Safety-critical edge AI for ground autonomy &amp; Geo AI<br>
+          <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/nikidimitrow" target="_blank" rel="noopener">GitHub</a>
-        <a href="feed.xml">RSS</a>
-        <span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span>
+      <div class="footer-col">
+        <h2 class="footer-heading">Site</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/now.html">Now</a></li>
+          <li><a href="/consulting.html">Consulting</a></li>
+          <li><a href="/about.html#dual-use-policy">Dual-use policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Follow</h2>
+        <ul class="footer-nav-list">
+          <li><a href="/feed.xml">Everything (Atom)</a></li>
+          <li><a href="/notes/feed.xml">Notes</a></li>
+          <li><a href="/build-log/feed.xml">Build Log</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Profiles</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" rel="noopener">GitHub</a></li>
+          <!-- TODO(Niki): add LinkedIn, Hugging Face, ORCID links when available -->
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/bg/" lang="bg">Български (BG)</a></li>
+        </ul>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/projects-data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>
