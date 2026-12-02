@@ -1,0 +1,60 @@
+---
+title: Focus
+description: Technical focus areas: Geo AI for exploration and Dual-use Edge AI for resilient aerial sensing.
+nav: focus
+---
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Technical Focus</div>
+          <h1>Where Field Sensing Meets Safety-Critical Compute</h1>
+          <p class="lead">
+            I deliberately focus on two complementary domains—avoiding broad generalism in favor of deep systems engineering where sensor physics, uncertainty quantification, and embedded execution meet.
+          </p>
+        </div>
+
+        <div class="grid-2" id="geo-ai">
+          <article class="card">
+            <div class="tag-list">
+              <span class="tag tag-emerald">Domain 01</span>
+              <span class="tag">Geo AI</span>
+            </div>
+            <h2>Geo AI &amp; Subsurface Decisions</h2>
+            <p>
+              Geological exploration is fundamentally a sequential decision problem under high uncertainty and high cost per sample.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Sequential Decision-Making:</strong> Adaptive sampling strategies that update subsurface belief models in real time.</li>
+              <li><strong>Bayesian Optimization:</strong> Gaussian Process surrogates and expected-improvement / entropy-search policies for optimal drill-hole placement.</li>
+              <li><strong>Archive Digitization:</strong> Structuring legacy National Geofond logs, maps, and borehole records into ML-ready datasets.</li>
+              <li><strong>Field Geophysics:</strong> Edge signal processing for UAV magnetometry and GPR surveys.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="dual-use">
+            <div class="tag-list">
+              <span class="tag tag-cyan">Domain 02</span>
+              <span class="tag">Dual-Use Edge AI</span>
+            </div>
+            <h2>Dual-Use &amp; Resilient Edge AI</h2>
+            <p>
+              Field autonomy requires deterministic perception and sensor fusion directly on constrained hardware, without assuming reliable connectivity.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Aerial Perception:</strong> Quantized (INT8 / FP16) vision models benchmarked on Jetson Orin Nano for real-time aerial recognition.</li>
+              <li><strong>Sensor Fusion:</strong> Tightly coupled IMU, GNSS-denied, optical, and geophysical data streams with time-synchronized logging.</li>
+              <li><strong>Resilient Embedded Systems:</strong> Partitioned hypervisor/RTOS architectures (QNX, Linux RT) isolating safety-critical control from AI inference.</li>
+              <li><strong>Verification:</strong> Deterministic timing budgets, watchdog supervision, and formal/runtime safety monitors.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="notice-box">
+          <strong>Dual-Use &amp; Compliance Policy:</strong> My work focuses on sensing, perception, resilient embedded architectures, and open benchmarks. I publish methods, architectures, and reproducible performance metrics—never weapon guidance, lethality systems, or technologies controlled under EU Dual-Use Regulation (2021/821). <strong>Open to vetted defense collaborations.</strong>
+        </div>
+      </div>
+    </section>

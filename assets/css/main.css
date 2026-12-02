@@ -1262,11 +1262,12 @@ pre code {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: 2rem;
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-heading {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   text-transform: uppercase;
