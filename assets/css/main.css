@@ -1707,3 +1707,19 @@ table caption { text-align: left; font-size: 0.85rem; color: var(--text-muted); 
   background: var(--text); color: var(--bg); text-align: center;
   font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; padding: 0.5rem 1rem;
 }
+
+/* Home */
+.hero h1 { max-width: 22ch; }
+#flagship .diagram { margin: 2rem 0; }
+.about-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem 0; }
+.about-strip h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.about-strip p + p { margin-top: 0.75rem; }
+.subscribe-band { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); padding: 2rem; max-width: 920px; }
+.subscribe-band h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+.feed-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0; }
+.subscribe-form label { display: block; font-weight: 600; margin: 1rem 0 0.5rem; }
+.subscribe-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.subscribe-row input {
+  font: inherit; flex: 1 1 16rem; padding: 0.6rem 0.8rem; border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+}
