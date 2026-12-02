@@ -1,60 +1,55 @@
 ---
 title: Лаборатория
-description: Хардуерна лаборатория: Jetson Orin Nano, сензори, регистратори на данни и прототипи.
+description: Възпроизводими експерименти: какво проверява всеки, на какъв хардуер и софтуер работи, статус и къде е кодът.
 nav: lab
 ---
     <section class="section">
-      <div class="container">
+      <div class="container prose-wide">
         <div class="section-header">
-          <div class="eyebrow">Хардуер</div>
-          <h1>Полева и Edge лаборатория</h1>
-          <p class="lead">
-            AI, който работи върху сензора, трябва да се тества на реален хардуер, при реални термални и енергийни ограничения.
-          </p>
+          <div class="eyebrow">Възпроизводими експерименти</div>
+          <h1>Лаборатория</h1>
+          <p class="lead">Малки, възпроизводими експерименти зад казусите. За всеки е посочен хардуерът и софтуерът, а след публикуване — връзка към кода или notebook-а.</p>
         </div>
+        <ul class="lab-list" role="list">
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">INT8 разпознаване от въздуха върху Jetson Orin Nano</h2><p>Латентност, точност и консумация при разпознаване по VisDrone след INT8 калибрация с TensorRT, в режими 7 W и 15 W.</p></div>
+    <p class="lab-stack">Jetson Orin Nano 8 GB, INA3221 · TensorRT, ONNX</p>
+    <p class="lab-links"><span class="status-badge status-in-progress">в процес</span> <span class="todo-inline">хранилището още не е публикувано</span> · <a href="/bg/work/visdrone-int8.html">Казус</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for int8-visdrone -->
+  </li>
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">Последователно разполагане на сондажи с Gaussian processes</h2><p>Bayesian optimization върху синтетични анизотропни рудни полета; интерактивна симулация.</p></div>
+    <p class="lab-stack">CPU · BoTorch / GPyTorch, Hugging Face Spaces</p>
+    <p class="lab-links"><span class="status-badge status-in-progress">в процес</span> <span class="todo-inline">хранилището още не е публикувано</span> · <a href="/bg/work/drilling-bayesian-optimization.html">Казус</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for bo-drilling -->
+  </li>
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">Обработваща верига за Националния геофонд</h2><p>От сканирани архивни доклади до валидирани Parquet/JSONL данни: разпознаване на оформлението, нормализация, проверка на координати.</p></div>
+    <p class="lab-stack">CPU · OCR / разпознаване на оформление, Parquet, Hugging Face Datasets</p>
+    <p class="lab-links"><span class="status-badge status-in-progress">в процес</span> <span class="todo-inline">хранилището още не е публикувано</span> · <a href="/bg/work/national-geofond-dataset.html">Казус</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for geofond-pipeline -->
+  </li>
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">Пускане на стенда с минната вагонетка</h2><p>Пускане на стенда: ROS 2 на ядрата A53, Zephyr на M7, магнитометърът RM3100 и двата монитора.</p></div>
+    <p class="lab-stack">i.MX 8M Plus (Olimex SOM), ESP32-C3, GateMate FPGA, RM3100 · ROS 2 Jazzy, Zephyr</p>
+    <p class="lab-links"><span class="status-badge status-in-progress">в процес</span> <span class="todo-inline">хранилището още не е публикувано</span> · <a href="/bg/work/mine-cart.html">Казус</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for mine-cart-stand -->
+  </li>
+  <li class="lab-row">
+    <div class="lab-main"><h2 class="lab-title">Формално верифициран монитор за безопасност на GateMate FPGA</h2><p>RTL на FPGA монитора заедно с формалните доказателства.</p></div>
+    <p class="lab-stack">GateMate FPGA · <span class="todo-inline">инструментите предстои да бъдат описани</span></p>
+    <p class="lab-links"><span class="status-badge status-planned">планиран</span> <span class="todo-inline">хранилището още не е публикувано</span> · <a href="/bg/work/mine-cart.html">Казус</a></p>
+    <!-- TODO(Niki): GitHub repo / notebook URL for fpga-monitor -->
+    <!-- TODO(Niki): confirm status and formal toolchain for the FPGA monitor -->
+  </li>
+        </ul>
 
-        <div class="grid-3">
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-cyan">Edge изчисления</span>
-              <span class="tag">40 TOPS INT8</span>
-            </div>
-            <h3>NVIDIA Jetson Orin Nano</h3>
-            <p>
-              Основна платформа за квантувано компютърно зрение и сливане на сензори. Профилиране в режими 7W и 15W с TensorRT и телеметрия.
-            </p>
-            <div class="card-footer">
-              <span class="status-badge status-building">в разработка</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-emerald">Сензори</span>
-              <span class="tag">Геофизика / Дрон</span>
-            </div>
-            <h3>Магнитометрия и полеви сензори</h3>
-            <p>
-              Магнитни сензори, IMU инерциално следене и синхронизирано събиране на данни за дрон-базирани заснемания.
-            </p>
-            <div class="card-footer">
-              <span class="status-badge status-planned">планиран</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="tag-list">
-              <span class="tag tag-amber">Събиране на данни</span>
-              <span class="tag">Собствен хардуер</span>
-            </div>
-            <h3>Регистратори на данни (Data Loggers)</h3>
-            <p>
-              Детерминирани микроконтролерни логери с PPS/GNSS времеви марки, галванична изолация и здрав полеви запис.
-            </p>
-            <div class="card-footer">
-              <span class="status-badge status-planned">планиран</span>
-            </div>
-          </article>
-        </div>
+        <h2 class="mt-3">Стенд</h2>
+        <p class="muted">Хардуерът на работната маса, както беше описан преди редизайна.</p>
+        <ul class="clean-list mt-1">
+          <li><strong>NVIDIA Jetson Orin Nano</strong> — основна платформа за квантувано компютърно зрение; профилиране при 7 W и 15 W с TensorRT и измерване на захранващите шини. <span class="status-badge status-in-progress">в процес</span></li>
+          <li><strong>Магнитометрия и полеви сензори</strong> — магнитни измервания, ориентация с IMU и синхронизирано във времето събиране на данни. <span class="status-badge status-planned">планиран</span></li>
+          <li><strong>Собствени регистратори на данни</strong> — регистратори с микроконтролер, PPS/GNSS времеви маркери и защитено съхранение. <span class="status-badge status-planned">планиран</span></li>
+        </ul>
       </div>
     </section>
