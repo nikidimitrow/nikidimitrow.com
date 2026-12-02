@@ -46,11 +46,11 @@
       <div id="site-nav" class="nav-wrapper">
         <nav aria-label="Primary">
           <ul class="nav-links">
-            <li><a href="/projects.html">Projects</a></li>
-            <li><a href="/research.html">Research</a></li>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/build-log/">Build Log</a></li>
             <li><a href="/notes.html">Notes</a></li>
+            <li><a href="/lab.html">Lab</a></li>
             <li><a href="/about.html">About</a></li>
-            <li><a href="/consulting.html">Consulting</a></li>
             <li><a href="/contact.html" class="nav-cta">Contact</a></li>
           </ul>
         </nav>
@@ -76,7 +76,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="/projects.html" class="btn btn-primary">Explore projects</a>
+          <a href="/work/" class="btn btn-primary">Explore projects</a>
           <a href="/consulting.html" class="btn-link">Architecture &amp; consulting →</a>
         </div>
 
@@ -202,7 +202,7 @@
               Sequential decision-making under geological uncertainty. Bayesian optimization for drill-hole targeting, digitized archival geophysics, and field-ready inference for exploration teams.
             </p>
             <div class="card-footer">
-              <a href="/focus.html#geo-ai" class="stretched-link">Explore Geo AI →</a>
+              <a href="/about.html#focus" class="stretched-link">Explore Geo AI →</a>
             </div>
           </article>
 
@@ -217,7 +217,7 @@
               Low-SWaP aerial perception, INT8 quantized inference on Jetson Orin, multi-sensor fusion, and fault-tolerant embedded architectures designed for safety-critical environments.
             </p>
             <div class="card-footer">
-              <a href="/focus.html#dual-use" class="stretched-link">Explore Dual-Use Edge →</a>
+              <a href="/about.html#focus" class="stretched-link">Explore Dual-Use Edge →</a>
             </div>
           </article>
         </div>
@@ -262,7 +262,7 @@
             <!-- TODO(niki): populate data-metric with measured latency/mAP/power -->
             <div class="metric-line" data-metric="TODO">latency · mAP@0.5 · W @ 7 W / 15 W</div>
             <div class="card-footer">
-              <a href="/projects.html#visdrone" class="stretched-link">View case study →</a>
+              <a href="/work/#visdrone" class="stretched-link">View case study →</a>
             </div>
           </article>
 
@@ -290,7 +290,7 @@
             </p>
             <div class="metric-line">GP surrogate · HF Space demo</div>
             <div class="card-footer">
-              <a href="/projects.html#bo-drilling" class="stretched-link">View case study →</a>
+              <a href="/work/#bo-drilling" class="stretched-link">View case study →</a>
             </div>
           </article>
 
@@ -316,7 +316,7 @@
             </p>
             <div class="metric-line">archival logs · Parquet / JSONL</div>
             <div class="card-footer">
-              <a href="/projects.html#geofond" class="stretched-link">View case study →</a>
+              <a href="/work/#geofond" class="stretched-link">View case study →</a>
             </div>
           </article>
         </div>
@@ -335,43 +335,43 @@
 
         <!-- Source of truth: keep in sync with projects.html -->
         <div class="status-list">
-          <a href="/projects.html#visdrone" class="status-row">
+          <a href="/work/#visdrone" class="status-row">
             <span class="status-id">E1</span>
             <span class="status-title">VisDrone INT8 Benchmark</span>
             <span class="status-desc">Aerial detection on Jetson Orin Nano: latency, accuracy and power after TensorRT INT8 quantization.</span>
             <span class="status-badge status-building">building</span>
           </a>
-          <a href="/projects.html#geofond" class="status-row">
+          <a href="/work/#geofond" class="status-row">
             <span class="status-id">G1</span>
             <span class="status-title">National Geofond Dataset</span>
             <span class="status-desc">Digitizing legacy Bulgarian geological archives into machine-readable data.</span>
             <span class="status-badge status-building">building</span>
           </a>
-          <a href="/projects.html#bo-drilling" class="status-row">
+          <a href="/work/#bo-drilling" class="status-row">
             <span class="status-id">G5</span>
             <span class="status-title">Drilling Bayesian Optimization</span>
             <span class="status-desc">Sequential drill-hole placement with Gaussian processes — HF Space demo, then field data.</span>
             <span class="status-badge status-building">building</span>
           </a>
-          <a href="/projects.html#deposits-llm" class="status-row">
+          <a href="/work/#deposits-llm" class="status-row">
             <span class="status-id">G2</span>
             <span class="status-title">Bulgarian Mineral Deposits from Literature</span>
             <span class="status-desc">Extracting structured deposit data from decades of Bulgarian geological literature with LLMs.</span>
             <span class="status-badge status-planned">planned</span>
           </a>
-          <a href="/projects.html#pxrf-icp" class="status-row">
+          <a href="/work/#pxrf-icp" class="status-row">
             <span class="status-id">G3</span>
             <span class="status-title">Cheap vs. Accurate: pXRF → ICP</span>
             <span class="status-desc">Learning to correct handheld XRF toward accredited ICP-OES assays, with uncertainty.</span>
             <span class="status-badge status-planned">planned</span>
           </a>
-          <a href="/projects.html#automated-mineralogy" class="status-row">
+          <a href="/work/#automated-mineralogy" class="status-row">
             <span class="status-id">G4</span>
             <span class="status-title">Low-Cost Automated Mineralogy</span>
             <span class="status-desc">Mineral segmentation from SEM-BSE/EDS images, validated with X-ray diffraction.</span>
             <span class="status-badge status-planned">planned</span>
           </a>
-          <a href="/projects.html#drone-mag" class="status-row">
+          <a href="/work/#drone-mag" class="status-row">
             <span class="status-id">B1</span>
             <span class="status-title">Edge-AI Drone Magnetometry</span>
             <span class="status-desc">Open hardware magnetometer payload with on-board anomaly detection — one stack, two missions.</span>
@@ -407,22 +407,24 @@
     <div class="container footer-grid">
       <div class="footer-col">
         <div class="footer-meta">
-          <strong>Nikolay Dimitrow</strong> · Safety-Critical Edge AI &amp; Field Sensing<br>
+          <strong>Nikolay Dimitrow</strong> · Safety-critical edge AI for ground autonomy &amp; Geo AI<br>
           <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
         </div>
       </div>
       <div class="footer-col">
         <h2 class="footer-heading">Site</h2>
         <ul class="footer-nav-list">
-          <li><a href="/focus.html">Focus</a></li>
-          <li><a href="/lab.html">Lab</a></li>
           <li><a href="/now.html">Now</a></li>
+          <li><a href="/consulting.html">Consulting</a></li>
+          <li><a href="/about.html#dual-use-policy">Dual-use policy</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2 class="footer-heading">Follow</h2>
         <ul class="footer-nav-list">
-          <li><a href="/feed.xml">All updates (Atom)</a></li>
+          <li><a href="/feed.xml">Everything (Atom)</a></li>
+          <li><a href="/notes/feed.xml">Notes</a></li>
+          <li><a href="/build-log/feed.xml">Build Log</a></li>
         </ul>
       </div>
       <div class="footer-col">

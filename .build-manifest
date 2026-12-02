@@ -1,6 +1,7 @@
 404.html
 about.html
 bg/about.html
+bg/build-log/index.html
 bg/consulting.html
 bg/contact.html
 bg/focus.html
@@ -10,7 +11,9 @@ bg/notes.html
 bg/now.html
 bg/projects.html
 bg/research.html
+bg/work/index.html
 build-log/feed.xml
+build-log/index.html
 consulting.html
 contact.html
 feed.xml
@@ -23,3 +26,4 @@ now.html
 projects.html
 research.html
 sitemap.xml
+work/index.html
