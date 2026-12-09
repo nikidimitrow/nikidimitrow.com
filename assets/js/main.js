@@ -1,18 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const isBg = document.documentElement.lang === "bg";
-
   // Mobile navigation toggle (with aria-controls, Esc, and outside-click close)
   const toggleBtn = document.querySelector(".nav-toggle");
   const navWrapper = document.querySelector(".nav-wrapper");
 
   if (toggleBtn && navWrapper) {
-    const labelOpen = isBg ? "Затвори" : "Close";
-    const labelClosed = isBg ? "Меню" : "Menu";
-
     const setMenuOpen = (open) => {
       navWrapper.classList.toggle("open", open);
       toggleBtn.setAttribute("aria-expanded", String(open));
-      toggleBtn.textContent = open ? labelOpen : labelClosed;
+      toggleBtn.textContent = open ? "Close" : "Menu";
     };
 
     toggleBtn.addEventListener("click", (e) => {
@@ -54,22 +49,6 @@ document.addEventListener("DOMContentLoaded", () => {
     el.replaceWith(link);
   });
 
-  // Filter chips: [data-filter] buttons show/hide items whose data-tags contain the value
-  const filterBtns = document.querySelectorAll("[data-filter]");
-  const filterItems = document.querySelectorAll("[data-tags]");
-  if (filterBtns.length && filterItems.length) {
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const value = btn.getAttribute("data-filter");
-        filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        filterItems.forEach((item) => {
-          const tags = (item.getAttribute("data-tags") || "").split(/\s+/);
-          item.hidden = !(value === "all" || tags.includes(value));
-        });
-      });
-    });
-  }
-
   // Copy-link affordance on case study anchor links
   document.querySelectorAll(".anchor-link").forEach((anchor) => {
     anchor.addEventListener("click", () => {
@@ -89,25 +68,11 @@ document.addEventListener("DOMContentLoaded", () => {
     light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
   };
-
-  function isBg() {
-    return (document.documentElement.lang || "").toLowerCase().indexOf("bg") === 0;
-  }
-
-  function getLabels() {
-    if (isBg()) {
-      return {
-        auto: { aria: "Тема: автоматична", short: "Авто" },
-        light: { aria: "Тема: светла", short: "Светла" },
-        dark: { aria: "Тема: тъмна", short: "Тъмна" }
-      };
-    }
-    return {
-      auto: { aria: "Theme: auto", short: "Auto" },
-      light: { aria: "Theme: light", short: "Light" },
-      dark: { aria: "Theme: dark", short: "Dark" }
-    };
-  }
+  var LABELS = {
+    auto: { aria: "Theme: auto", short: "Auto" },
+    light: { aria: "Theme: light", short: "Light" },
+    dark: { aria: "Theme: dark", short: "Dark" }
+  };
 
   function currentMode() {
     try {
@@ -130,14 +95,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateButtons(mode) {
-    var labels = getLabels()[mode];
+    var label = LABELS[mode];
     var buttons = document.querySelectorAll(".theme-toggle");
     for (var i = 0; i < buttons.length; i++) {
       var btn = buttons[i];
-      btn.setAttribute("aria-label", labels.aria);
-      btn.setAttribute("title", labels.aria);
+      btn.setAttribute("aria-label", label.aria);
+      btn.setAttribute("title", label.aria);
       btn.setAttribute("data-mode", mode);
-      btn.innerHTML = ICONS[mode] + '<span class="theme-toggle-label">' + labels.short + "</span>";
+      btn.innerHTML = ICONS[mode] + '<span class="theme-toggle-label">' + label.short + "</span>";
     }
   }
 

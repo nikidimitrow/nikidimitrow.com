@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#FAFAF7"/>
   <rect x="96" y="112" width="6" height="296" fill="#0369A1"/>
-  <text x="136" y="140" fill="#475569" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" letter-spacing="2">SAFETY-CRITICAL SYSTEMS ARCHITECT · SOFIA</text>
-  <text x="136" y="240" fill="#0F172A" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="52" font-weight="700">Autonomous field systems that know</text>
-  <text x="136" y="310" fill="#0F172A" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="52" font-weight="700">where they are — and when to stop.</text>
-  <text x="136" y="390" fill="#334155" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="28">Safety-critical edge AI for mines and the ground beneath them.</text>
+  <text x="136" y="140" fill="#475569" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" letter-spacing="2">EMBEDDED SECURITY · REAL-TIME SAFETY · SOFIA</text>
+  <text x="136" y="240" fill="#0F172A" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="50" font-weight="700">Safety-critical embedded architectures —</text>
+  <text x="136" y="310" fill="#0F172A" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="50" font-weight="700">built to be verified, not assumed.</text>
+  <text x="136" y="390" fill="#334155" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26">EU CRA DevSecOps · Deterministic Virtualization · Formal FPGA Safety</text>
   <line x1="96" y1="498" x2="1104" y2="498" stroke="#E5E7EB" stroke-width="2"/>
-  <text x="96" y="548" fill="#475569" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20">nikidimitrow.com · Nikolay Dimitrow</text>
+  <text x="96" y="548" fill="#475569" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20">nikidimitrow.com · Nikolay Dimitrow · Principal Embedded Security &amp; Safety Architect</text>
 </svg>

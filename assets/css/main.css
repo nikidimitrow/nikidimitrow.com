@@ -1,25 +1,14 @@
 /* ==========================================================================
-   nikidimitrow.com — Precision Edge AI & Safety-Critical Systems
-   Pure CSS, zero external dependencies; one self-hosted family (Inter), system monospace.
+   nikidimitrow.com — Principal Embedded Security & Safety Architect
+   Pure CSS, zero external dependencies; self-hosted Inter (Latin), system monospace.
    Theme: Light by default, dark via prefers-color-scheme or [data-theme].
 
    Semantic Accent Discipline:
-   - --accent: Interactive elements (links, buttons, focus)
-   - --domain-dual: Dual-Use Edge AI domain
-   - --domain-geo: Geo AI domain
-   - --domain-data: Data / Convergence Bridge
-   - Status badges: building (accent), planned (neutral muted), published (geo).
+   - --accent / --domain-dual: Interactive elements & Embedded Product Security
+   - --domain-geo: Deterministic Virtualization & Formal Hardware Safety
+   - Status badges: building (accent), planned (neutral muted), published (green).
    See :root and :root[data-theme="dark"] blocks for measured WCAG AA ratios.
    ========================================================================== */
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("../fonts/inter-400-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
 
 @font-face {
   font-family: "Inter";
@@ -387,10 +376,30 @@ p {
   border-radius: var(--radius-sm);
 }
 
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
 .brand-name {
   font-size: 0.98rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .brand-subtitle {
+    display: none;
+  }
 }
 
 .nav-wrapper {
@@ -1244,6 +1253,10 @@ pre code {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: 2rem;
+}
+
+.footer-grid.footer-compact {
+  grid-template-columns: 2fr 1fr;
 }
 
 .footer-col h4,

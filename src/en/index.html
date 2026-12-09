@@ -1,81 +1,132 @@
 ---
-title: Nikolay Dimitrow — Autonomous field systems that know when to stop
+title: Nikolay Dimitrow — Principal Embedded Security & Safety Architect
 title_full: true
-feed: all
-description: Safety-critical edge AI for mines and the ground beneath them — from sensor to safety argument, built and measured in the open.
+description: Principal Software & Systems Architect with 15+ years in automotive safety-critical production systems (ISO 26262, QNX, hypervisors), focused on EU CRA / EN 40000 embedded DevSecOps, virtualized real-time protection (LF Energy SEAPATH), and formally verified FPGA safety monitors.
+nav: home
 ---
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">Safety-critical systems architect · Sofia</div>
-        <h1>Autonomous field systems that know where they are — and when to stop.</h1>
-        <p class="lead">
-          Safety-critical edge AI for mines and the ground beneath them: from sensor to safety argument, built and measured in the open.
-        </p>
-        <div class="hero-actions">
-          <a href="#flagship" class="btn btn-primary">See the flagship</a>
-          <a href="/build-log/" class="btn-link">Read the Build Log →</a>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nikolay Dimitrow",
+  "alternateName": "Niki Dimitrow",
+  "url": "https://nikidimitrow.com/",
+  "jobTitle": "Principal Embedded Security & Safety Architect",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sofia",
+    "addressCountry": "BG"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Mining and Geology \"St. Ivan Rilski\""
+  },
+  "knowsAbout": [
+    "Embedded Linux Security",
+    "EU Cyber Resilience Act (EN 40000)",
+    "IEC 62443",
+    "ISO/SAE 21434",
+    "ISO 26262",
+    "Real-Time Virtualization",
+    "LF Energy SEAPATH",
+    "Formal Verification",
+    "SystemVerilog"
+  ],
+  "sameAs": [
+    "https://github.com/nikidimitrow"
+  ]
+}
+</script>
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Embedded Linux Security · Deterministic Virtualization · Formal Verification</p>
+    <h1>Safety-critical embedded architectures — built to be verified, not assumed.</h1>
+    <p class="hero-lead">Principal Software &amp; Systems Architect with 15+ years in automotive safety-critical production systems (ISO 26262, QNX, hypervisors). Currently focused on EU CRA / EN 40000 embedded DevSecOps, virtualized real-time protection (LF Energy SEAPATH), and formally verified FPGA safety monitors.</p>
+    <div class="hero-actions">
+      <a href="/projects/" class="btn btn-primary">View Projects</a>
+      <!-- TODO(Niki): add /assets/cv/Nikolay_Dimitrow_CV.pdf to the repo -->
+      <a href="/assets/cv/Nikolay_Dimitrow_CV.pdf" class="btn btn-secondary">Download CV (PDF)</a>
+      <a href="https://github.com/nikidimitrow" target="_blank" rel="noopener" class="btn-link">GitHub →</a>
+    </div>
+
+    <div class="grid-3 hero-proof-grid">
+      <article class="card">
+        <h3>15+ Years Safety-Critical</h3>
+        <p>Production automotive systems: ISO 26262 (ASIL), QNX, hypervisors, Adaptive AUTOSAR, and embedded C/C++.</p>
+      </article>
+      <article class="card">
+        <h3>Product Security &amp; DevSecOps</h3>
+        <p>EU CRA (EN 40000), IEC 62443, ISO/SAE 21434, hardened Yocto Linux, signed A/B OTA, SBOM &amp; OpenVEX automation.</p>
+      </article>
+      <article class="card">
+        <h3>Formal Verification &amp; Real-Time</h3>
+        <p>Deterministic Linux (<code>PREEMPT_RT</code> / KVM), IEC 61850 vPAC, SystemVerilog RTL &amp; SymbiYosys formal proofs on FPGA.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="core-focus-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Core Focus</p>
+      <h2 id="core-focus-heading">Embedded security pipelines &amp; deterministic safety envelopes</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-tags">
+          <span class="tag tag-dual">EU CRA · EN 40000</span>
+          <span class="tag">IEC 62443 · ISO/SAE 21434</span>
         </div>
-        <div class="proof-strip">
-          <div class="proof-item"><span class="proof-value">15+ yrs</span><span class="proof-label">safety-critical automotive</span></div>
-          <div class="proof-item"><span class="proof-value">ISO 26262</span><span class="proof-label">production programs</span></div>
-          <div class="proof-item"><span class="proof-value">{{work-count}}</span><span class="proof-label">open case studies</span></div>
-          <div class="proof-item"><span class="proof-value">EN / BG</span><span class="proof-label">working languages</span></div>
+        <h3>Embedded Product Security &amp; DevSecOps</h3>
+        <p>Reproducible security pipelines for embedded Linux devices targeting EU CRA (EN 40000-1-2 / 1-3), IEC 62443-4-2, and ISO/SAE 21434: read-only rootfs, <code>dm-verity</code>, signed FIT boot, RAUC A/B OTA with verified rollback, automated SPDX/CycloneDX SBOM, and OpenVEX quality gates.</p>
+      </article>
+      <article class="card">
+        <div class="card-tags">
+          <span class="tag tag-geo">SEAPATH · PREEMPT_RT</span>
+          <span class="tag">GateMate FPGA · SymbiYosys</span>
         </div>
+        <h3>Deterministic Virtualization &amp; Hardware Safety Envelopes</h3>
+        <p>Open Hardware-in-the-Loop (HiL) protection architectures on LF Energy SEAPATH (Debian + <code>PREEMPT_RT</code> + KVM) and IEC 61850, paired with physically isolated 2oo2 FPGA safety monitors (GateMate) formally verified in SymbiYosys.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="active-work-heading">
+  <div class="container">
+    <div class="section-header row-header">
+      <div>
+        <p class="eyebrow">Active Engineering Work</p>
+        <h2 id="active-work-heading">In-progress reference architectures</h2>
       </div>
-    </section>
-
-    <section class="section" id="flagship" aria-labelledby="flagship-h">
-      <div class="container prose-wide">
-        <div class="eyebrow">Flagship · in progress</div>
-        <h2 id="flagship-h">An autonomous dual-use mine cart</h2>
-        <p class="lead">
-          A small autonomous cart for mines and other disconnected ground. It has to know where it is without GNSS or a radio link, and stop safely when it doesn't. It carries a magnetometer that maps what lies beneath it.
-        </p>
-        {{partial:mine-cart-diagram}}
-        <dl class="modes">
-          <dt>Ore — Geo AI</dt><dd>Magnetic mapping in support of mineral exploration.</dd>
-          <dt>UXO — humanitarian demining</dt><dd>Magnetic mapping of anomalies in support of humanitarian demining.</dd>
-        </dl>
-        <div class="hero-actions mt-2">
-          <a href="/work/mine-cart.html" class="btn btn-secondary">Case study</a>
-          <a href="/build-log/" class="btn-link">Follow it in the Build Log →</a>
+      <a href="/projects/" class="btn-link">All project details →</a>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-tags">
+          <span class="tag tag-dual">Embedded DevSecOps</span>
+          <span class="status-badge status-building">In Progress · Target: Feb 2027</span>
         </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="log-h">
-      <div class="container prose-wide">
-        <div class="section-header row-header">
-          <h2 id="log-h">Latest from the Build Log</h2>
-          <a href="/build-log/" class="btn-link">All entries →</a>
+        <h3>EU CRA &amp; Embedded Linux DevSecOps Reference Stack</h3>
+        <p><strong>Scope:</strong> Reproducible Yocto (<code>qemuarm64</code>) CI pipeline with <code>dm-verity</code>, signed FIT, RAUC A/B OTA rollback verification, automated SBOM/OpenVEX gate, unified EN 40000-1-2 / IEC 62443 / ISO 21434 Threat Model, and ENISA SRP PSIRT playbook.</p>
+        <div class="card-footer">
+          <a href="/projects/#cra-devsecops" class="stretched-link">View scope →</a>
         </div>
-        {{log-latest:3}}
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="work-h">
-      <div class="container">
-        <div class="section-header row-header">
-          <h2 id="work-h">Selected work</h2>
-          <a href="/work/" class="btn-link">All case studies →</a>
+      </article>
+      <article class="card">
+        <div class="card-tags">
+          <span class="tag tag-geo">Real-Time &amp; Formal RTL</span>
+          <span class="status-badge status-building">In Progress · Target: Apr 2027</span>
         </div>
-        {{work:featured}}
-        <p class="muted mt-2">Also: one stack, two missions — <a href="/work/drone-magnetometry.html">edge-AI drone magnetometry</a> for ore and UXO surveys.</p>
-      </div>
-    </section>
-
-    {{notes-section:3}}
-
-    <section class="section-tight" aria-labelledby="about-h">
-      <div class="container prose-wide">
-        <div class="about-strip">
-          <h2 id="about-h">About</h2>
-          <p>
-            I spent 15+ years building safety-critical embedded systems for the automotive industry under ISO 26262 — hypervisors, QNX, multi-supplier integration, formal verification. Now I'm applying that discipline to edge AI and Geo AI for field systems that work where there is no network and no second chance.
-          </p>
-          <p><a href="/about.html" class="btn-link">More about me →</a></p>
+        <h3>SEAPATH vPAC HiL Testbed &amp; Formally Verified FPGA Monitor</h3>
+        <p><strong>Scope:</strong> Virtualized 50/51 protection (IEC 61850 SV/GOOSE, COMTRADE fault injection) on LF Energy SEAPATH with an independent GateMate FPGA 2oo2 + watchdog safety interlock verified via SymbiYosys and oscilloscope measurements.</p>
+        <div class="card-footer">
+          <a href="/projects/#seapath-fpga" class="stretched-link">View scope →</a>
         </div>
-      </div>
-    </section>
-
-    {{subscribe}}
+      </article>
+    </div>
+  </div>
+</section>

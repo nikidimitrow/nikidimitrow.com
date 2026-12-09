@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download self-hosted woff2 subsets (Latin + Cyrillic) for Inter (monospace uses the system stack)."""
+"""Download self-hosted woff2 Latin subset for Inter (monospace uses the system stack)."""
 
 import re
 import urllib.request
@@ -37,9 +37,8 @@ def download_binary(url: str, dest: Path) -> None:
 def main() -> None:
     for name, css_url in URLS.items():
         css = fetch_text(css_url)
-        # Keep only cyrillic and latin subsets
-        blocks = re.findall(r"/\*\s*(cyrillic|latin)\s*\*/\s*@font-face\s*\{[^}]+\}", css)
-        full_blocks = re.finditer(r"/\*\s*(cyrillic|latin)\s*\*/\s*(@font-face\s*\{[^}]+\})", css)
+        # Keep only latin subset
+        full_blocks = re.finditer(r"/\*\s*(latin)\s*\*/\s*(@font-face\s*\{[^}]+\})", css)
         for m in full_blocks:
             subset = m.group(1)
             block = m.group(2)

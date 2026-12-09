@@ -1,0 +1,49 @@
+---
+title: Projects
+description: Active engineering work in EU CRA / EN 40000 embedded Linux DevSecOps, deterministic virtualization on LF Energy SEAPATH, and formally verified FPGA safety monitors.
+nav: projects
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Active Engineering Work</p>
+    <h1>Projects &amp; Reference Architectures</h1>
+    <p class="hero-lead">Publicly documented reference implementations under active development. Case studies and measured results are published only after verification in CI and on hardware.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cra-devsecops">
+  <div class="container">
+    <article class="card case-study" id="cra-devsecops">
+      <div class="card-tags">
+        <span class="tag tag-dual">Embedded Product Security · DevSecOps</span>
+        <span class="status-badge status-building">In Progress · Target: Feb 2027</span>
+      </div>
+      <h2>EU CRA &amp; Embedded Linux DevSecOps Reference Stack</h2>
+      <p><strong>Scope:</strong> Reproducible Yocto (<code>qemuarm64</code>) CI pipeline with <code>dm-verity</code>, signed FIT, RAUC A/B OTA rollback verification, automated SBOM/OpenVEX gate, unified EN 40000-1-2 / IEC 62443 / ISO 21434 Threat Model, and ENISA SRP PSIRT playbook.</p>
+      <ul>
+        <li><strong>Image integrity:</strong> Read-only root filesystem, <code>dm-verity</code> root hash verification, and signed FIT boot chain.</li>
+        <li><strong>Update resilience:</strong> Dual-slot RAUC A/B OTA with deterministic boot-counter rollback verification in CI.</li>
+        <li><strong>Compliance automation:</strong> Generated SPDX / CycloneDX SBOMs paired with OpenVEX triage gates and ENISA Single Reporting Platform (SRP) PSIRT workflow.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="seapath-fpga">
+  <div class="container">
+    <article class="card case-study" id="seapath-fpga">
+      <div class="card-tags">
+        <span class="tag tag-geo">Deterministic Virtualization · Formal RTL</span>
+        <span class="status-badge status-building">In Progress · Target: Apr 2027</span>
+      </div>
+      <h2>SEAPATH vPAC HiL Testbed &amp; Formally Verified FPGA Monitor</h2>
+      <p><strong>Scope:</strong> Virtualized 50/51 protection (IEC 61850 SV/GOOSE, COMTRADE fault injection) on LF Energy SEAPATH with an independent GateMate FPGA 2oo2 + watchdog safety interlock verified via SymbiYosys and oscilloscope measurements.</p>
+      <ul>
+        <li><strong>Deterministic host:</strong> LF Energy SEAPATH (Debian + <code>PREEMPT_RT</code> + KVM) running virtualized protection, automation, and control (vPAC) workloads.</li>
+        <li><strong>Independent safety envelope:</strong> GateMate FPGA (Olimex) implementing a physically isolated 2oo2 + hardware watchdog interlock in SystemVerilog RTL.</li>
+        <li><strong>Verification plan:</strong> Formal bounded model checking and induction proofs in SymbiYosys, followed by COMTRADE fault-injection HiL timing capture via oscilloscope.</li>
+      </ul>
+    </article>
+  </div>
+</section>
