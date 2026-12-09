@@ -6,11 +6,9 @@
   <title>{{full_title}}</title>
   <meta name="description" content="{{description}}">
 {{robots}}  <link rel="canonical" href="{{canonical}}">
-{{alternates}}
   <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="{{og_type}}">
   <meta property="og:locale" content="{{og_locale}}">
-  <meta property="og:locale:alternate" content="{{og_locale_alt}}">
   <meta property="og:title" content="{{og_title}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:url" content="{{canonical}}">
@@ -37,7 +35,10 @@
           <source srcset="/assets/images/logo-76.webp" type="image/webp">
           <img src="/assets/images/logo-76.png" width="38" height="38" alt="{{logo_alt}}" class="brand-logo">
         </picture>
-        <span class="brand-name">{{brand_first}} <span class="brand-last">{{brand_last}}</span></span>
+        <span class="brand-text">
+          <span class="brand-name">{{brand_first}} <span class="brand-last">{{brand_last}}</span></span>
+          <span class="brand-subtitle">{{brand_subtitle}}</span>
+        </span>
       </a>
       <button class="nav-toggle" aria-label="{{menu_label}}" aria-controls="site-nav" aria-expanded="false">{{menu}}</button>
       <div id="site-nav" class="nav-wrapper">
@@ -47,8 +48,9 @@
           </ul>
         </nav>
         <div class="nav-utilities">
+          <!-- TODO(Niki): add /assets/cv/Nikolay_Dimitrow_CV.pdf to the repo -->
+          <a href="{{cv_url}}" class="nav-cta">{{cv_cta}}</a>
           <button type="button" class="theme-toggle" aria-label="{{theme_aria}}" title="{{theme_aria}}" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">{{theme_short}}</span></button>
-        {{lang_switch}}
         </div>
       </div>
     </div>

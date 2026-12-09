@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Nikolay Dimitrow</title>
+  <meta name="description" content="Active engineering work in EU CRA / EN 40000 embedded Linux DevSecOps, deterministic virtualization on LF Energy SEAPATH, and formally verified FPGA safety monitors.">
+  <link rel="canonical" href="https://nikidimitrow.com/projects/">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Projects">
+  <meta property="og:description" content="Active engineering work in EU CRA / EN 40000 embedded Linux DevSecOps, deterministic virtualization on LF Energy SEAPATH, and formally verified FPGA safety monitors.">
+  <meta property="og:url" content="https://nikidimitrow.com/projects/">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projects">
+  <meta name="twitter:description" content="Active engineering work in EU CRA / EN 40000 embedded Linux DevSecOps, deterministic virtualization on LF Energy SEAPATH, and formally verified FPGA safety monitors.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Nikolay Dimitrow logo" class="brand-logo">
+        </picture>
+        <span class="brand-text">
+          <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
+          <span class="brand-subtitle">Embedded Security · Real-Time Safety</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects/" aria-current="page">Projects</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <!-- TODO(Niki): add /assets/cv/Nikolay_Dimitrow_CV.pdf to the repo -->
+          <a href="/assets/cv/Nikolay_Dimitrow_CV.pdf" class="nav-cta">Download CV (PDF)</a>
+          <button type="button" class="theme-toggle" aria-label="Theme: auto" title="Theme: auto" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Auto</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Active Engineering Work</p>
+    <h1>Projects &amp; Reference Architectures</h1>
+    <p class="hero-lead">Publicly documented reference implementations under active development. Case studies and measured results are published only after verification in CI and on hardware.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cra-devsecops">
+  <div class="container">
+    <article class="card case-study" id="cra-devsecops">
+      <div class="card-tags">
+        <span class="tag tag-dual">Embedded Product Security · DevSecOps</span>
+        <span class="status-badge status-building">In Progress · Target: Feb 2027</span>
+      </div>
+      <h2>EU CRA &amp; Embedded Linux DevSecOps Reference Stack</h2>
+      <p><strong>Scope:</strong> Reproducible Yocto (<code>qemuarm64</code>) CI pipeline with <code>dm-verity</code>, signed FIT, RAUC A/B OTA rollback verification, automated SBOM/OpenVEX gate, unified EN 40000-1-2 / IEC 62443 / ISO 21434 Threat Model, and ENISA SRP PSIRT playbook.</p>
+      <ul>
+        <li><strong>Image integrity:</strong> Read-only root filesystem, <code>dm-verity</code> root hash verification, and signed FIT boot chain.</li>
+        <li><strong>Update resilience:</strong> Dual-slot RAUC A/B OTA with deterministic boot-counter rollback verification in CI.</li>
+        <li><strong>Compliance automation:</strong> Generated SPDX / CycloneDX SBOMs paired with OpenVEX triage gates and ENISA Single Reporting Platform (SRP) PSIRT workflow.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="seapath-fpga">
+  <div class="container">
+    <article class="card case-study" id="seapath-fpga">
+      <div class="card-tags">
+        <span class="tag tag-geo">Deterministic Virtualization · Formal RTL</span>
+        <span class="status-badge status-building">In Progress · Target: Apr 2027</span>
+      </div>
+      <h2>SEAPATH vPAC HiL Testbed &amp; Formally Verified FPGA Monitor</h2>
+      <p><strong>Scope:</strong> Virtualized 50/51 protection (IEC 61850 SV/GOOSE, COMTRADE fault injection) on LF Energy SEAPATH with an independent GateMate FPGA 2oo2 + watchdog safety interlock verified via SymbiYosys and oscilloscope measurements.</p>
+      <ul>
+        <li><strong>Deterministic host:</strong> LF Energy SEAPATH (Debian + <code>PREEMPT_RT</code> + KVM) running virtualized protection, automation, and control (vPAC) workloads.</li>
+        <li><strong>Independent safety envelope:</strong> GateMate FPGA (Olimex) implementing a physically isolated 2oo2 + hardware watchdog interlock in SystemVerilog RTL.</li>
+        <li><strong>Verification plan:</strong> Formal bounded model checking and induction proofs in SymbiYosys, followed by COMTRADE fault-injection HiL timing capture via oscilloscope.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid footer-compact">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Nikolay Dimitrow</strong> · Principal Embedded Security &amp; Safety Architect · Sofia, Bulgaria
+          <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Links</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" target="_blank" rel="noopener">GitHub</a></li>
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <!-- TODO(Niki): add /assets/cv/Nikolay_Dimitrow_CV.pdf to the repo -->
+          <li><a href="/assets/cv/Nikolay_Dimitrow_CV.pdf">CV (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

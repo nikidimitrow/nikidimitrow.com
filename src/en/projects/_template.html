@@ -1,0 +1,110 @@
+---
+title: Case Study Title
+description: Concise one-sentence summary of the architecture, verification target, and measured outcome.
+nav: projects
+draft: true
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Case Study · Domain Tag</p>
+    <h1>Case Study Title</h1>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="exec-summary">
+  <div class="container">
+    <h2 id="exec-summary">1. Executive Summary</h2>
+    <p><!-- 3 lines max: problem statement, architectural approach, and verified outcome. --></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="arch-diagram">
+  <div class="container">
+    <h2 id="arch-diagram">2. Architecture Diagram</h2>
+    <div class="card">
+      <!-- Replace with inline SVG or figure showing trust boundaries, real-time paths, and safety interlocks -->
+      <p class="text-muted">Architecture diagram placeholder (trust boundaries, RT execution path, hardware interlock).</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="measured-results">
+  <div class="container">
+    <h2 id="measured-results">3. Measured Results</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric / Verification Gate</th>
+            <th>Target / Requirement</th>
+            <th>Measured / Proof Status</th>
+            <th>Measurement Method</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Latency (p50 / p99 / max)</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>Oscilloscope / cyclictest</td>
+          </tr>
+          <tr>
+            <td>Formal Proof Status</td>
+            <td>SymbiYosys BMC + k-induction</td>
+            <td>&mdash;</td>
+            <td><code>sby -f monitor.sby</code></td>
+          </tr>
+          <tr>
+            <td>CI / Security Gate Status</td>
+            <td>Reproducible build + SBOM / OpenVEX</td>
+            <td>&mdash;</td>
+            <td>CI pipeline run</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="reproducibility">
+  <div class="container">
+    <h2 id="reproducibility">4. Repository &amp; Reproducibility</h2>
+    <div class="card">
+      <p><strong>Repository:</strong> <code>https://github.com/nikidimitrow/&lt;repo&gt;</code></p>
+      <pre><code># Clone and run verification / build target
+git clone https://github.com/nikidimitrow/&lt;repo&gt;.git
+cd &lt;repo&gt;
+# Add exact build / SymbiYosys / bitbake / pytest command here</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="standards-mapping">
+  <div class="container">
+    <h2 id="standards-mapping">5. Standards &amp; Compliance Mapping</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Standard / Clause</th>
+            <th>Control Objective</th>
+            <th>Implemented Artifact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>EU CRA / EN 40000-1-2</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>IEC 62443-4-2 / ISO/SAE 21434</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

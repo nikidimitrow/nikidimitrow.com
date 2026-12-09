@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /notes/drafts/
-Disallow: /work-with-me.html
-Disallow: /bg/work-with-me.html
 
 Sitemap: https://nikidimitrow.com/sitemap.xml
