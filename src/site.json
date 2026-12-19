@@ -11,9 +11,9 @@
       "site_name": "Nikolay Dimitrow",
       "brand_first": "Nikolay",
       "brand_last": "Dimitrow",
-      "brand_subtitle": "Embedded Security · Real-Time Safety",
+      "brand_subtitle": "Edge & Scientific ML · Rust · Systems",
       "logo_alt": "Nikolay Dimitrow logo",
-      "default_description": "Principal Embedded Security & Safety Architect — Embedded Linux security, deterministic virtualization, and formal hardware safety.",
+      "default_description": "Edge & Scientific ML Systems Engineer and Principal Systems Architect — verified Rust & ONNX edge inference, deterministic real-time systems, and embedded security.",
       "og_locale": "en_US",
       "skip": "Skip to content",
       "menu": "Menu",
@@ -30,7 +30,7 @@
         ["about", "/about/", "About"],
         ["contact", "/contact/", "Contact"]
       ],
-      "footer_tagline": "Principal Embedded Security & Safety Architect · Sofia, Bulgaria",
+      "footer_tagline": "Edge & Scientific ML Systems Engineer · Rust, ONNX & Real-Time Architecture · Sofia, Bulgaria",
       "footer_links_heading": "Links",
       "draft_banner": "DRAFT — not published, not listed."
     }
