@@ -143,7 +143,6 @@ class Site:
         links = [
             f'<li><a href="{cfg["github"]}" target="_blank" rel="noopener">GitHub</a></li>',
             f'<li>{obf_email(cfg, t["email_label"])}</li>',
-            f'<!-- TODO(Niki): add {cfg["cv_url"]} to the repo -->',
             f'<li><a href="{cfg["cv_url"]}">{esc(t["cv_footer"])}</a></li>',
         ]
         ul = '<ul class="footer-nav-list">\n' + "\n".join("          " + i for i in links) + "\n        </ul>"
