@@ -8,7 +8,30 @@ nav: projects
   <div class="container">
     <p class="eyebrow">Active Engineering Work</p>
     <h1>Projects &amp; Reference Architectures</h1>
-    <p class="hero-lead">Publicly documented reference implementations under active development. Case studies and measured results are published only after verification in CI and on hardware.</p>
+    <p class="hero-lead">Publicly documented reference implementations and verified case studies. Measured results are published only after independent verification in CI, cross-runtime parity checks, and external test data.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sem-eds-ood-v02">
+  <div class="container">
+    <article class="card case-study" id="sem-eds-ood-v02">
+      <div class="card-tags">
+        <span class="tag tag-amber">Scientific ML · Rust · Pure ONNX</span>
+        <span class="status-badge status-published">Verified · Dec 2026</span>
+      </div>
+      <h2>SEM-EDS Count-Invariant Single-Pixel OOD Detection (<code>v0.2</code>)</h2>
+      <p><strong>Outcome:</strong> Solved a <code>1,611×</code> low-count shot-noise OOD failure using a <code>55.4 KiB</code> pure-ONNX (<code>opset 15</code>) and zero-dependency pure-Rust (<code>semeds-core::ood_nb</code>) Overdispersed-Poisson KL-NMF detector. Verified zero-shot on public 2018 NIST 4-SDD ore data (<code>doi:10.18434/mds2-2471</code>): raw <code>1×1</code> single-pixel Chromite AUROC jumped from <code>0.3875</code> to <strong><code>1.0000</code></strong> at <code>0.00%</code> FPR, separated <code>14/14</code> certified standards, and blindly uncovered a micron-scale Fluorite (<code>CaF₂</code>) inclusion via its auto-attributed <code>F Kα 0.66 keV</code> peak.</p>
+      <ul>
+        <li><strong>Strict license isolation:</strong> CI-enforced file boundary separating <code>GPL-3.0-or-later</code> JEOL extraction (<code>jeol-sp3-export</code>, Zenodo DOI) from <code>100% Apache-2.0</code> Python, ONNX, Rust, and client-side browser runtimes.</li>
+        <li><strong>Cross-runtime parity:</strong> <code>7/7</code> real NIST <code>.msa</code> probes match between CPU ONNX Runtime (<code>0.182 ms</code>/spectrum) and pure-Rust <code>semeds-core::ood_nb</code> (<code>28/28</code> tests, <code>clippy -D warnings</code>).</li>
+        <li><strong>Interactive browser demo:</strong> Toggle <code>v0.2</code> vs <code>v0.1</code> live at <code>0.1%</code> counts with zero server uploads.</li>
+      </ul>
+      <div class="card-footer">
+        <a href="/projects/sem-eds-ood-v02/" class="btn btn-primary">Read Case Study →</a>
+        <a href="https://huggingface.co/spaces/geo-microanalysis/sem-eds-phase-demo" target="_blank" rel="noopener" class="btn btn-secondary">Live Browser Demo</a>
+        <a href="https://github.com/nikidimitrow/semeds-core" target="_blank" rel="noopener" class="btn-link">semeds-core →</a>
+      </div>
+    </article>
   </div>
 </section>
 

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Count-Invariant Single-Pixel OOD Detection in Fast SEM-EDS Maps (v0.2) — Nikolay Dimitrow</title>
+  <meta name="description" content="How a 55 KiB pure-ONNX &amp; pure-Rust Overdispersed-Poisson KL-NMF model solved a 1,611x low-count shot-noise OOD failure, reached 1.0000 zero-shot NIST single-pixel AUROC, and blindly uncovered a micron-scale Fluorite inclusion.">
+  <link rel="canonical" href="https://nikidimitrow.com/projects/sem-eds-ood-v02/">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Count-Invariant Single-Pixel OOD Detection in Fast SEM-EDS Maps (v0.2)">
+  <meta property="og:description" content="How a 55 KiB pure-ONNX &amp; pure-Rust Overdispersed-Poisson KL-NMF model solved a 1,611x low-count shot-noise OOD failure, reached 1.0000 zero-shot NIST single-pixel AUROC, and blindly uncovered a micron-scale Fluorite inclusion.">
+  <meta property="og:url" content="https://nikidimitrow.com/projects/sem-eds-ood-v02/">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Count-Invariant Single-Pixel OOD Detection in Fast SEM-EDS Maps (v0.2)">
+  <meta name="twitter:description" content="How a 55 KiB pure-ONNX &amp; pure-Rust Overdispersed-Poisson KL-NMF model solved a 1,611x low-count shot-noise OOD failure, reached 1.0000 zero-shot NIST single-pixel AUROC, and blindly uncovered a micron-scale Fluorite inclusion.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Nikolay Dimitrow logo" class="brand-logo">
+        </picture>
+        <span class="brand-text">
+          <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
+          <span class="brand-subtitle">Embedded Security · Real-Time Safety</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects/" aria-current="page">Projects</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <!-- TODO(Niki): add /assets/cv/Nikolay_Dimitrow_CV.pdf to the repo -->
+          <a href="/assets/cv/Nikolay_Dimitrow_CV.pdf" class="nav-cta">Download CV (PDF)</a>
+          <button type="button" class="theme-toggle" aria-label="Theme: auto" title="Theme: auto" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Auto</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Build Log &amp; Case Study · Scientific ML · Rust · ONNX</p>
+    <h1>Catching a 1,611× Shot-Noise Failure: Count-Invariant Single-Pixel OOD Detection in Fast SEM-EDS Maps</h1>
+    <div class="post-meta mt-2">
+      <span>Published: 2026-12-19</span>
+      <span>Stack: Rust (<code>semeds-core</code>) · Pure ONNX (<code>opset 15</code>) · Browser JS</span>
+      <span>License: <code>Apache-2.0</code> (zero GPL downstream)</span>
+      <span class="status-badge status-published">Verified · Zero-Shot NIST PGM</span>
+    </div>
+    <div class="hero-actions" style="margin-bottom:0;">
+      <a href="https://huggingface.co/spaces/geo-microanalysis/sem-eds-phase-demo" target="_blank" rel="noopener" class="btn btn-primary">Try Live Browser Demo →</a>
+      <a href="https://huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.2" target="_blank" rel="noopener" class="btn btn-secondary">ONNX Model (v0.2)</a>
+      <a href="https://github.com/nikidimitrow/semeds-core" target="_blank" rel="noopener" class="btn-link">semeds-core (Rust) →</a>
+      <a href="https://github.com/nikidimitrow/sem-eds-pipeline" target="_blank" rel="noopener" class="btn-link">sem-eds-pipeline →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="exec-summary">
+  <div class="container">
+    <h2 id="exec-summary">1. Executive Summary</h2>
+    <p>When evaluated zero-shot on an independent 2018 NIST 4-SDD Platinum-Group Mineral (PGM) hyperspectral cube (<a href="https://doi.org/10.18434/mds2-2471" target="_blank" rel="noopener"><code>doi:10.18434/mds2-2471</code></a>, <code>512 × 512</code> raw pixels, median <code>648</code> counts/pixel), our <code>v0.1</code> Poisson-thinned classifier generalized to <code>88–97%</code> single-pixel phase purity — but the companion <code>log1p</code>-PCA Out-of-Distribution (OOD) detector exploded <strong>1,611×</strong> at low counts and inverted single-pixel Chromite detection to <code>AUROC = 0.3875</code>.</p>
+    <p class="mt-1">In <strong><code>v0.2</code></strong>, replacing normalized log-PCA with a <strong><code>55.35 KiB</code> pure-ONNX (<code>opset 15</code>) Overdispersed-Poisson (Negative Binomial) KL-NMF</strong> detector — with exact pure-Rust (<code>semeds-core::ood_nb</code>) and <code>$0</code> browser-local parity — stabilized in-distribution scores within <strong>±2.6% across a 3,410× exposure range</strong> (<code>266</code> to <code>907,175</code> counts), raised raw <code>1×1</code> single-pixel Chromite AUROC to <strong><code>1.0000 [1.0000, 1.0000]</code></strong> at <code>0.00%</code> FPR, separated <code>14/14</code> certified NIST standards with automatic unexplained X-ray peak energy attribution, and blindly uncovered an unannotated micron-scale <strong>Fluorite (<code>CaF₂</code>)</strong> grain at pixel <code>(331, 379)</code>.</p>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="arch-physics">
+  <div class="container">
+    <h2 id="arch-physics">2. Architecture, License Isolation &amp; Counting Physics</h2>
+    <div class="card">
+      <h3>Clean GPL ↔ Apache-2.0 Process Boundary &amp; Cross-Runtime Parity</h3>
+      <div class="case-svg-wrap" role="img" aria-label="Architecture diagram showing isolated GPL-3.0 JEOL exporter writing open ISO 22029 files across a process boundary to Apache-2.0 pipeline, pure ONNX v0.2 model, pure Rust semeds-core, and browser-local static Space">
+        <svg viewBox="0 0 980 210" width="980" height="210" xmlns="http://www.w3.org/2000/svg" class="case-arch-svg">
+          <rect x="10" y="24" width="210" height="150" rx="10" class="svg-box-warn"/>
+          <text x="115" y="52" text-anchor="middle" class="svg-eyebrow">ISOLATED SUBPROCESS · GPL-3.0</text>
+          <text x="115" y="78" text-anchor="middle" class="svg-title">jeol-sp3-export v1.1.4</text>
+          <text x="115" y="102" text-anchor="middle" class="svg-sub">Proprietary .asw / .SP3 / .BMP</text>
+          <text x="115" y="122" text-anchor="middle" class="svg-sub">DOI: 10.5281/zenodo.25277275</text>
+          <text x="115" y="150" text-anchor="middle" class="svg-mono">Never imported downstream</text>
+
+          <line x1="220" y1="99" x2="275" y2="99" class="svg-arrow" stroke-dasharray="5,4"/>
+          <text x="247" y="84" text-anchor="middle" class="svg-mono">files</text>
+
+          <rect x="275" y="24" width="205" height="150" rx="10" class="svg-box-neutral"/>
+          <text x="377" y="52" text-anchor="middle" class="svg-eyebrow">OPEN FILE BOUNDARY</text>
+          <text x="377" y="78" text-anchor="middle" class="svg-title">Open Scientific Formats</text>
+          <text x="377" y="102" text-anchor="middle" class="svg-sub">ISO 22029 .msa · .csv · .tif</text>
+          <text x="377" y="122" text-anchor="middle" class="svg-sub">SHA-256 verified metadata.json</text>
+          <text x="377" y="150" text-anchor="middle" class="svg-mono">Zero proprietary coupling</text>
+
+          <line x1="480" y1="99" x2="535" y2="99" class="svg-arrow"/>
+
+          <rect x="535" y="14" width="435" height="172" rx="10" class="svg-box-ok"/>
+          <text x="752" y="38" text-anchor="middle" class="svg-eyebrow">100% APACHE-2.0 · ZERO GPL IMPORTS (CI-ENFORCED)</text>
+
+          <rect x="553" y="52" width="128" height="118" rx="8" class="svg-inner"/>
+          <text x="617" y="76" text-anchor="middle" class="svg-title-sm">Python ONNX</text>
+          <text x="617" y="96" text-anchor="middle" class="svg-sub">sem-eds-pipeline</text>
+          <text x="617" y="116" text-anchor="middle" class="svg-mono">55.4 KiB opset 15</text>
+          <text x="617" y="136" text-anchor="middle" class="svg-sub">0.182 ms CPU b=1</text>
+          <text x="617" y="154" text-anchor="middle" class="svg-sub">7.48 s / 262k px</text>
+
+          <rect x="691" y="52" width="130" height="118" rx="8" class="svg-inner"/>
+          <text x="756" y="76" text-anchor="middle" class="svg-title-sm">Pure Rust Core</text>
+          <text x="756" y="96" text-anchor="middle" class="svg-sub">semeds-core::ood_nb</text>
+          <text x="756" y="116" text-anchor="middle" class="svg-mono">Zero C++ / FFI deps</text>
+          <text x="756" y="136" text-anchor="middle" class="svg-sub">7/7 NIST parity</text>
+          <text x="756" y="154" text-anchor="middle" class="svg-sub">28/28 tests · clippy</text>
+
+          <rect x="831" y="52" width="126" height="118" rx="8" class="svg-inner"/>
+          <text x="894" y="76" text-anchor="middle" class="svg-title-sm">Browser Space</text>
+          <text x="894" y="96" text-anchor="middle" class="svg-sub">sem-eds-phase-demo</text>
+          <text x="894" y="116" text-anchor="middle" class="svg-mono">100% client-side</text>
+          <text x="894" y="136" text-anchor="middle" class="svg-sub">0 bytes uploaded</text>
+          <text x="894" y="154" text-anchor="middle" class="svg-sub">Live v0.2 vs v0.1</text>
+        </svg>
+      </div>
+
+      <h3>Why <code>v0.1</code> Exploded — and the Negative Binomial Physics Fix</h3>
+      <p>In <code>v0.1</code>, normalized log features <code>xⱼ = ln(1 + 10⁵ · yⱼ / N)</code> distorted discrete low-count shot noise: in a continuum bin with true probability <code>qⱼ = 10⁻⁴</code>, a single Poisson photon (<code>0 → 1</code>) at <code>N = 648</code> counts jumps from <code>−16σ</code> to <code>+17.6σ</code> relative to high-count training variance, inflating PCA MSE by <strong>1,337×–1,611×</strong>.</p>
+      <pre><code># v0.2 Overdispersed-Poisson (Negative Binomial) KL-NMF Model (K = 24, 264 bins [0.15–15.99 keV])
+1. Non-negative physical mixture projection (12 unrolled multiplicative updates):
+     q_hat = normalize(W @ B + q_floor),   mu_hat = N * q_hat
+2. Two-regime variance law:
+     Var(y_j) = mu_j + phi * mu_j^2        (phi* = 0.00877, auto-calibrated strictly on JEOL 5-fold OOF)
+       - Low counts  (phi * mu_j &lt;&lt; 1, ~648 cts/px): exact Poisson deviance (shot-noise invariant)
+       - High counts (phi * mu_j &gt;&gt; 1, ~56M cts std): scale-invariant relative spectral-shape mismatch
+3. Cancellation-free IEEE-754 float32 NB deviance:
+     r = (1 + phi * mu_hat) / (1 + phi * y)
+     d_NB(y, mu_hat; phi) = 2 * [ y * ln((y / mu_hat) * r) + (1 / phi) * ln(r) ]
+4. Score &amp; zero-database peak attribution:
+     ood_nb_top4     = mean of top-4 positive-excess bins (y &gt; mu_hat, 240 eV ≈ 2× SDD FWHM)
+     peak_energy_keV = bin_center[ argmax_j( d_NB^+(y_j, mu_hat_j) ) ]</code></pre>
+
+      <figure class="case-figure">
+        <picture>
+          <source srcset="/assets/images/sem-eds-v02-single-pixel-ood.webp" type="image/webp">
+          <img src="/assets/images/sem-eds-v02-single-pixel-ood.png" width="1600" height="1222" alt="Four-panel comparison showing v0.1 1,611x low-count OOD explosion versus v0.2 flat count invariance across 3,410x exposure range, v0.1 shot-noise blind single-pixel NIST map versus v0.2 razor-sharp raw 1x1 pixel map pinpointing Chromite, blindly discovered Fluorite CaF2, Pentlandite, and Pt-S PGM inclusions, and zero-shot peak attribution from 1 pixel to 77M-count NIST standards" loading="lazy">
+        </picture>
+        <figcaption><strong>Figure 1.</strong> (A) JEOL 5-fold OOF count-invariance curve across <code>3,410×</code> range in total counts: <code>v0.1</code> explodes <code>1,611×</code> while <code>v0.2</code> stays flat within <code>±2.6%</code> (<code>4.40–4.64</code>). (B) <code>v0.1</code> raw <code>1×1</code> NIST map drowned in shot noise (<code>Chr AUROC 0.388</code>). (C) <code>v0.2</code> raw <code>1×1</code> NIST map with zero spatial pooling (<code>Chr AUROC 1.0000</code>, <code>0.0%</code> FPR), highlighting blindly discovered Fluorite (<code>CaF₂</code>), Pentlandite, and Pt–S PGM. (D) Zero-shot separation &amp; automatic unexplained X-ray peak attribution across 5 orders of magnitude (<code>1 px</code> to <code>77M</code> counts).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="measured-results">
+  <div class="container">
+    <h2 id="measured-results">3. Measured Results (Zero-Shot NIST PGM, <code>doi:10.18434/mds2-2471</code>)</h2>
+    <p>All basis weights, overdispersion <code>φ* = 0.00877</code>, and OOD thresholds (<code>p95 = 17.30</code>, <code>p98 = 42.56</code>, fast <code>1 px p99 = 13.91</code>) were fit strictly on <code>255</code> 2026 JEOL <code>JSM-6510(LA)</code> spectra via 5-fold field-grouped cross-validation. The 2018 NIST 4-SDD cube (<code>262,144</code> raw pixels) and <code>14</code> certified standards were evaluated strictly zero-shot with <code>1,000</code>-resample bootstrap 95% CIs.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Verification Gate / Metric</th>
+            <th><code>v0.1</code> (<code>Log1p-PCA-20</code>)</th>
+            <th><code>v0.2</code> (<code>KL-NMF + NB-Deviance</code>)</th>
+            <th>Measurement Method</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Count-Invariance Drift (<code>266</code> vs <code>907k</code> cts)</td>
+            <td><strong>1,611× explosion</strong> (<code>0.016 → 26.27</code>)</td>
+            <td><strong>±2.6% flat</strong> (<code>4.40–4.64</code>)</td>
+            <td>5-fold field-grouped JEOL OOF + binomial thinning</td>
+          </tr>
+          <tr>
+            <td>Raw <code>1×1</code> Pixel (~648 cts) Chromite AUROC</td>
+            <td><code>0.3875 [0.3767, 0.3977]</code></td>
+            <td><strong><code>1.0000 [1.0000, 1.0000]</code></strong></td>
+            <td>5,967 Chromite vs 6,101 ID pixels (1,000 bootstrap)</td>
+          </tr>
+          <tr>
+            <td>Raw <code>1×1</code> Pixel Chromite + Epoxy AUROC</td>
+            <td><code>0.7903 [0.7842, 0.7962]</code></td>
+            <td><strong><code>0.9822 [0.9806, 0.9838]</code></strong></td>
+            <td>30,096 OOD vs 6,101 ID pixels (1,000 bootstrap)</td>
+          </tr>
+          <tr>
+            <td>Raw <code>1×1</code> Operating Point (Zero-Shot OOF Thresholds)</td>
+            <td><code>0.0%</code> TPR (collapsed)</td>
+            <td><strong><code>100.0%</code> Chromite TPR @ <code>0.00%</code> ID FPR</strong></td>
+            <td>Fixed JEOL OOF <code>p98</code> / <code>p95</code> on NIST map</td>
+          </tr>
+          <tr>
+            <td>Certified <code>NIST FeS₂ std</code> (<code>55.9M</code> cts, pyrite)</td>
+            <td><code>OOD_WARN</code> (<code>0.0935</code>)</td>
+            <td><strong><code>IN_DISTRIBUTION</code></strong> (<code>6.89 &lt; 17.30</code>)</td>
+            <td>NIST 2018 4096-ch <code>eV</code> standard</td>
+          </tr>
+          <tr>
+            <td>Certified <code>NIST Pt std</code> (<code>77.4M</code> cts — Pt-as-Au trap)</td>
+            <td><code>OOD_HIGH</code> (<code>0.5968</code>)</td>
+            <td><strong><code>OOD_HIGH</code></strong> (<code>667.48</code>, <code>Pt Lα 9.420 keV</code>)</td>
+            <td>Blocks classifier's <code>Au_Ag_Alloy (0.958)</code> guess</td>
+          </tr>
+          <tr>
+            <td>All 14 Certified NIST Standards (<code>1</code> ID + <code>13</code> OOD)</td>
+            <td><code>13/14</code></td>
+            <td><strong><code>14/14</code> exact + peak keV</strong></td>
+            <td>Auto-names <code>Cr 5.40</code>, <code>Cl 2.64</code>, <code>F 0.66</code>, <code>Ni 7.50</code>, <code>Br 11.88</code>, <code>Pt 9.42</code></td>
+          </tr>
+          <tr>
+            <td>Blind <code>1×1</code> Discovery: Fluorite <code>CaF₂ (331, 379)</code></td>
+            <td><code>24.6%</code> pct (missed)</td>
+            <td><strong><code>100.0%</code> pct</strong> (<code>135.97</code>, <code>F Kα 0.660 keV</code>)</td>
+            <td>Raw <code>1×1</code> non-chromite scan (<code>0.004%</code> map &gt; <code>p95</code>)</td>
+          </tr>
+          <tr>
+            <td>Raw <code>1×1</code> Pentlandite <code>(29, 273)</code> / Pt–S <code>(401, 301)</code></td>
+            <td><code>0.03%</code> / <code>1.75%</code> pct (buried)</td>
+            <td><strong><code>100.0%</code></strong> (<code>Ni Kα 7.50</code>) / <strong><code>99.98%</code></strong> (<code>Pt Lα 9.42</code>)</td>
+            <td>Single-pixel rank vs 6,101 NIST ID pixels</td>
+          </tr>
+          <tr>
+            <td>Cross-Runtime Parity &amp; CPU Throughput</td>
+            <td><code>0.017 ms</code> b=1 · <code>1.82 s</code> / 262k px</td>
+            <td><strong><code>0.182 ms</code> b=1 · <code>7.48 s</code> / 262k px</strong> · <code>7/7</code> Rust parity</td>
+            <td>CPU ONNX Runtime vs <code>semeds-core::ood_nb</code> (<code>&lt;0.05%</code> rel.)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice-box mt-2">
+      <strong>Blind Discovery Verification (Fluorite <code>CaF₂</code> at pixel <code>(331, 379)</code>):</strong> Scanning all <code>262,144</code> raw single pixels without spatial pooling surfaced only <code>11</code> non-chromite, non-epoxy pixels above <code>p95</code> (<code>0.004%</code> of the map). Hotspot #2 was the known Pentlandite grain (<code>Ni Kα 7.500 keV</code>). Hotspot #1 at <code>(331, 379)</code> (<code>score = 135.97</code>, auto-attributed to <code>0.660 keV F Kα</code>) was unannotated in our benchmark — direct inspection of raw <code>map[15].raw</code> confirmed <code>Ca Kα = 730</code>, <code>Ca Kβ = 100</code>, <code>F Kα = 179</code>, <code>O Kα = 11</code>, <code>P Kα = 29</code> (a micron-scale Fluorite <code>CaF₂</code> grain, explaining why NIST bundled <code>CaF2 std.msa</code> with the dataset).
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="reproducibility">
+  <div class="container">
+    <h2 id="reproducibility">4. Live Demo, Repositories &amp; Reproducibility</h2>
+    <div class="card">
+      <p><strong>2-Click Browser Verification (Zero Server Upload):</strong> Open <a href="https://huggingface.co/spaces/geo-microanalysis/sem-eds-phase-demo" target="_blank" rel="noopener"><code>geo-microanalysis/sem-eds-phase-demo</code></a>, click <strong><code>NIST Augite</code></strong>, set Binomial Poisson Thinning to <strong><code>0.1%</code></strong> (<code>~677</code> counts), and flip the OOD Engine toggle between <strong><code>v0.2 Count-Invariant NB</code></strong> (<code>4.66</code>, green <code>IN_DISTRIBUTION</code>) and <strong><code>v0.1 PCA-20</code></strong> (<code>25.17</code>, red <code>OOD_HIGH</code>) — or click <strong><code>NIST CaF₂ (Blind!)</code></strong> and <strong><code>NIST Pt (OOD)</code></strong> to inspect the automatic crimson unexplained-peak marker.</p>
+
+      <pre><code># 1. Verify pure-Rust v0.2 OOD engine (zero C++ deps, 28/28 tests + clippy -D warnings)
+git clone https://github.com/nikidimitrow/semeds-core.git
+cd semeds-core &amp;&amp; cargo test --locked
+cargo run --example ood_nb_msa -- path/to/ood_v02_weights.json path/to/FeS2_std.msa
+
+# 2. Verify Python pipeline &amp; pure-ONNX opset-15 parity (Ubuntu + Windows CI green)
+git clone https://github.com/nikidimitrow/sem-eds-pipeline.git
+cd sem-eds-pipeline &amp;&amp; pytest -q</code></pre>
+
+      <ul class="clean-list">
+        <li><strong>ONNX Model <code>v0.2</code> (<code>Apache-2.0</code>, 55.4 KiB):</strong> <a href="https://huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.2" target="_blank" rel="noopener">huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.2</a></li>
+        <li><strong>Interactive Browser-Local Space (<code>Apache-2.0</code>, <code>$0</code> static):</strong> <a href="https://huggingface.co/spaces/geo-microanalysis/sem-eds-phase-demo" target="_blank" rel="noopener">huggingface.co/spaces/geo-microanalysis/sem-eds-phase-demo</a></li>
+        <li><strong>Rust Open-Format Core &amp; <code>ood_nb</code> (<code>Apache-2.0</code>):</strong> <a href="https://github.com/nikidimitrow/semeds-core" target="_blank" rel="noopener">github.com/nikidimitrow/semeds-core</a></li>
+        <li><strong>Training Pipeline &amp; NIST Validation Suite (<code>Apache-2.0</code>):</strong> <a href="https://github.com/nikidimitrow/sem-eds-pipeline" target="_blank" rel="noopener">github.com/nikidimitrow/sem-eds-pipeline</a></li>
+        <li><strong>Isolated JEOL <code>.asw</code>/<code>.SP3</code> Exporter (<code>GPL-3.0-or-later</code>):</strong> <a href="https://github.com/nikidimitrow/jeol-sp3-export" target="_blank" rel="noopener">github.com/nikidimitrow/jeol-sp3-export</a> (<a href="https://doi.org/10.5281/zenodo.25277275" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25277275</a>)</li>
+        <li><strong>Full Hugging Face Collection:</strong> <a href="https://huggingface.co/collections/geo-microanalysis/jeol-sem-eds-open-microanalysis-stack-6b261089240dc30859478e39" target="_blank" rel="noopener">JEOL SEM-EDS Open Microanalysis Stack</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="standards-mapping">
+  <div class="container">
+    <h2 id="standards-mapping">5. Standards, License Boundary &amp; Honest Limitations</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Standard / Boundary</th>
+            <th>Control Objective</th>
+            <th>Implemented Artifact &amp; Verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ISO 22029:2022</strong> (EMSA/MAS)</td>
+            <td>Vendor-neutral spectral interchange</td>
+            <td>Strict ASCII parser in <code>semeds-core::msa</code> + exporter round-trip tests</td>
+          </tr>
+          <tr>
+            <td><strong>ISO 15632:2021</strong> (SDD EDS)</td>
+            <td>Energy resolution &amp; peak-window consistency</td>
+            <td><code>60 eV</code> physical bins (<code>264</code> ch); top-4 bin width (<code>240 eV</code>) matched to ~2× SDD FWHM</td>
+          </tr>
+          <tr>
+            <td><strong>GPL-3.0 ↔ Apache-2.0</strong></td>
+            <td>Strict license isolation (zero derivative linking)</td>
+            <td>AST import check in CI (<code>test_pipeline_smoke.py</code>) + zero GPL crates in <code>Cargo.lock</code></td>
+          </tr>
+          <tr>
+            <td><strong>NIST Open License</strong> (<code>mds2-2471</code>)</td>
+            <td>Zero-leakage external cross-instrument benchmark</td>
+            <td>Archive SHA-256 verified before extraction; zero NIST data touched in training/calibration</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="resources-box">
+      <h3>Honest Scope &amp; Limitations (<code>v0.2</code>)</h3>
+      <ul class="clean-list">
+        <li><strong>Silver phase-family labels:</strong> The companion classifier uses <code>10</code> deterministic rule-derived geochemical families (expert-verified mineral species labels are planned for <code>v1.0</code>).</li>
+        <li><strong>Raw counts required:</strong> <code>v0.2</code> OOD requires raw non-negative binned photon counts (<code>eds_binned_counts</code>), not pre-normalized percentages, because exact Poisson variance depends on total count <code>N</code>.</li>
+        <li><strong>Domain boundary:</strong> Trained on <code>20 kV</code> High-Vacuum SDD point spectra; Low-Vacuum (LV) gas-skirt artifacts (<code>Ar Kα 2.958 keV</code>) or <code>15 kV</code> shifts intentionally trigger OOD alerts, and SEM-EDS alone cannot separate polymorphs (e.g., pyrite vs marcasite) without EBSD or reflected-light microscopy.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid footer-compact">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Nikolay Dimitrow</strong> · Principal Embedded Security &amp; Safety Architect · Sofia, Bulgaria
+          <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Links</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" target="_blank" rel="noopener">GitHub</a></li>
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <!-- TODO(Niki): add /assets/cv/Nikolay_Dimitrow_CV.pdf to the repo -->
+          <li><a href="/assets/cv/Nikolay_Dimitrow_CV.pdf">CV (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

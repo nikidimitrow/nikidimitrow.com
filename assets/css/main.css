@@ -1238,6 +1238,52 @@ pre code {
 .mb-2 { margin-bottom: 1.5rem; }
 .mb-3 { margin-bottom: 2.25rem; }
 
+/* Case Study Figures & Inline Architecture SVG */
+.case-figure {
+  margin: 1.5rem 0 0.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.case-figure img {
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+}
+
+.case-figure figcaption {
+  padding: 0.9rem 1.15rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  max-width: none;
+}
+
+.case-svg-wrap {
+  margin: 0.5rem 0 1.25rem;
+  overflow-x: auto;
+}
+
+.case-arch-svg {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  display: block;
+}
+
+.case-arch-svg .svg-box-warn { fill: var(--domain-data-tint); stroke: var(--domain-data-border); stroke-width: 1.5; }
+.case-arch-svg .svg-box-neutral { fill: var(--bg-elevated); stroke: var(--border-strong); stroke-width: 1.5; }
+.case-arch-svg .svg-box-ok { fill: var(--domain-geo-tint); stroke: var(--domain-geo-border); stroke-width: 1.5; }
+.case-arch-svg .svg-inner { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.case-arch-svg .svg-eyebrow { font-family: var(--font-mono); font-size: 10px; font-weight: 700; fill: var(--text-muted); letter-spacing: 0.05em; }
+.case-arch-svg .svg-title { font-family: var(--font-sans); font-size: 15px; font-weight: 700; fill: var(--text); }
+.case-arch-svg .svg-title-sm { font-family: var(--font-sans); font-size: 13px; font-weight: 700; fill: var(--text); }
+.case-arch-svg .svg-sub { font-family: var(--font-sans); font-size: 11.5px; fill: var(--text-secondary); }
+.case-arch-svg .svg-mono { font-family: var(--font-mono); font-size: 10.5px; fill: var(--accent); font-weight: 600; }
+.case-arch-svg .svg-arrow { stroke: var(--border-strong); stroke-width: 2; }
+
 /* ==========================================================================
    Footer (3-column desktop, stacked mobile)
    ========================================================================== */
