@@ -386,7 +386,7 @@ tools/setup.sh
 micromamba activate fpga-safety-monitor
 make all</code></pre>
       <p>Every tool is open source. <code>make all</code> runs the proofs, the 16 broken variants, the fault injection and place-and-route in about 12 minutes on two cores. <code>make demo</code> repeats the ROS 2 part and needs Jazzy. The raw output behind every number here is in <a href="https://github.com/nikidimitrow/fpga-safety-monitor/tree/develop/results" target="_blank" rel="noopener"><code>results/</code></a>.</p>
-      <p>The same <code>make</code> targets run in GitHub Actions on every push. <a href="https://github.com/nikidimitrow/fpga-safety-monitor/actions/runs/50813495311" target="_blank" rel="noopener">The first run</a> passed in under 14 minutes on a clean machine and gave the same numbers. The ROS 2 demo is not part of it.</p>
+      <p>The same <code>make</code> targets run in <a href="https://github.com/nikidimitrow/fpga-safety-monitor/actions/workflows/verify.yml" target="_blank" rel="noopener">GitHub Actions</a> on every push. On a clean machine they take about 14 minutes and give the same numbers. The ROS 2 demo is not part of it.</p>
       <p>The envelope is the only module that knows what the two numbers mean. Replace it and its property, and the same boundary guards something other than a wheeled machine.</p>
     </div>
   </div>
