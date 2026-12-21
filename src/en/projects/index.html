@@ -35,6 +35,30 @@ nav: projects
   </div>
 </section>
 
+<section class="section" aria-labelledby="ros2-fpga-safety-monitor">
+  <div class="container">
+    <article class="card case-study" id="ros2-fpga-safety-monitor">
+      <div class="card-tags">
+        <span class="tag tag-geo">ROS 2 · FPGA · Formal RTL</span>
+        <span class="status-badge status-published">Proved &amp; Simulated · Dec 2026</span>
+      </div>
+      <h2>Hardware Safety Boundary for ROS&nbsp;2 (Formally Verified FPGA Monitor)</h2>
+      <p><strong>Outcome:</strong> A small FPGA monitor between a ROS 2 Jazzy computer and the motor drives decides on every clock cycle whether the motors may have torque. With a node killed or frozen, torque was off within <strong><code>103 ms</code></strong> in <code>120/120</code> runs. It has not run on a board yet.</p>
+      <ul>
+        <li><strong>Proofs without a time bound:</strong> <code>10/10</code> rules proved in SymbiYosys with k-induction and PDR, at the timer values that go into the bitstream.</li>
+        <li><strong>Proofs that were tested:</strong> <code>16/16</code> deliberate design mistakes caught; a bounded check of the first 80 cycles misses <code>11</code> of them.</li>
+        <li><strong>Fault injection:</strong> Real ROS 2 nodes killed, frozen and hijacked on Fast DDS and CycloneDDS, plus stale buffers, bit flips and a stopped clock at the UART pin.</li>
+        <li><strong>Place and route:</strong> <code>3%</code> of a GateMate <code>CCGM1A1</code>, 21 MHz reached where 10 are needed.</li>
+      </ul>
+      <div class="card-footer">
+        <a href="/projects/ros2-fpga-safety-monitor/" class="btn btn-primary">Read Case Study →</a>
+        <a href="https://github.com/nikidimitrow/fpga-safety-monitor" target="_blank" rel="noopener" class="btn btn-secondary">Source on GitHub</a>
+        <a href="https://github.com/nikidimitrow/fpga-safety-monitor/actions/workflows/verify.yml" target="_blank" rel="noopener" class="btn-link">Proofs in CI →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="cra-devsecops">
   <div class="container">
     <article class="card case-study" id="cra-devsecops">
