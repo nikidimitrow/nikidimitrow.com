@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Hardware Safety Boundary for ROS 2 (FPGA Monitor, SymbiYosys) — Nikolay Dimitrow</title>
-  <meta name="description" content="A small FPGA monitor between a ROS 2 computer and the motor drives. Ten rules proved with SymbiYosys at the shipped timer values, and torque off within 103 ms in 120 of 120 runs with a killed or frozen node.">
+  <meta name="description" content="A small FPGA monitor between a ROS 2 computer and the motor drives. Eleven rules proved with SymbiYosys at the shipped timer values, and torque off within 105 ms in 120 of 120 runs with a killed or frozen node.">
   <link rel="canonical" href="https://nikidimitrow.com/projects/ros2-fpga-safety-monitor/">
   <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="A Hardware Safety Boundary for ROS 2 (FPGA Monitor, SymbiYosys)">
-  <meta property="og:description" content="A small FPGA monitor between a ROS 2 computer and the motor drives. Ten rules proved with SymbiYosys at the shipped timer values, and torque off within 103 ms in 120 of 120 runs with a killed or frozen node.">
+  <meta property="og:description" content="A small FPGA monitor between a ROS 2 computer and the motor drives. Eleven rules proved with SymbiYosys at the shipped timer values, and torque off within 105 ms in 120 of 120 runs with a killed or frozen node.">
   <meta property="og:url" content="https://nikidimitrow.com/projects/ros2-fpga-safety-monitor/">
   <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="A Hardware Safety Boundary for ROS 2 (FPGA Monitor, SymbiYosys)">
-  <meta name="twitter:description" content="A small FPGA monitor between a ROS 2 computer and the motor drives. Ten rules proved with SymbiYosys at the shipped timer values, and torque off within 103 ms in 120 of 120 runs with a killed or frozen node.">
+  <meta name="twitter:description" content="A small FPGA monitor between a ROS 2 computer and the motor drives. Eleven rules proved with SymbiYosys at the shipped timer values, and torque off within 105 ms in 120 of 120 runs with a killed or frozen node.">
   <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -64,7 +64,7 @@
     <p class="eyebrow">Case Study · ROS 2 · FPGA · Formal Verification</p>
     <h1>A Hardware Safety Boundary for ROS&nbsp;2: Deterministic FPGA Monitor, Proved with SymbiYosys</h1>
     <div class="post-meta mt-2">
-      <span>Published: 2026-12-21</span>
+      <span>Published: 2026-12-21 · Updated: 2026-12-29</span>
       <span>Stack: SystemVerilog · SymbiYosys · cocotb · ROS 2 Jazzy</span>
       <span>License: <code>Apache-2.0</code></span>
       <span class="status-badge status-published">Proved &amp; simulated · No board run yet</span>
@@ -88,14 +88,14 @@
             <tr><th>Check</th><th>Result</th></tr>
           </thead>
           <tbody>
-            <tr><td>ROS 2 node killed or frozen</td><td><strong>Torque off within 103 ms, 120 times out of 120</strong></td></tr>
-            <tr><td>Rules proved, with no bound on time</td><td><strong>10 of 10</strong></td></tr>
-            <tr><td>Deliberate mistakes in the design</td><td><strong>16 of 16 caught</strong></td></tr>
+            <tr><td>ROS 2 node killed or frozen</td><td><strong>Torque off within 105 ms, 120 times out of 120</strong></td></tr>
+            <tr><td>Rules proved, with no bound on time</td><td><strong>11 of 11</strong></td></tr>
+            <tr><td>Deliberate mistakes in the design</td><td><strong>18 of 18 caught</strong></td></tr>
             <tr><td>Size on a GateMate <code>CCGM1A1</code></td><td><strong>3% of the logic</strong>, 21 MHz reached where 10 are needed</td></tr>
           </tbody>
         </table>
       </div>
-      <p>All of this is simulation, proof and place-and-route. It has not run on a board yet.</p>
+      <p>All of this is simulation, proof and place-and-route. A bitstream and a <a href="https://github.com/nikidimitrow/fpga-safety-monitor/tree/develop/board" target="_blank" rel="noopener">check script</a> for the Olimex GateMateA1-EVB are ready. Nothing has been measured on it yet.</p>
     </div>
   </div>
 </section>
@@ -325,7 +325,7 @@
     </figure>
 
     <div class="post-body">
-      <p>An open E-stop loop also leads from Ready back to Tripped. All registers at zero is the tripped state, so an FPGA that powers up with cleared registers starts safe even without a reset.</p>
+      <p>Ready does not wait forever. An open E-stop loop leads back to Tripped, and so do five seconds without a start. All registers at zero is the tripped state, so an FPGA that powers up with cleared registers starts safe even without a reset.</p>
       <ul>
         <li><strong>Envelope.</strong> Three limits: speed, yaw rate and their product. 1.8 m/s is legal and 1.2 rad/s is legal, but together they pull 2.16 m/s² sideways, over the limit of 1.5.</li>
         <li><strong>Reset on release.</strong> The button must be seen up, held for 50 ms and let go, all after the trip. EN ISO 13849-1 <a href="https://engineer.plcnext.help/latest/safetyrequirements_RESET.htm" target="_blank" rel="noopener">asks for the falling edge</a>, and a button that is taped down never completes the sequence.</li>
@@ -362,34 +362,35 @@ end</code></pre>
             <tr><th>Rule</th><th>For every input, in every cycle</th></tr>
           </thead>
           <tbody>
-            <tr><td>P1</td><td>An open E-stop loop kills the output with no clock edge involved, and the trip is latched three edges later</td></tr>
+            <tr><td>P1</td><td>An open E-stop loop kills the output with no clock edge involved. The trip is latched at the third edge, unless the loop has closed again before the first</td></tr>
             <tr><td>P2</td><td>Torque implies a fresh, valid frame within the last 1,000,000 cycles</td></tr>
             <tr><td>P3</td><td>The command on the output passed the envelope; a fresh one that fails removes torque on the next edge</td></tr>
             <tr><td>P4</td><td>After any loss of torque, only the reset button re-arms</td></tr>
             <tr><td>P5</td><td>Torque returns only on a command for zero speed</td></tr>
             <tr><td>P6&nbsp;to&nbsp;P8</td><td>Good commands pass on the next edge, the pump keeps switching, and the fault code names the first cause</td></tr>
-            <tr><td>P0</td><td>A reported frame is the last ten bytes on the wire, and a clean one that follows silence or another good frame is never missed</td></tr>
+            <tr><td>P9</td><td>A reset that no start follows within five seconds expires, and the button is needed again</td></tr>
+            <tr><td>P0</td><td>A reported frame is the last ten bytes on the wire. A clean one is missed only if a false start, <code>A5 51</code>, lies in the nine bytes before it, and never after silence or another good frame</td></tr>
             <tr><td>E1</td><td>The envelope equals three integer inequalities, for all 2³² inputs</td></tr>
           </tbody>
         </table>
       </div>
-      <p>P1 to P5 are the safety rules. A monitor that never enables the motors satisfies all five, which is why P6 to P8 exist. The proofs use the timer values that go into the bitstream and take about two minutes on two cores.</p>
+      <p>P1 to P5 and P9 are the safety rules. A monitor that never enables the motors satisfies all six, which is why P6 to P8 exist. The proofs use the timer values that go into the bitstream and take about four minutes on two cores.</p>
       <p><strong>Bounded checks mislead here.</strong> The reset button must be held for 500,000 cycles, and the watchdog runs for 1,000,000. A check of the first 80 cycles never gets past the button. Shorter timers make everything fit, but then the real values are never checked. Induction has no such limit: it shows that if the rules hold in one cycle they hold in the next, however late that cycle is.</p>
-      <p>The design was then broken on purpose in 16 plausible ways:</p>
+      <p>The design was then broken on purpose in 18 plausible ways:</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Check</th><th>Mistakes missed, of 16</th></tr>
+            <tr><th>Check</th><th>Mistakes missed, of 18</th></tr>
           </thead>
           <tbody>
-            <tr><td>First 80 cycles, real timers</td><td>11</td></tr>
+            <tr><td>First 80 cycles, real timers</td><td>12</td></tr>
             <tr><td>First 60 cycles, timers cut to a few cycles</td><td>1</td></tr>
             <tr><td>Induction, real timers</td><td><strong>0</strong></td></tr>
           </tbody>
         </table>
       </div>
       <p>The one that slips past the short timers is a watchdog counter that is only 16 bits wide. With a limit of 24 cycles it works. With the real limit of 999,999 it never gets there: torque is still on three seconds after the link goes silent. Verilator’s lint, with every warning on, does not object.</p>
-      <p><strong>The properties were tested too.</strong> 264 random faults in the netlist went through the same proofs, and 243 were rejected. The other 21 change nothing that matters: 16 are proved equivalent by a second tool, and five touch a stored value that is overwritten before it is used. An early version of the property file let 33 of 160 faults in the core through. It accepted monitors that never drive, and it judged the reset button by a signal taken from the design it was checking.</p>
+      <p><strong>The properties were tested too.</strong> 264 random faults in the netlist went through the same proofs, and 246 were rejected. The other 18 change nothing that matters: 16 are proved equivalent by a second tool, and two touch a stored value that is overwritten before it is used. An early version of the property file let 33 of 160 faults in the core through. It accepted monitors that never drive, and it judged the reset button by a signal taken from the design it was checking.</p>
 
       <h3>Breaking it on purpose</h3>
       <p>First at the UART pin in simulation, with the shipped timers, next to a plain heartbeat watchdog that listens to the same wire:</p>
@@ -415,17 +416,17 @@ end</code></pre>
             <tr><th>What happened to ROS 2</th><th>What the motors did</th></tr>
           </thead>
           <tbody>
-            <tr><td>Planner killed with <code>kill -9</code></td><td>Torque off after 81 to 100 ms, 20 of 20</td></tr>
-            <tr><td>Planner frozen with <code>SIGSTOP</code></td><td>Torque off after 82 to 101 ms, 20 of 20</td></tr>
-            <tr><td>Bridge killed with <code>kill -9</code></td><td>Torque off after 81 to 99 ms, 20 of 20</td></tr>
+            <tr><td>Planner killed with <code>kill -9</code></td><td>Torque off after 81.6 to 104.2 ms, 20 of 20</td></tr>
+            <tr><td>Planner frozen with <code>SIGSTOP</code></td><td>Torque off after 82.4 to 101.4 ms, 20 of 20</td></tr>
+            <tr><td>Bridge killed with <code>kill -9</code></td><td>Torque off after 83.1 to 101.8 ms, 20 of 20</td></tr>
             <tr><td>Planner killed, bridge counts its own frames</td><td>Still driving after 5 s, 20 of 20</td></tr>
-            <tr><td>Rogue node sends the illegal curve</td><td>Torque off after 1.5 to 3.7 ms, 20 of 20</td></tr>
+            <tr><td>Rogue node sends the illegal curve</td><td>Torque off after 1.5 to 3.0 ms, 20 of 20</td></tr>
             <tr><td>Rogue node sends legal speeds</td><td>Command executed, 19 of 20</td></tr>
           </tbody>
         </table>
       </div>
       <p>The fourth row is a broken contract, and the last one is the limit of any envelope. Both are listed because the monitor cannot fix them.</p>
-      <p>In the one run where the legal command was not executed, the machine had already stopped. No new command had arrived for more than 100 ms around the time the extra node started, so the watchdog tripped. The same happened in one other run. These runs used the default middleware; on CycloneDDS the same six tests gave the same picture, up to 102 ms, without the unplanned trips. One small cloud machine says little about either, but it shows why the timer sits outside Linux.</p>
+      <p>In the one run where the legal command was not executed, the machine had already stopped. No new command had arrived for more than 100 ms around the time the extra node started, so the watchdog tripped. Across those 20 runs it tripped four times without an injected fault, and one run of the illegal curve had to be started again. These runs used the default middleware; on CycloneDDS the same six tests gave the same picture, up to 104 ms, without the unplanned trips. One small cloud machine says little about either, but it shows why the timer sits outside Linux.</p>
     </div>
   </div>
 </section>
@@ -439,9 +440,10 @@ cd fpga-safety-monitor
 tools/setup.sh
 micromamba activate fpga-safety-monitor
 make all</code></pre>
-      <p>Every tool is open source. <code>make all</code> runs the proofs, the 16 broken variants, the fault injection and place-and-route in about 12 minutes on two cores. <code>make demo</code> repeats the ROS 2 part and needs Jazzy. The raw output behind every number here is in <a href="https://github.com/nikidimitrow/fpga-safety-monitor/tree/develop/results" target="_blank" rel="noopener"><code>results/</code></a>.</p>
-      <p>The same <code>make</code> targets run in <a href="https://github.com/nikidimitrow/fpga-safety-monitor/actions/workflows/verify.yml" target="_blank" rel="noopener">GitHub Actions</a> on every push. On a clean machine they take about 14 minutes and give the same numbers. The ROS 2 demo is not part of it.</p>
+      <p>Every tool is open source. <code>make all</code> runs the proofs, the broken variants, the fault injection, place-and-route and the test bench described below in about half an hour on two cores. <code>make demo</code> repeats the ROS 2 part and needs Jazzy. The raw output behind every number here is in <a href="https://github.com/nikidimitrow/fpga-safety-monitor/tree/develop/results" target="_blank" rel="noopener"><code>results/</code></a>.</p>
+      <p>The same <code>make</code> targets run in <a href="https://github.com/nikidimitrow/fpga-safety-monitor/actions/workflows/verify.yml" target="_blank" rel="noopener">GitHub Actions</a> on every push. On a clean machine they take 18 to 28 minutes and give the same numbers. The ROS 2 demo is not part of it.</p>
       <p>The envelope is the only module that knows what the two numbers mean. Replace it and its property, and the same boundary guards something other than a wheeled machine.</p>
+      <p>The repository also turns the same FPGA board into a test bench that cuts the power of another computer at a chosen microsecond. That one has <a href="/projects/a-thousand-power-cuts/">a story of its own</a>.</p>
     </div>
   </div>
 </section>
@@ -479,9 +481,11 @@ make all</code></pre>
       <h3>What the proof does not cover</h3>
       <ul>
         <li><strong>One FPGA is one channel.</strong> An upset or a broken pin inside it is outside the proof. The charge pump covers a stopped clock and a stuck output, nothing more. A safety-rated version needs a second channel or diagnostics.</li>
-        <li><strong>The proof is about the RTL.</strong> The tools that turn it into a bitstream are not qualified, and nothing here has run on a board yet.</li>
+        <li><strong>The proof is about the RTL.</strong> The tools that turn it into a bitstream are not qualified, and nothing here has been measured on a board yet.</li>
         <li><strong>Torque off is not a brake.</strong> The motor <a href="https://product-help.schneider-electric.com/Machine%20Expert/V2.2/es/Lx32seSM/Lx32seSM/D-SE-0077581.html" target="_blank" rel="noopener">coasts, subject to inertia and gravity</a>, so on a slope the machine rolls. It needs a spring-applied brake that is released by the same signal.</li>
         <li><strong>Stopping takes time.</strong> At 2 m/s the 100 ms watchdog alone is 20 cm of travel before the machine starts to slow down.</li>
+        <li><strong>A clock that stops and comes back is not a trip.</strong> While it stands still there is no torque. Then the monitor goes on where it was, without the button: after half a second without a clock the pump ran for another 90 ms until the watchdog tripped.</li>
+        <li><strong>The link to the drives is not finished.</strong> Speed and yaw rate leave on 32 parallel pins with no strobe and no checksum, so a drive could read half of one command and half of the next.</li>
         <li><strong>It checks the command, not the motion.</strong> If a drive disobeys, the monitor does not know. Encoder feedback through the same envelope is the next step.</li>
         <li><strong>Legal is not the same as right.</strong> A command inside the envelope can still drive into a wall. Obstacle detection is a different safety function.</li>
         <li><strong>The limits are examples.</strong> Real ones come out of the hazard analysis of a real machine.</li>
