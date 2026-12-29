@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>This Website Was Wrong About Grids — Nikolay Dimitrow</title>
+  <meta name="description" content="I wrote that a model would beat an even grid. Then I tested it on 240 simulated fields and two real maps. What went wrong, and the plain rule that works.">
+  <link rel="canonical" href="https://nikidimitrow.com/projects/where-to-measure-next/">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="This Website Was Wrong About Grids">
+  <meta property="og:description" content="I wrote that a model would beat an even grid. Then I tested it on 240 simulated fields and two real maps. What went wrong, and the plain rule that works.">
+  <meta property="og:url" content="https://nikidimitrow.com/projects/where-to-measure-next/">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="This Website Was Wrong About Grids">
+  <meta name="twitter:description" content="I wrote that a model would beat an even grid. Then I tested it on 240 simulated fields and two real maps. What went wrong, and the plain rule that works.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Nikolay Dimitrow logo" class="brand-logo">
+        </picture>
+        <span class="brand-text">
+          <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
+          <span class="brand-subtitle">Edge &amp; Scientific ML · Rust · Systems</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects/" aria-current="page">Projects</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <a href="/assets/cv/Nikolay_Dimitrow_CV.pdf" class="nav-cta">Download CV (PDF)</a>
+          <button type="button" class="theme-toggle" aria-label="Theme: auto" title="Theme: auto" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Auto</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Article · Where to measure next</p>
+    <h1>This website was wrong about grids</h1>
+    <div class="post-meta mt-2">
+      <span>Published: 2026-12-29</span>
+      <span>6 minutes, plus a game</span>
+      <span class="status-badge status-published">Simulated &amp; replayed · No field survey yet</span>
+    </div>
+    <div class="hero-actions" style="margin-bottom:0;">
+      <a href="https://github.com/nikidimitrow/adaptive-gravity-survey" target="_blank" rel="noopener" class="btn btn-primary">Source on GitHub →</a>
+      <a href="https://huggingface.co/datasets/nikidimitrow/adaptive-gravity-survey" target="_blank" rel="noopener" class="btn btn-secondary">Data on Hugging Face</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="post-body">
+      <p>Until 9 December this website said that drilling for ore on a regular grid “wastes metres in low-information zones”. A model would place the holes better, it said, and it even named a rule for the model to follow: Upper Confidence Bound. It also said “no measured results yet”. That part was accurate.</p>
+      <p>On 28 December I had some. Geophysicists call any buried lump a body, which lets me say that I buried two bodies, a large one and a small one, in each of 240 simulated fields. Every method got 49 measurements per field to find them.</p>
+      <p>Points on an even grid found the small body in <strong>187</strong> fields. Points thrown at random found it in <strong>124</strong>. The rule from this website found it in <strong>11</strong>.</p>
+      <p>The old page is gone. It left with a redesign, before I had tested a word of it. The claim still deserves a correction, so here it is.</p>
+
+      <h2>Where next?</h2>
+      <p>Every measurement costs something. In a field it is the walk. Under an electron microscope it is the time the beam has to sit on one point. I have measured on the microscope at the University of Mining and Geology in Sofia, and curiosity did the rest: where should the next point go?</p>
+      <p>Measuring everywhere is not an answer. There is a <a href="https://doi.org/10.18434/mds2-2471" target="_blank" rel="noopener">public map of a platinum ore</a>, made at NIST, the US standards institute. It has 262,144 points and took 1.3 hours, which leaves about 650 X-ray counts for each point. That is enough to tell many minerals apart. To see something ten times fainter you need a hundred times the counts, and the same map would take more than five days.</p>
+      <p>So you have to choose, and it is tempting to let a model do the choosing.</p>
+
+      <h2 id="game">You first</h2>
+      <p>Below is a square of ground, two kilometres on a side, with a large body and a small one somewhere under it. Tap to measure. You get the extra pull of gravity at that point, in microgals. One microgal is about a billionth of the gravity that keeps you in your chair. Above 50, there is something down there. You have 16 points.</p>
+    </div>
+
+    <figure class="survey" id="survey" hidden>
+      <div class="survey-grid">
+        <svg class="survey-board" data-survey="board" viewBox="0 0 1000 1000" role="application" tabindex="0" aria-label="A square of ground, two kilometres on a side. The arrow keys move the point, Enter measures."></svg>
+        <div>
+          <p class="survey-title" data-survey="title"></p>
+          <p class="survey-status" data-survey="status" aria-live="polite"></p>
+          <div data-survey="result" hidden>
+            <div class="filter-bar" role="group" aria-label="Whose points to show">
+              <button type="button" class="chip" data-show="you" aria-pressed="true">Your points</button>
+              <button type="button" class="chip" data-show="grid" aria-pressed="false">Even grid</button>
+              <button type="button" class="chip" data-show="model" aria-pressed="false">Model</button>
+            </div>
+            <table class="survey-table">
+              <thead><tr><th scope="col">16 points</th><th scope="col">Overlap</th><th scope="col">Small body</th></tr></thead>
+              <tbody>
+                <tr><td>You</td><td data-survey="you-overlap"></td><td data-survey="you-small"></td></tr>
+                <tr><td>Even grid</td><td data-survey="grid-overlap"></td><td data-survey="grid-small"></td></tr>
+                <tr><td>Model</td><td data-survey="model-overlap"></td><td data-survey="model-small"></td></tr>
+              </tbody>
+            </table>
+            <p class="survey-key">Solid line: the true edge, where the pull passes 50. Dashed: the edge on the map drawn from these points. Overlap: how much of the two areas is shared, 1 is perfect.</p>
+            <p class="survey-key" data-survey="tally"></p>
+          </div>
+          <button type="button" class="btn btn-primary survey-action" data-survey="action"></button>
+        </div>
+      </div>
+      <figcaption>These are the first twelve test fields of the benchmark, with the same noise and the same way of drawing the map. With 16 points an even grid finds the small body in 71 of all 240 fields, the model in 18.</figcaption>
+    </figure>
+    <noscript><p class="empty-note mt-2">The game needs JavaScript. The rest of the article does not.</p></noscript>
+
+    <div class="post-body mt-2">
+      <p>If your map overlapped the truth nicely and the small body was not on it, you have met the problem this article is about.</p>
+
+      <h2>The clever one</h2>
+      <p>The model is a Gaussian process. Geologists know it as <a href="https://en.wikipedia.org/wiki/Kriging" target="_blank" rel="noopener">kriging</a>, after Danie Krige, who was estimating gold in South African mines in the 1950s. From a few readings it draws the whole map, and for every spot it also says how sure it is. That is the tempting part: it knows where it is unsure, so let it choose.</p>
+      <p>Upper Confidence Bound goes where the reading could be highest. It climbs the first hill it meets and stays there. In four choices out of five it wanted to measure a point it had already measured. The small body was the higher hill in all 240 fields. The rule found that out 11 times.</p>
+      <p>So I gave the model a rule that fits the job better: go where it is least clear whether the ground is above or below 50. That one draws a lovely outline of the large body. It found the small one in <strong>33</strong> fields.</p>
+      <p>The trouble is that it learns about the ground from points it chose itself. It meets the large body, follows the edge, and soon nearly everything it has seen belongs to one big smooth thing. It concludes that the ground changes slowly, over some 870 metres. A body 65 metres wide has no place in that picture, so the model is sure that nothing lies between its distant points, and never goes to look. It is the tourist who never leaves the main square and reports that the city is made of cafés.</p>
+    </div>
+
+    <figure class="sv-panels">
+      <div class="sv-row">
+        <div>
+          <p class="sv-head"><strong>Even grid</strong> <span>Finds the small one. Score 0.84</span></p>
+          <svg viewBox="0 0 1000 1000" class="sv-panel" role="img" aria-label="Even grid of 49 points. One of them lies on the small body at the left edge.">
+          <mask id="field-17" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><image x="-10" y="-10" width="1020" height="1020" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAAzCAQAAACQqPihAAADdElEQVR42p2YS7PTMAxGj1y1d5g7sGHBki3//y+xYJgBNjwu0Nhi4bdjt6H1JGmSRqefJMtqxc6ML2H2ml9dvaw/1QPG/g/QPmMzjBwGyBEFLUwXD8oDmmQBlIyRmwblQZd1TruFeEST3XLaPYQ8rqQ6bTQkD7vQ5rmmN8w+omfUItVpcgch/wGziRbpU0AOw/bnNlUj+Z0uTctdN66g1qkRwHRq+jHUAgGI3kXI4QhZ5zRpjqZTY/Oz25qsi4t0R9E7xlfAfQrIFGtjpsmB/ZEYzYDoYYQsIxXPbapF4judmLl3viqqts4/vWNYlkAWoIorWqqaGUhuQOdVYK7I8rxZK1gj91Uga8lb13Lccs2IGT+zCvoYLdPp95QBIzvsfN7YLj6Dmn0e9ZgRymx2YAmU9x1GBjf0cWmPc0XWYeK+pkRaCBxuEdLWvAzAWaa1EGtggHLC4YaPzhFzRfXJERFap505cUIwPIHQNQ11uCmsVWM7iKsw5cITZxwbV65sBRRNuQ7jpqDqhVAQ+VqEBeUVb3iN44Xv/AK29EivZNxmGMMRMAJCgAQJcfV85h3vufCJj2zJcTXXqmlXjhnUrpXVURkS9/GKU554yweega98x+FKdLKjxtE6r6qJOkK5kxMg4AhK4MoPAn/KDWkSoBo/dccWk6OQh2/uRJAoL3zGOPONH1yb8jdCTgkRt+o4isMiIiD4oQyJ8sIXfuL4ywvXlCNt6DOkHRmeK7MVhMMPxShVgd94fiMEPL6ZUhVUzWvaIiq7rSrxTcXbSvYZolwJbOVb2W5aVj1aRguKT3k8nq2LV01zU3zK9HEpmEHOacugjAkJ0tbHrMQwnKaJJF3u7PVUUBya9MRMCni2pC9DQpochmGaLjBp1V2XABly4VIUuaTG47kmSM06KzVBdFhWmVTmDKugM5ekJ6qJDquQUwK5PF11aLHHpc112ZZBT1ySHkmRuZbFJKR0qBUj5B56bEllKJ1tfM5FUcVsuILY0lfy6dnQ/8S1qaIRpA2oYhxCIKApEdplgxyb2Y9Z2S3TboDlJDA8YEVHLbBNFdc73fwa5tLMIUH6pWLogtziTx1u9DrrLkFW/bUe+ivByrweWwtWvcwc03Tv3UdHw6FbWSSlQB2W9tb1SaYLHfueKzR1eEuFJtZCz8aWZosvs98a9fwDfia+OFs8yoQAAAAASUVORK5CYII="/></mask>
+          <rect width="1000" height="1000" class="sv-ground"/><rect width="1000" height="1000" class="sv-shade" mask="url(#field-17)"/>
+          <path d="M973.1 1000L975 987.5L976.5 975L977.6 960L978 945L978 930L977.2 915L975.8 900L974.5 890L972 875L970 864.8L966.5 850L963.8 840L960 828L955.5 815L951.5 805L947.2 795L942.6 785L937.6 775L932.2 765L926.3 755L920 745L915 737.6L909.6 730L902 720L895 711.4L889.5 705L880.3 695L875 689.5L865.1 680L859.6 675L850 666.8L841.5 660L835 655L825 647.9L815 641.2L805 635.1L796 630L786.6 625L776.5 620L765.5 615L755 610.6L745 606.8L735 603.4L724.1 600L710 596.1L700 593.8L685 590.9L675 589.2L660 587.4L645 586.1L630 585.5L615 585.5L600 586.1L585 587.3L570 589.2L560 590.8L545 593.8L535 596.1L520.7 600L510 603.3L500 606.8L490 610.5L479.1 615L468.1 620L457.9 625L448.4 630L439.6 635L430 640.9L420 647.4L410 654.4L402.5 660L395 666L385 674.4L378.7 680L370 688.2L363.3 695L355 703.9L349.6 710L341.4 720L335 728.2L330 735.1L323.2 745L316.9 755L311.1 765L305.7 775L300.7 785L296.1 795L291.9 805L288.1 815L284.7 825L280.1 840L277.5 850L275 861L272.2 875L270 890L268.8 900L267.6 915L267 930L267 945L267.6 960L268.9 975L270 985L272.2 1000M0 685.1L8.3 695L15 700.8L25 707.1L35 711.2L50 714.3L65 714.1L80 710.5L90 706L98.8 700L105 694.5L112.7 685L118.2 675L121.7 665L123.7 650L122.4 635L119.5 625L114.8 615L108 605L100 596.8L90.7 590L80.6 585L70 581.6L55 580.1L40 581.7L29.8 585L19.8 590L10 597.2L2.6 605L0 608.6" class="sv-true"/><path d="M959.5 1000L960 998.8L967.4 980L972.8 960L975.6 940L976 920L974.2 900L970.3 880L964.5 860L960 847.9L957.3 840L949.4 820L940.2 800L940 799.6L931.1 780L921 760L920 758.1L910.3 740L900 723.6L897.5 720L882.3 700L880 697.2L862.4 680L860 677.9L840 663.5L833.3 660L820 652.9L800 645.2L780.4 640L780 639.9L760 635.2L740 632L720 629.9L700 628.5L680 627.6L660 627L640 626.2L620 625.2L600 624L580 622.5L560 620.9L550.1 620L540 618.9L520 617L500 615.8L480 616.1L460 618.8L456.2 620L440 624.8L420 635.8L415.1 640L400 652.6L393.8 660L380 675.9L377.1 680L362.1 700L360 702.5L346.9 720L340 728.5L330.6 740L320 753.1L314 760L300 778.5L298.8 780L286.4 800L280 816.1L278.5 820L273.6 840L270.8 860L269.1 880L268.1 900L267.6 920L267.9 940L269.2 960L272.1 980L277.6 1000M0 778.4L20 775.7L40 772.8L60 769.7L80 766.8L100 763.7L119.5 760L120 759.9L140 755.1L160 746.9L170.4 740L180 729.7L186.6 720L193.3 700L195.8 680L196.3 660L195.7 640L193.7 620L189.9 600L182.6 580L180 575.4L169.8 560L160 550.9L142.3 540L140 538.9L120 531.4L100 526.5L80 523L61.1 520L60 519.8L40 516L20 512.5L0 509.4" class="sv-map"/>
+          <path d="M60.5 917.5h22v22h-22zM60.5 774.7h22v22h-22zM60.5 631.9h22v22h-22zM60.5 489h22v22h-22zM60.5 346.1h22v22h-22zM60.5 203.3h22v22h-22zM60.5 60.5h22v22h-22zM203.3 60.5h22v22h-22zM203.3 203.3h22v22h-22zM203.3 346.1h22v22h-22zM203.3 489h22v22h-22zM203.3 631.9h22v22h-22zM203.3 774.7h22v22h-22zM203.3 917.5h22v22h-22zM346.1 917.5h22v22h-22zM346.1 774.7h22v22h-22zM346.1 631.9h22v22h-22zM346.1 489h22v22h-22zM346.1 346.1h22v22h-22zM346.1 203.3h22v22h-22zM346.1 60.5h22v22h-22zM489 60.5h22v22h-22zM489 203.3h22v22h-22zM489 346.1h22v22h-22zM489 489h22v22h-22zM489 631.9h22v22h-22zM489 774.7h22v22h-22zM489 917.5h22v22h-22zM631.9 917.5h22v22h-22zM631.9 774.7h22v22h-22zM631.9 631.9h22v22h-22zM631.9 489h22v22h-22zM631.9 346.1h22v22h-22zM631.9 203.3h22v22h-22zM631.9 60.5h22v22h-22zM774.7 60.5h22v22h-22zM774.7 203.3h22v22h-22zM774.7 346.1h22v22h-22zM774.7 489h22v22h-22zM774.7 631.9h22v22h-22zM774.7 774.7h22v22h-22zM774.7 917.5h22v22h-22zM917.5 917.5h22v22h-22zM917.5 774.7h22v22h-22zM917.5 631.9h22v22h-22zM917.5 489h22v22h-22zM917.5 346.1h22v22h-22zM917.5 203.3h22v22h-22zM917.5 60.5h22v22h-22z" class="sv-square"/>
+          </svg>
+        </div>
+        <div>
+          <p class="sv-head"><strong>Model</strong> <span>Walks past it. Score 0.92</span></p>
+          <svg viewBox="0 0 1000 1000" class="sv-panel" role="img" aria-label="49 points chosen by the model. Most of them crowd along the edge of the large body, none is on the small one.">
+          <rect width="1000" height="1000" class="sv-ground"/><rect width="1000" height="1000" class="sv-shade" mask="url(#field-17)"/>
+          <path d="M973.1 1000L975 987.5L976.5 975L977.6 960L978 945L978 930L977.2 915L975.8 900L974.5 890L972 875L970 864.8L966.5 850L963.8 840L960 828L955.5 815L951.5 805L947.2 795L942.6 785L937.6 775L932.2 765L926.3 755L920 745L915 737.6L909.6 730L902 720L895 711.4L889.5 705L880.3 695L875 689.5L865.1 680L859.6 675L850 666.8L841.5 660L835 655L825 647.9L815 641.2L805 635.1L796 630L786.6 625L776.5 620L765.5 615L755 610.6L745 606.8L735 603.4L724.1 600L710 596.1L700 593.8L685 590.9L675 589.2L660 587.4L645 586.1L630 585.5L615 585.5L600 586.1L585 587.3L570 589.2L560 590.8L545 593.8L535 596.1L520.7 600L510 603.3L500 606.8L490 610.5L479.1 615L468.1 620L457.9 625L448.4 630L439.6 635L430 640.9L420 647.4L410 654.4L402.5 660L395 666L385 674.4L378.7 680L370 688.2L363.3 695L355 703.9L349.6 710L341.4 720L335 728.2L330 735.1L323.2 745L316.9 755L311.1 765L305.7 775L300.7 785L296.1 795L291.9 805L288.1 815L284.7 825L280.1 840L277.5 850L275 861L272.2 875L270 890L268.8 900L267.6 915L267 930L267 945L267.6 960L268.9 975L270 985L272.2 1000M0 685.1L8.3 695L15 700.8L25 707.1L35 711.2L50 714.3L65 714.1L80 710.5L90 706L98.8 700L105 694.5L112.7 685L118.2 675L121.7 665L123.7 650L122.4 635L119.5 625L114.8 615L108 605L100 596.8L90.7 590L80.6 585L70 581.6L55 580.1L40 581.7L29.8 585L19.8 590L10 597.2L2.6 605L0 608.6" class="sv-true"/><path d="M996.8 1000L994.8 980L992.9 960L991.1 940L989.4 920L987.1 900L984.1 880L980 861.4L979.7 860L974 840L966.1 820L960 807.5L956.4 800L945 780L940 772L932.5 760L920 741.6L918.9 740L904.8 720L900 713.6L889.2 700L880 689.3L871.1 680L860 669.4L848.8 660L840 653.2L820 640.4L819.4 640L800 629.6L780 621.1L776.8 620L760 614L740 608.1L720 603.2L704.2 600L700 599.1L680 595.5L660 592.6L640 590.6L620 589.5L600 589.5L580 590.6L560 593.3L540 597.7L532.6 600L520 603.8L500 611.6L482.9 620L480 621.3L460 632L446.8 640L440 644L420 657.2L416.2 660L400 672L390.4 680L380 689L368.6 700L360 708.9L349.9 720L340 731.6L333.1 740L320 757.5L318.1 760L304.6 780L300 787.8L292.7 800L282.6 820L280 826.2L273.9 840L266.9 860L261.7 880L260 888.5L257.6 900L254.5 920L252.4 940L251.1 960L250.1 980L249.3 1000" class="sv-map"/>
+          <path d="M448 300a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM828 720a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM708 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM88 840a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM628 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM388 620a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 760a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM108 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM-12 400a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM368 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM628 600a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM248 800a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 340a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM208 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 820a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM788 640a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM468 640a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM248 920a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM348 720a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 840a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM228 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM508 620a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM648 600a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM928 760a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM368 720a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM848 680a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 860a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM148 200a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM768 620a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 960a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM268 840a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM528 600a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM668 580a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM868 680a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM968 860a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM288 800a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM968 880a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM248 880a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM588 580a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM888 700a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM708 600a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM848 660a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM908 720a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM948 800a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM328 740a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM368 700a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z" class="sv-chosen"/>
+          </svg>
+        </div>
+        <div>
+          <p class="sv-head"><strong>Half and half</strong> <span>Finds it. Score 0.90</span></p>
+          <svg viewBox="0 0 1000 1000" class="sv-panel" role="img" aria-label="25 points on a grid and 24 chosen by the model. Both bodies have points on them.">
+          <rect width="1000" height="1000" class="sv-ground"/><rect width="1000" height="1000" class="sv-shade" mask="url(#field-17)"/>
+          <path d="M973.1 1000L975 987.5L976.5 975L977.6 960L978 945L978 930L977.2 915L975.8 900L974.5 890L972 875L970 864.8L966.5 850L963.8 840L960 828L955.5 815L951.5 805L947.2 795L942.6 785L937.6 775L932.2 765L926.3 755L920 745L915 737.6L909.6 730L902 720L895 711.4L889.5 705L880.3 695L875 689.5L865.1 680L859.6 675L850 666.8L841.5 660L835 655L825 647.9L815 641.2L805 635.1L796 630L786.6 625L776.5 620L765.5 615L755 610.6L745 606.8L735 603.4L724.1 600L710 596.1L700 593.8L685 590.9L675 589.2L660 587.4L645 586.1L630 585.5L615 585.5L600 586.1L585 587.3L570 589.2L560 590.8L545 593.8L535 596.1L520.7 600L510 603.3L500 606.8L490 610.5L479.1 615L468.1 620L457.9 625L448.4 630L439.6 635L430 640.9L420 647.4L410 654.4L402.5 660L395 666L385 674.4L378.7 680L370 688.2L363.3 695L355 703.9L349.6 710L341.4 720L335 728.2L330 735.1L323.2 745L316.9 755L311.1 765L305.7 775L300.7 785L296.1 795L291.9 805L288.1 815L284.7 825L280.1 840L277.5 850L275 861L272.2 875L270 890L268.8 900L267.6 915L267 930L267 945L267.6 960L268.9 975L270 985L272.2 1000M0 685.1L8.3 695L15 700.8L25 707.1L35 711.2L50 714.3L65 714.1L80 710.5L90 706L98.8 700L105 694.5L112.7 685L118.2 675L121.7 665L123.7 650L122.4 635L119.5 625L114.8 615L108 605L100 596.8L90.7 590L80.6 585L70 581.6L55 580.1L40 581.7L29.8 585L19.8 590L10 597.2L2.6 605L0 608.6" class="sv-true"/><path d="M968.9 1000L975.2 980L979.3 960L980 955.6L982.6 940L985.6 920L988 900L988.8 880L985.6 860L980 848.5L974 840L960 827.9L948.7 820L940 813.6L922 800L920 797.2L907.5 780L905 760L909.6 740L915 720L914 700L900.6 680L900 679.5L880 669.3L862 660L860 659L840 644.2L835.9 640L820 624.5L814.9 620L800 610L780 602.3L768.2 600L760 598.5L740 596L720 593.1L700 589.4L680 584.2L666.8 580L660 577.6L640 570.7L620 565.4L600 563L580 564.4L560 569.5L540 578.3L536.9 580L520 590L504.5 600L500 602.8L480 614.9L471.1 620L460 625.8L440 635.4L430.4 640L420 644.9L400 655.6L393.6 660L380 670.5L369.8 680L360 690.1L350.8 700L340 711.1L331.9 720L320 731.6L312.7 740L300 753.1L294.2 760L280 776.7L277.2 780L262.9 800L260 806L252.3 820L247.3 840L247.7 860L249.7 880L249.7 900L246.9 920L243.5 940L241.2 960L241.6 980L245.6 1000M0 720.2L20 732.8L40 732.7L60 725.6L67.8 720L80 714.1L99 700L100 699.4L120 683.5L123.9 680L139.3 660L140 658.4L148.5 640L152 620L152.2 600L149.2 580L140.4 560L140 559.4L121.8 540L120 538.5L100 528.9L80 525.7L60 528.1L40 539.1L39.1 540L22.4 560L20 563.6L12.4 580L5.8 600L0.5 620L0 621.9" class="sv-map"/>
+          <path d="M89 889h22v22h-22zM89 689h22v22h-22zM89 489h22v22h-22zM89 289h22v22h-22zM89 89h22v22h-22zM289 89h22v22h-22zM289 289h22v22h-22zM289 489h22v22h-22zM289 689h22v22h-22zM289 889h22v22h-22zM489 889h22v22h-22zM489 689h22v22h-22zM489 489h22v22h-22zM489 289h22v22h-22zM489 89h22v22h-22zM689 89h22v22h-22zM689 289h22v22h-22zM689 489h22v22h-22zM689 689h22v22h-22zM689 889h22v22h-22zM889 889h22v22h-22zM889 689h22v22h-22zM889 489h22v22h-22zM889 289h22v22h-22zM889 89h22v22h-22z" class="sv-square"/>
+          <path d="M908 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM308 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM788 620a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM588 600a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 840a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM208 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 960a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM-12 760a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM308 800a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM188 800a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM388 680a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 620a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM488 600a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM-12 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM-12 620a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM948 780a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM688 580a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM148 620a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM988 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM868 620a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM48 640a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM588 820a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM608 1000a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z" class="sv-chosen"/>
+          </svg>
+        </div>
+      </div>
+      <figcaption>The same field, 49 points each. Squares lie on a grid, dots were chosen by the model. Solid line: the true edge of each body, the small one at the left. Dashed: the edge on the map drawn from the points. The score is the usual overlap. This is the first test field where the grid and the mix find the small body and the model does not.</figcaption>
+    </figure>
+
+    <div class="post-body mt-2">
+      <h2>The score applauded</h2>
+      <p>The usual way to grade such a map is to lay it over the truth and see how much the two overlap. The clever one missed the small body in 207 fields out of 240 and got the best grade of all eleven methods I tried: 0.918, where 1 is perfect. The small body takes up about 1.4% of the field. You can lose it completely and the score hardly notices.</p>
+      <p>Anyone who has worked on safety-critical systems knows this kind of number. The average is excellent, and the one case that matters is missing. The cure is the same too: grade each body by itself.</p>
+
+      <h2>Half and half</h2>
+      <p>The fix is not clever. Put half of the points on an even grid. Let the model choose the rest, on a leash: it is not allowed to believe that the ground changes more slowly than the spacing of a full grid. The grid has no opinion, so it cannot talk itself out of looking. The model has one, so it draws better.</p>
+      <p>This found the small body in <strong>191</strong> fields, against 187 for the grid. I had come up with it along the way, which is a good reason not to trust it. So I froze all the rules and drew 240 new fields. There it was 184 against 184. It does not find more than the grid. It finds as many, and it draws them better: the overlap, averaged over the two bodies, goes from 0.60 to 0.65.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">First 240 fields</th><th scope="col">Small body found</th><th scope="col">Usual score</th></tr></thead>
+          <tbody>
+            <tr><td>Half grid, half model</td><td class="bar-cell"><span class="bar" style="--share:0.796"></span><strong>191</strong></td><td>0.903</td></tr>
+            <tr><td>Even grid</td><td class="bar-cell"><span class="bar" style="--share:0.779"></span>187</td><td>0.890</td></tr>
+            <tr><td>Random points</td><td class="bar-cell"><span class="bar" style="--share:0.517"></span>124</td><td>0.868</td></tr>
+            <tr><td>Model, better rule</td><td class="bar-cell"><span class="bar" style="--share:0.138"></span>33</td><td><strong>0.918</strong></td></tr>
+            <tr><td>Model, rule from the old page</td><td class="bar-cell"><span class="bar" style="--share:0.046"></span>11</td><td>0.857</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Found: at least one point landed on the body. Usual score: overlap of the map with the truth, both bodies taken as one.</p>
+
+      <p>It also walks more, 37 kilometres instead of 14, so if you measure on foot, use the grid. A microscope beam does not mind the walk.</p>
+      <p>So the website was half wrong. A grid does waste points. It wastes them where you would never have thought of looking, and that is how it finds things.</p>
+
+      <h2>Real rock</h2>
+      <p>Simulated ground is polite. So I repeated the contest on two maps that other people had measured: the NIST ore, and a <a href="http://pid.geoscience.gov.au/dataset/ga/142419" target="_blank" rel="noopener">magnetic survey</a> flown around the Osborne mine in Australia. Every point there has a recorded value, so a method can ask for any of them and get what was really there.</p>
+      <p>From the ore I cut 34 scenes, each with a large grain and a small one. The model on its own reached the small grain in 28% of them, the grid in 62%, half and half in 53%. With so few scenes the last two are a draw, but half and half drew the better map again. On the magnetic survey the three were closer together.</p>
+    </div>
+
+    <figure class="case-figure ore-figure">
+      <svg viewBox="0 0 512 512" role="img" aria-label="Map of the ore. Yellow grains, which the model does not know, lie among grey and dark blue ones on a blue background. A small ring right of the middle marks a speck of fluorite beside a yellow grain.">
+        <image href="/assets/images/ore-strangeness-map.webp" width="512" height="512"/>
+        <circle cx="381" cy="332" r="13"/>
+      </svg>
+      <figcaption>The ore, 512 × 512 points with one spectrum each. My mineral model scored every spectrum by how little it looks like the minerals it knows. Yellow grains are strangers to it: chromite, for one, was not in its lessons. The ring marks a speck of fluorite a few points wide, which the model picked out on its own.</figcaption>
+    </figure>
+
+    <div class="post-body mt-2">
+      <p>This is where it meets the rest of my work. <a href="/projects/sem-eds-ood-v02/">My mineral model</a> says which spectrum is strange. These rules say where to point the beam next.</p>
+
+      <h2>Why bother</h2>
+      <p>What surprised me, pleasantly, is how much one curious person can do today with what people call GeoAI. The ore map is public. So is the magnetic survey. The <a href="https://simpeg.xyz" target="_blank" rel="noopener">physics code</a> is open source, and the whole benchmark runs in ten minutes on two processor cores.</p>
+      <p>That matters here in Europe. By 2030 the EU <a href="https://www.consilium.europa.eu/en/policies/the-critical-raw-materials-act/" target="_blank" rel="noopener">wants to dig at home</a> at least 10% of the strategic raw materials it uses, and platinum metals are on the list. In February 2026 the European Court of Auditors <a href="https://www.eca.europa.eu/ECAPublications/SR-2026-04/SR-2026-04_EN.pdf" target="_blank" rel="noopener">wrote</a> that decades of low spending on exploration have left the EU without a clear picture of what it has in the ground.</p>
+      <p>A rule for choosing points will not open a mine. It can make the next measurement a little less of a guess, and there are a lot of next measurements ahead.</p>
+
+      <h2>What is missing</h2>
+      <p>Nobody has run a real survey with this yet. It has seen one ore and one magnetic survey. The simulated fields hold two bodies and clean random noise, and with four times the noise the grid finds more than the mix. The microscope also takes an ordinary picture that shows many grains before the first spectrum, and nothing here uses it.</p>
+
+      <h2>Your map</h2>
+      <p>The <a href="https://github.com/nikidimitrow/adaptive-gravity-survey" target="_blank" rel="noopener">code</a> has the whole contest and a list of the traps I met on the way. One command repeats the contest on a map of your own:</p>
+      <pre><code>gravsurvey replay my-map.npy --limit 50 --noise 5</code></pre>
+      <p>The limit is the value you want outlined, the noise is the error of one reading.</p>
+      <p>If you have a map that somebody measured point by point, <a href="/contact/">write to me</a>. I would like to be wrong about something new.</p>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/where-to-measure-next.js" defer></script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid footer-compact">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Nikolay Dimitrow</strong> · Edge &amp; Scientific ML Systems Engineer · Rust, ONNX &amp; Real-Time Architecture · Sofia, Bulgaria
+          <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Links</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" target="_blank" rel="noopener">GitHub</a></li>
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/assets/cv/Nikolay_Dimitrow_CV.pdf">CV (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1818,3 +1818,59 @@ table caption { text-align: left; font-size: 0.85rem; color: var(--text-muted); 
 .tag-cyan, .tag-emerald, .tag-amber { background: var(--status-neutral-bg); color: var(--text-secondary); border-color: var(--border); }
 /* Typography-led: no decorative background grid or glow */
 body::before { display: none; }
+
+/* ==========================================================================
+   Survey game and figures (/projects/where-to-measure-next/)
+   ========================================================================== */
+.survey, .sv-panels, .ore-figure { margin: 2rem 0; max-width: 920px; }
+.survey { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(0.9rem, 3vw, 1.5rem); }
+.survey figcaption, .sv-panels figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; }
+.survey-grid { display: grid; gap: 1.25rem; }
+.survey-board { width: 100%; height: auto; display: block; overflow: visible; cursor: crosshair; touch-action: manipulation; }
+.survey-board:focus:not(:focus-visible) { outline: none; }
+.survey-title { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+.survey-status { font-size: 1.075rem; line-height: 1.5; min-height: 3em; margin: 0.25rem 0 1rem; }
+.survey .filter-bar { margin: 0 0 0.75rem; }
+.survey-table th, .survey-table td { padding: 0.45rem 0.6rem; }
+.survey-key { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem; }
+.survey-action { margin-top: 1rem; font-family: inherit; }
+.survey-action:disabled { opacity: 0.45; cursor: default; }
+
+.sv-row { display: grid; gap: 1.5rem 1rem; }
+.sv-head { font-size: 0.9rem; margin-bottom: 0.4rem; }
+.sv-head span { color: var(--text-muted); }
+.sv-panel { width: 100%; height: auto; display: block; overflow: visible; }
+
+.sv-ground { fill: var(--surface); stroke: var(--border-strong); stroke-width: 3; }
+.sv-shade { fill: var(--accent); }
+.sv-grid { fill: none; stroke: var(--border); stroke-width: 2; }
+.sv-true { fill: none; stroke: var(--text); stroke-width: 5; }
+.sv-map { fill: none; stroke: var(--accent); stroke-width: 6; stroke-dasharray: 18 12; }
+.sv-dot { fill: var(--surface); stroke: var(--text); stroke-width: 5; }
+.sv-above, .sv-square { fill: var(--text); }
+.sv-square, .sv-chosen { stroke: var(--surface); stroke-width: 4; }
+.sv-chosen { fill: var(--accent); }
+.sv-value, .sv-name { font-family: var(--font-mono); font-size: 32px; fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 9; stroke-linejoin: round; }
+.sv-name { font-weight: 600; }
+.sv-cursor { fill: none; stroke: var(--accent); stroke-width: 5; }
+.survey-board:not(:focus-visible) .sv-cursor { display: none; }
+
+.bar-cell { white-space: nowrap; }
+.bar { display: inline-block; width: calc(var(--share) * 9rem); height: 0.6em; margin-right: 0.6em; border-radius: 2px; background: var(--accent); }
+.ore-figure { max-width: 640px; }
+.ore-figure svg { width: 100%; height: auto; display: block; }
+.ore-figure image { image-rendering: pixelated; }
+.ore-figure circle { fill: none; stroke: #ffffff; stroke-width: 2; }
+.card-wide { grid-column: 1 / -1; }
+
+@media (min-width: 700px) {
+  .survey-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .sv-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .bar { width: calc(var(--share) * 4.5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .survey-board.is-replay .sv-dot { animation: sv-in 0.25s both; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes sv-in { from { opacity: 0; } }
+}
