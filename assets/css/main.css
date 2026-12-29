@@ -1874,3 +1874,18 @@ body::before { display: none; }
   .survey-board.is-replay .sv-dot { animation: sv-in 0.25s both; animation-delay: calc(var(--i) * 70ms); }
   @keyframes sv-in { from { opacity: 0; } }
 }
+
+/* ==========================================================================
+   The plug (/projects/a-thousand-power-cuts/)
+   ========================================================================== */
+.plug-screen { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.7; min-height: 13.2em; padding: 0.9rem 1rem; border-radius: var(--radius-md) var(--radius-md) 0 0; background: #0F172A; color: #CBD5E1; }
+.plug-screen div:last-child { color: #7DD3FC; }
+.is-off .plug-screen { background: #020617; }
+.is-dead .plug-screen div:last-child { color: #FCA5A5; }
+.plug-progress { height: 6px; background: var(--border); border-radius: 0 0 var(--radius-md) var(--radius-md); overflow: hidden; }
+.plug-progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+.plug-lives { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.95rem; }
+.plug-lives[hidden] { display: none; }
+.plug-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.plug-actions .btn { font-family: inherit; }
+.plug-actions .btn:disabled { opacity: 0.45; cursor: default; }

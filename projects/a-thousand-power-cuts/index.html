@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It Survived a Thousand Power Cuts. Then Six Killed It. — Nikolay Dimitrow</title>
+  <meta name="description" content="I cut the power of a small Linux board a thousand times and it came back a thousand times. Then I changed the order of the cuts. About tests that are too polite, with a plug to pull.">
+  <link rel="canonical" href="https://nikidimitrow.com/projects/a-thousand-power-cuts/">
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="It Survived a Thousand Power Cuts. Then Six Killed It.">
+  <meta property="og:description" content="I cut the power of a small Linux board a thousand times and it came back a thousand times. Then I changed the order of the cuts. About tests that are too polite, with a plug to pull.">
+  <meta property="og:url" content="https://nikidimitrow.com/projects/a-thousand-power-cuts/">
+  <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="It Survived a Thousand Power Cuts. Then Six Killed It.">
+  <meta name="twitter:description" content="I cut the power of a small Linux board a thousand times and it came back a thousand times. Then I changed the order of the cuts. About tests that are too polite, with a plug to pull.">
+  <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/assets/images/logo-76.webp" type="image/webp">
+          <img src="/assets/images/logo-76.png" width="38" height="38" alt="Nikolay Dimitrow logo" class="brand-logo">
+        </picture>
+        <span class="brand-text">
+          <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
+          <span class="brand-subtitle">Edge &amp; Scientific ML · Rust · Systems</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <div id="site-nav" class="nav-wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects/" aria-current="page">Projects</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-utilities">
+          <a href="/assets/cv/Nikolay_Dimitrow_CV.pdf" class="nav-cta">Download CV (PDF)</a>
+          <button type="button" class="theme-toggle" aria-label="Theme: auto" title="Theme: auto" data-mode="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="theme-toggle-label">Auto</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Article · Testing · Embedded Linux · FPGA</p>
+    <h1>It survived a thousand power cuts. Then six killed it.</h1>
+    <div class="post-meta mt-2">
+      <span>Published: 2026-12-29</span>
+      <span>6 minutes, plus a plug to pull</span>
+      <span class="status-badge status-published">Proved &amp; simulated · No real board yet</span>
+    </div>
+    <div class="hero-actions" style="margin-bottom:0;">
+      <a href="https://github.com/nikidimitrow/fpga-safety-monitor/tree/develop/bench" target="_blank" rel="noopener" class="btn btn-primary">Source on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="post-body">
+      <p>Work in the car industry long enough and you learn to distrust things that look fine. A camera freezes, and the screen goes on showing its last good picture: sharp, bright and out of date. A sensor reports a perfectly reasonable number that has nothing to do with the world outside. This happens regularly, and neither one looks broken.</p>
+      <p>Asking “is there a picture?” does not help. There is always a picture. You have to ask whether it is a <em>new</em> one.</p>
+      <p>This month I built a test bench that pulls the plug on a small Linux computer, over and over, to see whether it always comes back. I cut the power <strong>1000</strong> times. It came back <strong>1000</strong> times. Then I made one change to the test, and it was dead after <strong>six</strong>.</p>
+      <p>The computer is still a model, a program that behaves like a board. The real one is waiting for its wires. But the hole was in my test, and that one is real.</p>
+
+      <h2 id="game">Pull the plug</h2>
+      <p>Here is a computer. It needs four seconds to start. Kill it, using nothing but the plug.</p>
+    </div>
+
+    <figure class="survey" id="plug" hidden>
+      <div class="survey-grid">
+        <div>
+          <div class="plug-screen" data-plug="screen" aria-hidden="true"></div>
+          <div class="plug-progress" aria-hidden="true"><span data-plug="bar"></span></div>
+          <div class="plug-lives" data-plug="lives" hidden></div>
+        </div>
+        <div>
+          <p class="survey-title" data-plug="count"></p>
+          <p class="survey-status" data-plug="status" aria-live="polite"></p>
+          <div class="plug-actions">
+            <button type="button" class="btn btn-primary" data-plug="main"></button>
+            <button type="button" class="btn btn-secondary" data-plug="polite">Cut it 1000 times, politely</button>
+          </div>
+        </div>
+      </div>
+      <figcaption>A simplified board with the same rule as the model in the repository, slowed down so that you can aim. “Politely” means: cut at a random moment, then let it start in peace.</figcaption>
+    </figure>
+    <noscript><p class="empty-note mt-2">The plug needs JavaScript. The rest of the article does not.</p></noscript>
+
+    <div class="post-body mt-2">
+      <p>If you were patient and let it start after every cut, it will outlive you. If you lost your temper and kept pulling, you won.</p>
+
+      <h2>Three lives, twice</h2>
+      <p>A device that updates itself usually keeps two copies of its system. If the new one does not start, it goes back to the old one. Nobody has to drive out with a laptop.</p>
+      <p>But how does it know that a copy does not start? It counts. Before each attempt the boot loader takes one life away from that copy. A system that comes up properly says “I am fine” and gets its lives back. <a href="https://rauc.readthedocs.io/en/v1.14/reference.html" target="_blank" rel="noopener">RAUC</a>, a popular updater for embedded Linux, gives each copy three by default.</p>
+      <p>It is a good idea with one blind spot. A system that crashes while starting and a system whose plug was pulled while starting look exactly the same to a counter. Interrupt six starts in a row and both copies are out of lives. Both are in perfect health. The boot loader has simply run out of things it is willing to try.</p>
+      <p>Who pulls a plug six times in a row? Flickering mains. A loose connector on a rough road. And anyone who has ever been told to turn it off and on again, and thinks that it is taking too long.</p>
+
+      <h2>The test that was too polite</h2>
+      <p>My test did what seemed obvious. Cut the power at a random moment, switch it back on, wait until the board is up, write down that it survived, repeat. Of course it waited. How else would it know?</p>
+      <p>And every time it waited, the board got all its lives back. It was a boxing match in which the challenger lands one punch, then sits down until his opponent feels better. You can go a thousand rounds like that.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Cuts in a row before it may start in peace</th><th scope="col">Cuts</th><th scope="col">The board</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>1000</td><td>came back every time</td></tr>
+            <tr><td>5</td><td>1000</td><td>came back every time</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>6</strong></td><td><strong>never came back</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">The model gives up after six interrupted starts in a row. All cuts at random moments before it was up.</p>
+
+      <p>The statistics were impeccable. After 1000 cuts without a failure you may say, with 95% confidence, that fewer than 0.30% of such cuts kill the board. Everything hangs on the word <em>such</em>. The number is true for polite cuts, and the mains has no manners.</p>
+
+      <h2>The needle</h2>
+      <p>The second hole is quieter. Some moments are more dangerous than others: for example the few milliseconds in which the boot loader writes that counter to flash. Say the write takes 10 of them, and the cuts are spread over the 30 seconds of a start and an update.</p>
+      <p>Then one cut in 3000 hits it. A thousand random cuts will most likely, about seven times in ten, never touch the one moment you were worried about. The report will still say 1000 of 1000.</p>
+      <p>More cuts are not the cure. Find the moment first, then aim. So the bench has to be able to aim.</p>
+
+      <h2>A plug with a stopwatch</h2>
+      <p>That is why the plug is held by an <a href="https://www.olimex.com/Products/FPGA/GateMate/GateMateA1-EVB/" target="_blank" rel="noopener">FPGA board</a> and not by a script. A script can switch a relay, but it cannot promise when. The FPGA cuts the power at the microsecond you asked for, counted from the moment it came on. If a cut ever kills the board, I can do exactly the same thing again.</p>
+      <p>It is also a suspicious little machine, and that comes from the frozen camera:</p>
+      <ul>
+        <li><strong>It wants a new picture.</strong> The board proves that it is alive with numbered messages. The same number twice is not a sign of life.</li>
+        <li><strong>It does not take “off” for an answer.</strong> In the schematic of the board I want to test, the 5 V pin of the HDMI connector joins the supply through nothing but a fuse. A monitor that feeds that pin could keep the board going after I pulled the plug, and the test would report one more heroic survival. So a cut counts only after the 3.3 V inside the board have been gone for half a second.</li>
+      </ul>
+
+      <h2>Who tests the tester?</h2>
+      <p>After all this I did not feel like trusting my own bench either. Its eight rules, such as “the power never comes back before it was really gone”, are proved with <a href="https://github.com/YosysHQ/sby" target="_blank" rel="noopener">SymbiYosys</a> for every possible input, not tried on some of them.</p>
+      <p>Then I broke the design on purpose in 13 ways to see whether the proof would notice. It noticed all of them. Checking only the first 30 clock cycles, a common shortcut, missed 11.</p>
+      <p>My favourite is a clock that quietly starts again from zero after 268 seconds. Shortening the timers finds every other mistake, but not this one. A stopwatch that forgets everything after four and a half minutes would have passed all the tests I had the patience for.</p>
+
+      <h2>The fix is one line</h2>
+      <p>The people who write boot loaders know about this trap. In current U-Boot the support for RAUC has <a href="https://docs.u-boot.org/en/latest/develop/bootstd/rauc.html" target="_blank" rel="noopener">an option</a> for it: when no copy has any lives left, give them all back and try again. In the <a href="https://lists.denx.de/pipermail/u-boot/2025-June/591363.html" target="_blank" rel="noopener">patch that proposed it</a> it is already on by default.</p>
+      <p>So your board may well be safe. It may also have an older boot loader, or a start script that somebody wrote by hand one Friday. A thousand polite cuts will not tell you which. Six rude ones will.</p>
+
+      <h2>What is missing</h2>
+      <p>A real board. The bench is proved, simulated and built into a bitstream, and it has never switched a real volt. I do not know yet how fast the switch opens or how long the 5 V take to disappear. The boot loader in the model gives up because I wrote it that way, which shows the hole in the test and says nothing about any product. And the bench only knows on and off. A supply that sags and stays low is a different kind of cruelty.</p>
+      <p>When the real board has had its thousand cuts, and its six, I will write down what happened. Also if it is boring.</p>
+
+      <h2>Your turn</h2>
+      <p>The model runs on any Linux machine, no hardware needed. Set up the tools as described in the <a href="https://github.com/nikidimitrow/fpga-safety-monitor" target="_blank" rel="noopener">repository</a>, then:</p>
+      <pre><code>make bench-model
+build/bench_model 6        # prints the name of its port
+
+# in a second terminal: one series of six
+bench/bench.py --port PORT campaign 6 --log six.jsonl \
+    --window 0.05 0.25 --burst 6 --limit 5</code></pre>
+      <p>The same repository holds the thing I was building before I got distracted by plugs: <a href="/projects/ros2-fpga-safety-monitor/">a monitor that takes the torque away from a robot whose software has frozen</a>. It has the same trust issues.</p>
+      <p>And if you know a device that passed every test and then died in the field of something silly, <a href="/contact/">tell me about it</a>. Those are the best stories in this trade.</p>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/a-thousand-power-cuts.js" defer></script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid footer-compact">
+      <div class="footer-col">
+        <div class="footer-meta">
+          <strong>Nikolay Dimitrow</strong> · Edge &amp; Scientific ML Systems Engineer · Rust, ONNX &amp; Real-Time Architecture · Sofia, Bulgaria
+          <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Links</h2>
+        <ul class="footer-nav-list">
+          <li><a href="https://github.com/nikidimitrow" target="_blank" rel="noopener">GitHub</a></li>
+          <li><span class="obf-email" data-u="nikidimitrow" data-d="gmail.com" data-label="Email"><noscript>&#110;&#105;&#107;&#105;&#100;&#105;&#109;&#105;&#116;&#114;&#111;&#119;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</noscript></span></li>
+          <li><a href="/assets/cv/Nikolay_Dimitrow_CV.pdf">CV (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
