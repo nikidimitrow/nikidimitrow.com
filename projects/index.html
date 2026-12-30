@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Nikolay Dimitrow</title>
-  <meta name="description" content="Verified Edge &amp; Scientific ML (Rust / ONNX) case studies, plus EU CRA embedded DevSecOps and LF Energy SEAPATH / FPGA reference architectures.">
+  <meta name="description" content="Reference architectures with public source: an industrial Linux platform for the EU Cyber Resilience Act, a formally proved FPGA safety monitor, and a PLC that Linux can read but not command.">
   <link rel="canonical" href="https://nikidimitrow.com/projects/">
   <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Projects">
-  <meta property="og:description" content="Verified Edge &amp; Scientific ML (Rust / ONNX) case studies, plus EU CRA embedded DevSecOps and LF Energy SEAPATH / FPGA reference architectures.">
+  <meta property="og:description" content="Reference architectures with public source: an industrial Linux platform for the EU Cyber Resilience Act, a formally proved FPGA safety monitor, and a PLC that Linux can read but not command.">
   <meta property="og:url" content="https://nikidimitrow.com/projects/">
   <meta property="og:image" content="https://nikidimitrow.com/assets/images/og-en.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects">
-  <meta name="twitter:description" content="Verified Edge &amp; Scientific ML (Rust / ONNX) case studies, plus EU CRA embedded DevSecOps and LF Energy SEAPATH / FPGA reference architectures.">
+  <meta name="twitter:description" content="Reference architectures with public source: an industrial Linux platform for the EU Cyber Resilience Act, a formally proved FPGA safety monitor, and a PLC that Linux can read but not command.">
   <meta name="twitter:image" content="https://nikidimitrow.com/assets/images/og-en.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -37,7 +37,7 @@
         </picture>
         <span class="brand-text">
           <span class="brand-name">Nikolay <span class="brand-last">Dimitrow</span></span>
-          <span class="brand-subtitle">Edge &amp; Scientific ML · Rust · Systems</span>
+          <span class="brand-subtitle">Embedded Security · Real-Time Safety</span>
         </span>
       </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
@@ -61,30 +61,32 @@
   <main id="main-content">
 <section class="page-hero">
   <div class="container">
-    <p class="eyebrow">Active Engineering Work</p>
+    <p class="eyebrow">Public Work</p>
     <h1>Projects &amp; Reference Architectures</h1>
-    <p class="hero-lead">Publicly documented reference implementations and verified case studies. Measured results are published only after independent verification in CI, cross-runtime parity checks, and external test data.</p>
+    <p class="hero-lead">Each entry says what was built, proved or simulated, and what has not been tried on real hardware yet.</p>
   </div>
 </section>
 
-<section class="section" aria-labelledby="sem-eds-ood-v02">
+<section class="section" aria-labelledby="imx8mp-cra-yocto">
   <div class="container">
-    <article class="card case-study" id="sem-eds-ood-v02">
+    <article class="card case-study" id="imx8mp-cra-yocto">
       <div class="card-tags">
-        <span class="tag tag-amber">Scientific ML · Rust · Pure ONNX</span>
-        <span class="status-badge status-published">Verified · Dec 2026</span>
+        <span class="tag tag-dual">Embedded Linux · Product Security</span>
+        <span class="status-badge status-building">In Progress</span>
       </div>
-      <h2>SEM-EDS Count-Invariant Single-Pixel OOD Detection (<code>v0.2</code>)</h2>
-      <p><strong>Outcome:</strong> Solved a <code>1,611×</code> low-count shot-noise OOD failure using a <code>55.4 KiB</code> pure-ONNX (<code>opset 15</code>) and zero-dependency pure-Rust (<code>semeds-core::ood_nb</code>) Overdispersed-Poisson KL-NMF detector. Verified zero-shot on public 2018 NIST 4-SDD ore data (<code>doi:10.18434/mds2-2471</code>): raw <code>1×1</code> single-pixel Chromite AUROC jumped from <code>0.3875</code> to <strong><code>1.0000</code></strong> at <code>0.00%</code> FPR, separated <code>14/14</code> certified standards, and blindly uncovered a micron-scale Fluorite (<code>CaF₂</code>) inclusion via its auto-attributed <code>F Kα 0.66 keV</code> peak.</p>
+      <h2>Industrial Linux Platform for the EU Cyber Resilience Act</h2>
+      <p><strong>Goal:</strong> An open reference platform on an Olimex i.MX 8M Plus board that implements and tests the technical requirements of the EU Cyber Resilience Act and IEC 62443-4-2. The image builds. It has not been started on the board yet and has no hardening. Self assessment, not a certification.</p>
       <ul>
-        <li><strong>Strict license isolation:</strong> CI-enforced file boundary separating <code>GPL-3.0-or-later</code> JEOL extraction (<code>jeol-sp3-export</code>, Zenodo DOI) from <code>100% Apache-2.0</code> Python, ONNX, Rust, and client-side browser runtimes.</li>
-        <li><strong>Cross-runtime parity:</strong> <code>7/7</code> real NIST <code>.msa</code> probes match between CPU ONNX Runtime (<code>0.182 ms</code>/spectrum) and pure-Rust <code>semeds-core::ood_nb</code> (<code>28/28</code> tests, <code>clippy -D warnings</code>).</li>
-        <li><strong>Interactive browser demo:</strong> Toggle <code>v0.2</code> vs <code>v0.1</code> live at <code>0.1%</code> counts with zero server uploads.</li>
+        <li><strong>Repeatable:</strong> Yocto 6.0 with every layer pinned to a commit. A build from a clean clone gave the same files in the image, on one machine.</li>
+        <li><strong>Known contents:</strong> An SPDX 3.0.1 SBOM for the whole image, boot chain and kernel included, and a CVE review that names the two faults to fix before use.</li>
+        <li><strong>Threats before controls:</strong> Product classification, <code>19</code> threats with risk, protection and test, and <code>13</code> findings in the image before hardening.</li>
+        <li><strong>Next:</strong> Signed A/B updates with RAUC, a verified root file system, encrypted data, Secure Boot, and power cuts with the test bench below.</li>
+        <li><strong>Upstream:</strong> The boot loader recipe for this board did not build. The <a href="https://github.com/Freescale/meta-freescale-3rdparty/pull/395" target="_blank" rel="noopener">fix</a> was accepted into the community layer.</li>
       </ul>
       <div class="card-footer">
-        <a href="/projects/sem-eds-ood-v02/" class="btn btn-primary">Read Case Study →</a>
-        <a href="https://huggingface.co/spaces/geo-microanalysis/sem-eds-phase-demo" target="_blank" rel="noopener" class="btn btn-secondary">Live Browser Demo</a>
-        <a href="https://github.com/nikidimitrow/semeds-core" target="_blank" rel="noopener" class="btn-link">semeds-core →</a>
+        <a href="https://github.com/nikidimitrow/imx8mp-cra-yocto" target="_blank" rel="noopener" class="btn btn-primary">Source on GitHub</a>
+        <a href="https://github.com/nikidimitrow/imx8mp-cra-yocto/blob/main/docs/threat-model.md" target="_blank" rel="noopener" class="btn btn-secondary">Threat Model</a>
+        <a href="https://github.com/nikidimitrow/imx8mp-cra-yocto/tree/main/docs" target="_blank" rel="noopener" class="btn-link">All documents →</a>
       </div>
     </article>
   </div>
@@ -136,14 +138,59 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="where-to-measure-next">
+<section class="section" aria-labelledby="conveyor-ffi-edge">
   <div class="container">
+    <article class="card case-study" id="conveyor-ffi-edge">
+      <div class="card-tags">
+        <span class="tag tag-geo">PLC · Rust · Functional Safety</span>
+        <span class="status-badge status-published">Simulated · Dec 2026</span>
+      </div>
+      <h2>A Conveyor That Linux Can Read but Not Command</h2>
+      <p><strong>Design:</strong> A PLC runs the belt and its safety stops. A Linux computer next to it may read the measurements but never gives an order, so a failure of the network or the computer cannot stop or start the belt. Simulated and tested in CI; nothing has been measured on the real conveyor yet.</p>
+      <ul>
+        <li><strong>Hazards first:</strong> An STPA from losses to unsafe control actions, each with the rule that prevents it.</li>
+        <li><strong>A boundary that CI guards:</strong> The build fails if the PLC logic reads back a register that the network can reach, or if the Linux side contains a write command.</li>
+        <li><strong>Emergency stop:</strong> Three circuits compared in a model with eight single faults. The one with a dual-channel safety relay stops the motor under all eight, even if the PLC does not react.</li>
+      </ul>
+      <div class="card-footer">
+        <a href="https://github.com/nikidimitrow/conveyor-ffi-edge" target="_blank" rel="noopener" class="btn btn-primary">Source on GitHub</a>
+        <a href="https://github.com/nikidimitrow/conveyor-ffi-edge/tree/main/safety" target="_blank" rel="noopener" class="btn btn-secondary">Safety Analysis</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="machine-learning">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">In My Free Time</p>
+      <h2 id="machine-learning">Machine learning for minerals and field surveys</h2>
+      <p>Small models in Python, ONNX and Rust.</p>
+    </div>
+    <article class="card case-study" id="sem-eds-ood-v02">
+      <div class="card-tags">
+        <span class="tag tag-amber">Scientific ML · Rust · Pure ONNX</span>
+        <span class="status-badge status-published">Verified · Dec 2026</span>
+      </div>
+      <h3>SEM-EDS Count-Invariant Single-Pixel OOD Detection (<code>v0.2</code>)</h3>
+      <p><strong>Outcome:</strong> Solved a <code>1,611×</code> low-count shot-noise OOD failure using a <code>55.4 KiB</code> pure-ONNX (<code>opset 15</code>) and zero-dependency pure-Rust (<code>semeds-core::ood_nb</code>) Overdispersed-Poisson KL-NMF detector. Verified zero-shot on public 2018 NIST 4-SDD ore data (<code>doi:10.18434/mds2-2471</code>): raw <code>1×1</code> single-pixel Chromite AUROC jumped from <code>0.3875</code> to <strong><code>1.0000</code></strong> at <code>0.00%</code> FPR, separated <code>14/14</code> certified standards, and blindly uncovered a micron-scale Fluorite (<code>CaF₂</code>) inclusion via its auto-attributed <code>F Kα 0.66 keV</code> peak.</p>
+      <ul>
+        <li><strong>Strict license isolation:</strong> CI-enforced file boundary separating <code>GPL-3.0-or-later</code> JEOL extraction (<code>jeol-sp3-export</code>, Zenodo DOI) from <code>100% Apache-2.0</code> Python, ONNX, Rust, and client-side browser runtimes.</li>
+        <li><strong>Cross-runtime parity:</strong> <code>7/7</code> real NIST <code>.msa</code> probes match between CPU ONNX Runtime (<code>0.182 ms</code>/spectrum) and pure-Rust <code>semeds-core::ood_nb</code> (<code>28/28</code> tests, <code>clippy -D warnings</code>).</li>
+        <li><strong>Interactive browser demo:</strong> Toggle <code>v0.2</code> vs <code>v0.1</code> live at <code>0.1%</code> counts with zero server uploads.</li>
+      </ul>
+      <div class="card-footer">
+        <a href="/projects/sem-eds-ood-v02/" class="btn btn-primary">Read Case Study →</a>
+        <a href="https://huggingface.co/spaces/geo-microanalysis/sem-eds-phase-demo" target="_blank" rel="noopener" class="btn btn-secondary">Live Browser Demo</a>
+        <a href="https://github.com/nikidimitrow/semeds-core" target="_blank" rel="noopener" class="btn-link">semeds-core →</a>
+      </div>
+    </article>
     <article class="card case-study" id="where-to-measure-next">
       <div class="card-tags">
         <span class="tag tag-amber">Scientific ML · Geophysics · Python</span>
         <span class="status-badge status-published">Simulated &amp; Replayed · Dec 2026</span>
       </div>
-      <h2>Where to Measure Next: This Website Was Wrong About Grids</h2>
+      <h3>Where to Measure Next: This Website Was Wrong About Grids</h3>
       <p><strong>Outcome:</strong> A model that chooses every measurement itself found the small buried body in <code>33</code> of <code>240</code> simulated fields, an even grid in <code>187</code>, and the usual score still ranked the model first. Half of the points on a grid and half chosen by the model find as many as the grid and draw them better. Nobody has run a field survey with it yet.</p>
       <ul>
         <li><strong>Checked on fresh fields:</strong> With all rules frozen, <code>184</code> against <code>184</code> of <code>240</code> new fields, and a per-body overlap of <code>0.65</code> instead of <code>0.60</code>.</li>
@@ -158,49 +205,13 @@
     </article>
   </div>
 </section>
-
-<section class="section" aria-labelledby="cra-devsecops">
-  <div class="container">
-    <article class="card case-study" id="cra-devsecops">
-      <div class="card-tags">
-        <span class="tag tag-dual">Embedded Product Security · DevSecOps</span>
-        <span class="status-badge status-building">In Progress · Target: Feb 2027</span>
-      </div>
-      <h2>EU CRA &amp; Embedded Linux DevSecOps Reference Stack</h2>
-      <p><strong>Scope:</strong> Reproducible Yocto (<code>qemuarm64</code>) CI pipeline with <code>dm-verity</code>, signed FIT, RAUC A/B OTA rollback verification, automated SBOM/OpenVEX gate, unified EN 40000-1-2 / IEC 62443 / ISO 21434 Threat Model, and ENISA SRP PSIRT playbook.</p>
-      <ul>
-        <li><strong>Image integrity:</strong> Read-only root filesystem, <code>dm-verity</code> root hash verification, and signed FIT boot chain.</li>
-        <li><strong>Update resilience:</strong> Dual-slot RAUC A/B OTA with deterministic boot-counter rollback verification in CI.</li>
-        <li><strong>Compliance automation:</strong> Generated SPDX / CycloneDX SBOMs paired with OpenVEX triage gates and ENISA Single Reporting Platform (SRP) PSIRT workflow.</li>
-      </ul>
-    </article>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="seapath-fpga">
-  <div class="container">
-    <article class="card case-study" id="seapath-fpga">
-      <div class="card-tags">
-        <span class="tag tag-geo">Deterministic Virtualization · Formal RTL</span>
-        <span class="status-badge status-building">In Progress · Target: Apr 2027</span>
-      </div>
-      <h2>SEAPATH vPAC HiL Testbed &amp; Formally Verified FPGA Monitor</h2>
-      <p><strong>Scope:</strong> Virtualized 50/51 protection (IEC 61850 SV/GOOSE, COMTRADE fault injection) on LF Energy SEAPATH with an independent GateMate FPGA 2oo2 + watchdog safety interlock verified via SymbiYosys and oscilloscope measurements.</p>
-      <ul>
-        <li><strong>Deterministic host:</strong> LF Energy SEAPATH (Debian + <code>PREEMPT_RT</code> + KVM) running virtualized protection, automation, and control (vPAC) workloads.</li>
-        <li><strong>Independent safety envelope:</strong> GateMate FPGA (Olimex) implementing a physically isolated 2oo2 + hardware watchdog interlock in SystemVerilog RTL.</li>
-        <li><strong>Verification plan:</strong> Formal bounded model checking and induction proofs in SymbiYosys, followed by COMTRADE fault-injection HiL timing capture via oscilloscope.</li>
-      </ul>
-    </article>
-  </div>
-</section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid footer-compact">
       <div class="footer-col">
         <div class="footer-meta">
-          <strong>Nikolay Dimitrow</strong> · Edge &amp; Scientific ML Systems Engineer · Rust, ONNX &amp; Real-Time Architecture · Sofia, Bulgaria
+          <strong>Nikolay Dimitrow</strong> · Principal Systems Architect · Embedded Security &amp; Safety · Sofia, Bulgaria
           <p class="footer-copyright">© 2026 Nikolay Dimitrow</p>
         </div>
       </div>

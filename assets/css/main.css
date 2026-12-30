@@ -1889,3 +1889,15 @@ body::before { display: none; }
 .plug-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .plug-actions .btn { font-family: inherit; }
 .plug-actions .btn:disabled { opacity: 0.45; cursor: default; }
+
+/* === Page heads, tag rows and card lists: spacing === */
+.hero-lead { color: var(--text-secondary); font-size: clamp(1.02rem, 1.4vw, 1.12rem); }
+.hero .hero-lead { margin-bottom: 1.75rem; }
+.page-hero { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.page-hero h1 { margin-bottom: 0.9rem; }
+.page-hero + .section { padding-top: clamp(2rem, 4vw, 3rem); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.section-header.row-header { max-width: none; }
+.case-study ul { display: grid; gap: 0.4rem; padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.95rem; }
+.card > .tag { align-self: flex-start; }
+.case-study, #machine-learning { scroll-margin-top: 92px; }
