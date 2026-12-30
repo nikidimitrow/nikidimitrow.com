@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate optimized logo variants, favicons, and 1200x630 OG image (og-en.svg/.png)."""
 
+import base64
 import sys
 from pathlib import Path
 from PIL import Image
@@ -40,18 +41,18 @@ def build_og_svg() -> str:
     eyebrow = "EMBEDDED SECURITY · REAL-TIME SAFETY · SOFIA"
     l1 = "Safety-critical embedded architectures —"
     l2 = "built to be verified, not assumed."
-    sub = "EU CRA DevSecOps · Deterministic Virtualization · Formal FPGA Safety"
+    sub = "Embedded Linux · Product Security · Functional Safety"
     sans = "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
     mono = "ui-monospace, Menlo, Consolas, monospace"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#FAFAF7"/>
   <rect x="96" y="112" width="6" height="296" fill="#0369A1"/>
   <text x="136" y="140" fill="#475569" font-family="{mono}" font-size="20" letter-spacing="2">{eyebrow}</text>
-  <text x="136" y="240" fill="#0F172A" font-family="{sans}" font-size="50" font-weight="700">{l1}</text>
-  <text x="136" y="310" fill="#0F172A" font-family="{sans}" font-size="50" font-weight="700">{l2}</text>
+  <text x="136" y="240" fill="#0F172A" font-family="{sans}" font-size="47" font-weight="700">{l1}</text>
+  <text x="136" y="310" fill="#0F172A" font-family="{sans}" font-size="47" font-weight="700">{l2}</text>
   <text x="136" y="390" fill="#334155" font-family="{sans}" font-size="26">{sub}</text>
   <line x1="96" y1="498" x2="1104" y2="498" stroke="#E5E7EB" stroke-width="2"/>
-  <text x="96" y="548" fill="#475569" font-family="{mono}" font-size="20">nikidimitrow.com · Nikolay Dimitrow · Principal Embedded Security &amp; Safety Architect</text>
+  <text x="96" y="548" fill="#475569" font-family="{mono}" font-size="20">nikidimitrow.com · Nikolay Dimitrow · Principal Systems Architect</text>
 </svg>"""
 
 
@@ -59,12 +60,15 @@ def generate_og_images() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-        font = (ROOT / "assets/fonts/inter-400-latin.woff2").as_uri()
-        style = f"<style>@font-face{{font-family:Inter;font-weight:400 700;src:url({font})}}</style>"
+        # Embedded, because a page made with set_content() may not load file:// fonts
+        font = base64.b64encode((ROOT / "assets/fonts/inter-400-latin.woff2").read_bytes()).decode()
+        style = (f"<style>@font-face{{font-family:Inter;font-weight:400 700;"
+                 f"src:url(data:font/woff2;base64,{font})}}</style>")
         svg_code = build_og_svg()
         (IMAGES_DIR / "og-en.svg").write_text(svg_code, encoding="utf-8")
         page.set_content(f"<!DOCTYPE html><html><head>{style}</head>"
                          f"<body style='margin:0;background:#FAFAF7'>{svg_code}</body></html>")
+        page.evaluate("document.fonts.ready.then(() => true)")
         page.wait_for_timeout(200)
         page.screenshot(path=str(IMAGES_DIR / "og-en.png"))
         browser.close()
