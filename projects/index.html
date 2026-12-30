@@ -80,12 +80,14 @@
         <li><strong>Repeatable:</strong> Yocto 6.0 with every layer pinned to a commit. A build from a clean clone gave the same files in the image, on one machine.</li>
         <li><strong>Known contents:</strong> An SPDX 3.0.1 SBOM for the whole image, boot chain and kernel included, and a CVE review that names the two faults to fix before use.</li>
         <li><strong>Threats before controls:</strong> Product classification, <code>19</code> threats with risk, protection and test, and <code>13</code> findings in the image before hardening.</li>
+        <li><strong>Decisions on record:</strong> One page each for what was chosen, what else was possible and what the choice costs.</li>
         <li><strong>Next:</strong> Signed A/B updates with RAUC, a verified root file system, encrypted data, Secure Boot, and power cuts with the test bench below.</li>
         <li><strong>Upstream:</strong> The boot loader recipe for this board did not build. The <a href="https://github.com/Freescale/meta-freescale-3rdparty/pull/395" target="_blank" rel="noopener">fix</a> was accepted into the community layer.</li>
       </ul>
       <div class="card-footer">
         <a href="https://github.com/nikidimitrow/imx8mp-cra-yocto" target="_blank" rel="noopener" class="btn btn-primary">Source on GitHub</a>
         <a href="https://github.com/nikidimitrow/imx8mp-cra-yocto/blob/main/docs/threat-model.md" target="_blank" rel="noopener" class="btn btn-secondary">Threat Model</a>
+        <a href="https://github.com/nikidimitrow/imx8mp-cra-yocto/tree/main/docs/decisions" target="_blank" rel="noopener" class="btn btn-secondary">Decision Records</a>
         <a href="https://github.com/nikidimitrow/imx8mp-cra-yocto/tree/main/docs" target="_blank" rel="noopener" class="btn-link">All documents →</a>
       </div>
     </article>
@@ -149,7 +151,7 @@
       <p><strong>Design:</strong> A PLC runs the belt and its safety stops. A Linux computer next to it may read the measurements but never gives an order, so a failure of the network or the computer cannot stop or start the belt. Simulated and tested in CI; nothing has been measured on the real conveyor yet.</p>
       <ul>
         <li><strong>Hazards first:</strong> An STPA from losses to unsafe control actions, each with the rule that prevents it.</li>
-        <li><strong>A boundary that CI guards:</strong> The build fails if the PLC logic reads back a register that the network can reach, or if the Linux side contains a write command.</li>
+        <li><strong>A boundary that CI guards:</strong> The build fails if the PLC logic reads back a register that the network can reach, or if the Linux side sends anything but a read request. Nine deliberate violations test the check itself.</li>
         <li><strong>Emergency stop:</strong> Three circuits compared in a model with eight single faults. The one with a dual-channel safety relay stops the motor under all eight, even if the PLC does not react.</li>
       </ul>
       <div class="card-footer">
